@@ -1,0 +1,18 @@
+﻿flow_id,name_ko,dronecan_type,producer,consumers,profile,rate_hz,period_ms,payload_B,frames_classic,frames_canfd,deadline_ms,jitter_budget_ms,criticality,priority,redundancy_mode,busload_bps_classic,notes
+F01,ESC drive command,uavcan.equipment.esc.RawCommand,FCC,ESC1;ESC2;ESC3;ESC4,AB,400,2.5,8,2,1,2.5,0.5,A,0,CH,128000,[P2] hexa 6 ESC with 14-bit packing = approx. 11B -> 2 frames
+F02,attitude/angular-rate solution,uavcan.equipment.ahrs.Solution,AHRS,FCC,B,250,4,24,4,1,4,1,A,2,CH,160000,[P2] attitude solution 250Hz (diversified periods)
+F03,backup raw IMU,uavcan.equipment.ahrs.RawIMU(abridged),AHRS,FCC,B,100,10,20,4,1,10,2,B,4,CH,64000,[P2] backup IMU 100Hz
+F03B,backup raw IMU #2,uavcan.equipment.ahrs.RawIMU(abridged),AHRS2,FCC,B,100,10,20,4,1,10,2,B,5,CH,64000,[P2] IMU redundancy - second backup IMU
+F04,magnetometer,uavcan.equipment.ahrs.MagneticFieldStrength2,GNS,FCC,AB,20,50,7,1,1,100,10,B,8,CH,3200,typical CAN magnetometer node publish rate 20Hz (node setting variable 10-50). AP: COMPASS DroneCAN auto-detect
+F05,barometric pressure (static),uavcan.equipment.air_data.StaticPressure,GNS,FCC,AB,25,40,7,1,1,100,10,B,9,CH,4000,typical CAN barometer node 25Hz (variable). Low-rate StaticTemperature publishing is included in the F13 budget
+F06,GNSS navigation fix,uavcan.equipment.gnss.Fix2,GNS,FCC,AB,10,100,62,10,1,100,20,B,10,CH,16000,[P2] GNSS raised to 10Hz
+F06A,GNSS auxiliary info,uavcan.equipment.gnss.Auxiliary,GNS,FCC,AB,1,1000,10,2,1,1000,100,C,11,SC,320,auxiliary data such as satellite count/DOP
+F07,ESC status/telemetry,uavcan.equipment.esc.Status,ESC1;ESC2;ESC3;ESC4;ESC5;ESC6,FCC,AB,60,16.67,14,3,1,100,10,C,12,SC,28800,[P2] ESC status x6 = aggregate 60msg/s
+F08,battery info,uavcan.equipment.power.BatteryInfo,PMU,FCC,AB,5,200,42,7,1,200,20,C,14,SC,5600,AP: BATT_MONITOR=8(DroneCAN)
+F09,safety/arming status,uavcan.equipment.safety.ArmingStatus,FCC,ALL,B,10,100,7,1,1,50,5,B,1,CH,1600,uses the standard DroneCAN type. Whether stock AP publishes it is checked on the testbed (otherwise the bench FCC publishes it itself)
+F10,time sync (optional),uavcan.protocol.GlobalTimeSync,FCC,ALL,B,10,100,7,1,1,100,10,C,6,SC,1600,[v1.1 correction] FTD-CAN dedup is based on the receiver local clock - no global sync needed. This flow is optional (for experiment log alignment and measurement correlation)
+F11,heartbeat,uavcan.protocol.NodeStatus,ALL(8 nodes),FCC,AB,8,1000,7,1,1,1000,100,D,20,SC,1280,1Hz per node (DroneCAN spec max period 1s). Logical consumer=FCC (+GW monitoring). Also used for channel health monitoring
+F12,telemetry/log (bench),(vendor)LogStream,FCC,GW,B,50,20,40,7,1,-1,-1,D,24,NONE,56000,[P2] telemetry 50Hz (increased load)
+F13,parameters/services/DNA,uavcan.protocol.param.* + dynamic_node_id.*,SVC,SVC,AB,0,-1,0,0,0,-1,-1,D,28,NONE,20000,aperiodic budget approx. 2%. Request-response service pairs (mainly FCC/GW<->each node). AP runs a DNA server by default. Bench: static ID option
+F14,load padding (test),(test)Padding,INJ,-,AB,0,-1,8,1,1,-1,-1,D,31,NONE,0,"[v1.2 correction] publisher = injection node INJ(G474#8). No logical subscriber (load only). Fills bus-load level 2 (60%) / level 3 (85%): level 2 approx. 296kbps (1850fps), level 3 approx. 546kbps (3412fps)"
+F15,RTK correction (optional),uavcan.equipment.gnss.RTCMStream,FCC,GNS,A,0,-1,20,3,1,-1,-1,C,16,SC,0,approx. 1-5kbps when RTK is used. OFF by default

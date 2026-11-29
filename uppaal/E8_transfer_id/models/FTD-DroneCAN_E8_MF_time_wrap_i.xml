@@ -1,0 +1,1380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Place global declarations here.
+const int MAX_MSG_NUM = 3;
+const int MAX_MSG_REQ = MAX_MSG_NUM -1;
+
+const int MAX_NODE = 3;
+const int NUM_NODES = MAX_NODE-1;
+const int NUM_CH = 2;
+const int MAX_ID_NUM=0;
+
+
+
+const int CH0 = 0;
+const int CH1 = 1;
+
+const int CONS_COMM_ERR_TH = 1;
+const int OMISSION_DEG_TH = CONS_COMM_ERR_TH;
+
+const bool CORRECT_CTRL = false;
+const bool FAULT_CTRL  = true;
+
+//const int NUM_TX_NODES=2;
+//const int NUM_RX_NODES=1;
+
+//const int mIdTable[NUM_TX_NODES][1] ={{0}}; 
+const int mIdTable[MAX_NODE][1] ={{0},{1},{2}}; 
+
+//interrupt table
+/*
+const int INT_TX0 = 2;
+const int INT_TX1 = 3;
+const int INT_TX_TIMEOUT = 4;
+const int INT_RX0=3;
+const int INT_RX1=4;
+const int INT_RX_TIMEOUT=5;
+const int MIN_NUM_ISR = INT_CAN0_ERR;
+const int MAX_NUM_ISR = INT_RX_TIMEOUT;
+*/
+//20241008
+const int INT_TX0 = 2;
+const int INT_TX1 = 3;
+const int INT_TX_TIMEOUT = 4;
+const int INT_CAN0_ERR = 0;
+const int INT_CAN1_ERR = 1;
+const int INT_RX0=5;
+const int INT_RX1=6;
+const int INT_RX_TIMEOUT=7;
+const int MIN_NUM_ISR = INT_CAN0_ERR;
+const int MAX_NUM_ISR = INT_RX_TIMEOUT;
+
+
+
+
+
+
+//interrupt service routine variables
+bool    isrPendingTable[MAX_NODE][MAX_NUM_ISR+1];
+
+//interrupt service routine functions
+/*
+bool someInterruptPending(int[0, NUM_NODES] numNode){
+    for(intSrc:int[MIN_NUM_ISR, MAX_NUM_ISR]){
+        if(isrPendingTable[numNode][intSrc]){
+            return true;
+        }
+    }
+    return false;
+}*/
+bool someInterruptPending(){
+    for(numNode:int[0, NUM_NODES]){
+        for(intSrc:int[MIN_NUM_ISR, MAX_NUM_ISR]){
+            if(isrPendingTable[numNode][intSrc]){
+                return true;
+            }
+        }
+    }
+    return false;
+}
+void setInterrupt(int[0, NUM_NODES] numNode, int[MIN_NUM_ISR, MAX_NUM_ISR] intSrc){
+    isrPendingTable[numNode][intSrc] = true;
+}
+void clearInterrupt(int[0, NUM_NODES] numNode, int[MIN_NUM_ISR, MAX_NUM_ISR] intSrc){
+    isrPendingTable[numNode][intSrc] = false;
+}
+bool isNextInterrupt(int[0,NUM_NODES] numNode, int[MIN_NUM_ISR, MAX_NUM_ISR] intSrc){
+    int pendingIntSrc=MAX_NUM_ISR;
+    bool foundPendingInt=false;
+    for( iIntSrc:int [MIN_NUM_ISR, MAX_NUM_ISR]){
+        if(isrPendingTable[numNode][iIntSrc]&amp;(!foundPendingInt)){
+            pendingIntSrc = iIntSrc;
+            foundPendingInt = true;
+        }
+    }
+    if(foundPendingInt){
+        if( (isrPendingTable[numNode][intSrc])&amp;&amp;(intSrc&lt;=pendingIntSrc) )    return true;
+        else    return false;
+    }
+    else    return false;
+}
+
+// define variables
+// message variable definition
+typedef struct{
+    int    [0, MAX_ID_NUM] id;
+    int    [0, MAX_MSG_NUM] data;
+    bool    pending;
+}tMsg;
+typedef struct{
+    int    [0, MAX_ID_NUM] id;
+    int    [0, MAX_MSG_NUM] data;
+    bool   pending[NUM_CH];
+}tFrm;
+typedef struct{
+    int    [0, NUM_NODES] numNode;
+    int    [0, MAX_ID_NUM] id;
+    int    [0, MAX_MSG_NUM] data;
+    bool   pending;
+    bool   txFrm;
+}tArbitFrm;
+
+// buffers of each components
+tMsg mtxApp[MAX_NODE][MAX_MSG_NUM];
+int[0, MAX_MSG_REQ] iMtxApp[MAX_NODE];
+tFrm ftxDrv[MAX_NODE][MAX_MSG_NUM];
+int[0, MAX_MSG_REQ] iFtxDrv[MAX_NODE];
+tFrm ftxCtrl[MAX_NODE][MAX_MSG_NUM];
+int[0, MAX_MSG_REQ] iFtxCtrl[MAX_NODE];
+
+tMsg mrxApp[MAX_NODE][MAX_MSG_NUM];
+int[0, MAX_MSG_REQ] iMrxApp[MAX_NODE];
+tFrm frxDrv[MAX_NODE][MAX_MSG_NUM];
+int[0, MAX_MSG_REQ] iFrxDrv[MAX_NODE];
+tFrm frxCtrl[MAX_NODE][MAX_MSG_NUM];
+int[0, MAX_MSG_REQ] iFrxCtrl[MAX_NODE];
+
+// channel variable for FTD-CAN 20241008
+const bool CH_FAILURE = false;
+const bool CH_NORMAL = true;
+bool chStates[MAX_NODE][NUM_CH];
+
+// tx_tmr 
+bool txTmrActivated = false;
+// rx_tmr 
+bool rxTmrActivated[MAX_NODE] = {false, false, false};
+// rx_cnt , init at initP
+//int[0, CONS_COMM_ERR_TH] rxCnt[MAX_NODE][NUM_CH];
+int rxCnt[MAX_NODE][NUM_CH];
+
+// ===== E8 (2026-09-22): transfer-ID guard =====
+// Note: this declaration is an XML text node, so raw '&lt;' '&gt;' are not used even in comments.
+// TID_DOMAIN : reduced transfer-ID domain. The real domain is 2^5=32.
+//   By the general form of Theorem 1(a) -- false suppression requires "p at most 2W/K" --
+//   a smaller K leaves a smaller safety margin, so the reduced model is harder than the real case (sound reduction).
+// USE_TID_GUARD    : false = reception time only (prior work FTD-CAN), true = TID-augmented (this work)
+// ENFORCE_ENVELOPE : false = drop the Eq. (2) condition "p greater than 2W" (observe behaviour outside the envelope)
+const int TID_DOMAIN = 2;
+const bool USE_TID_GUARD = false;
+const bool ENFORCE_ENVELOPE = true;
+
+// ---- Implementation that adds no state ----
+// Keeping separate lastTid / hasDelivered variables grows the state vector by (TID bits + 1) per node,
+// and even in the 2-message model the state space grows several-fold and verification becomes infeasible (measured: 51 GB in 65 min).
+// But that information is already in the model - the current slot of the receiver application buffer
+// holds exactly 'the last transfer delivered in this window'.
+//   hasDelivered(n)  ==  mrxApp[n][iMrxApp[n]].pending
+//   lastTid(n)       ==  mrxApp[n][iMrxApp[n]].data % TID_DOMAIN
+// When the window closes, iMrxApp advances and points to a new slot with pending=false,
+// so the first arrival in a new window is already filtered by the first conjunct of the guard (inWindow). The behaviour is identical.
+int[0, MAX_MSG_NUM] lastDeliveredData(int[0, NUM_NODES] n){
+    return mrxApp[n][iMrxApp[n]].data;
+}
+bool hasDeliveredIn(int[0, NUM_NODES] n){
+    return mrxApp[n][iMrxApp[n]].pending;
+}
+bool sawFalseSuppress = false;
+
+// omission degree
+//int[0, CONS_COMM_ERR_TH] omissionDeg[MAX_NODE][NUM_CH];
+int omissionDeg[MAX_NODE][NUM_CH];
+
+//controller states
+bool ctrlStates[MAX_NODE][NUM_CH];
+
+
+//channel variable
+tArbitFrm arbitFrms[MAX_ID_NUM+1][NUM_CH];
+int[0, NUM_NODES] txNode[NUM_CH];
+struct{
+    bool inconErr;
+    bool retransFtx;
+    int[0, NUM_NODES] omissionNode;
+}chErr[NUM_CH];
+
+struct{
+    int[0, MAX_ID_NUM] id;
+    int[0, MAX_MSG_NUM] data;
+    bool pending[NUM_CH];
+    bool ifo[NUM_CH];
+    bool imo[NUM_CH];
+}ftxDb[MAX_MSG_NUM];
+int[0, MAX_MSG_REQ] iFtxDb;
+//sync variables
+broadcast chan transmit[NUM_CH], commEvent[NUM_CH], commErr[NUM_CH];
+urgent chan arbit[NUM_CH], isrExecute[MAX_NODE];
+chan isrStop[MAX_NODE];
+
+//verification function
+
+
+bool anyMtxPending(int [0, MAX_MSG_REQ] thisNode){
+    bool anyPending= false;
+    for(i:int[0, MAX_MSG_REQ]){
+        if(mtxApp[thisNode][i].pending)    anyPending = true;
+    }
+    return anyPending;
+}
+
+bool hasCorrectNodeTransmitted(int [1, NUM_NODES] numRcvNode){
+    bool ftxDone = false;    
+    if((ctrlStates[0][CH0]==CORRECT_CTRL) and 
+        (ctrlStates[0][CH1]==CORRECT_CTRL) and
+        (ctrlStates[numRcvNode][CH0]==CORRECT_CTRL) and 
+        (ctrlStates[numRcvNode][CH1]==CORRECT_CTRL) and
+        mtxApp[0][0].pending and
+        !ftxCtrl[0][0].pending[CH0] and
+        !ftxCtrl[0][0].pending[CH1]){
+        ftxDone = true;
+    }
+    return ftxDone;
+}
+bool hasCorrectNodeReceived(int [1, NUM_NODES] numRcvNode){
+    bool frxDone = false;
+    if(mrxApp[numRcvNode][0].pending){
+        frxDone= true;
+    }
+    return frxDone;
+}
+//current verificatin code for VRFC1
+bool hasNthFrmRcv(int [1, NUM_NODES] numNode, int [0, MAX_MSG_REQ] nthMtxReq, int [0, NUM_CH-1] numCh){
+    bool received=false;
+    for(i:int[0, MAX_MSG_REQ]){
+        if((ftxCtrl[0][nthMtxReq].id == frxCtrl[numNode][i].id) and
+            (ftxCtrl[0][nthMtxReq].data == frxCtrl[numNode][i].data) and
+            (frxCtrl[numNode][i].pending[numCh] == true)){
+            received = true;
+        }
+        else if((mtxApp[0][nthMtxReq].id == mrxApp[numNode][i].id) and
+            (mtxApp[0][nthMtxReq].data == mrxApp[numNode][i].data) and
+            (mrxApp[numNode][i].pending == true)){
+            received = true;
+        }
+    }
+    return received;   
+}
+bool hasCorrectMtx(int [0, MAX_MSG_REQ] nthMtxReq){
+    bool correctMtx = false;
+    if((ctrlStates[0][CH0]==CORRECT_CTRL) and 
+        (ctrlStates[0][CH1]==CORRECT_CTRL) and
+        mtxApp[0][nthMtxReq].pending and
+        !ftxCtrl[0][nthMtxReq].pending[CH0] and
+        !ftxCtrl[0][nthMtxReq].pending[CH1]){
+        correctMtx = true;
+    }    
+    return correctMtx;
+}
+bool hasCorrectMrx(int [0, MAX_MSG_REQ] nthMtxReq){
+    bool correctMrx = true;
+    for(numNode: int[1, NUM_NODES]){
+        if((ctrlStates[numNode][CH0] == CORRECT_CTRL) and 
+            (ctrlStates[numNode][CH1] == CORRECT_CTRL) and
+            !hasNthFrmRcv(numNode, nthMtxReq, CH0) and
+            !hasNthFrmRcv(numNode, nthMtxReq, CH1)){
+            correctMrx = false;
+        }
+    }
+    return correctMrx;
+}
+
+
+//current verificatin code for VRFC2
+bool hasNthFrm(int [1, NUM_NODES] numNode, int [0, MAX_MSG_REQ] nthMtxReq){
+    bool received=false;
+    for(i:int[0, MAX_MSG_REQ]){
+        if((mtxApp[0][nthMtxReq].id == mrxApp[numNode][i].id) and
+            (mtxApp[0][nthMtxReq].data == mrxApp[numNode][i].data) and
+            (mrxApp[numNode][i].pending == true))
+            received = true;
+    }
+    return received;   
+}
+int [0, MAX_MSG_REQ] findMsgIndex(int [1, NUM_NODES] numNode, int [0, MAX_MSG_REQ] nthMtxReq){
+    int [0, MAX_MSG_REQ] findIndex=0;
+    for(i:int[0, MAX_MSG_REQ]){
+        if((mtxApp[0][nthMtxReq].id == mrxApp[numNode][i].id) and
+            (mtxApp[0][nthMtxReq].data == mrxApp[numNode][i].data) and
+            (mrxApp[numNode][i].pending == true))
+            findIndex = i;
+    }
+    return findIndex;   
+}
+bool hasCorrectMrxFinished(int [1, NUM_NODES] numNode, int [0, MAX_MSG_REQ] nthMtxReq){
+    bool correctMrx = false;
+    int [0, MAX_MSG_REQ] iMsg=0;
+    iMsg = findMsgIndex(numNode, nthMtxReq);
+    if((ctrlStates[numNode][CH0] == CORRECT_CTRL) and 
+        (ctrlStates[numNode][CH1] == CORRECT_CTRL) and
+        hasNthFrm(numNode, nthMtxReq) and
+        !frxDrv[numNode][iMsg].pending[CH0] and
+        !frxDrv[numNode][iMsg].pending[CH1])
+        correctMrx = true;
+    return correctMrx;
+}
+bool hasCorrectMrxAtOtherNode(int[1, NUM_NODES] numNode, int [0, MAX_MSG_REQ] nthMtxReq){
+    bool otherNodeRcv=true;
+    for(otherNode:int[1,NUM_NODES]){
+        if((ctrlStates[otherNode][CH0] == CORRECT_CTRL) and
+            (ctrlStates[otherNode][CH1] == CORRECT_CTRL) and
+            (otherNode !=numNode) and
+            !hasNthFrm(otherNode, nthMtxReq))
+            otherNodeRcv = false;
+    }
+    return otherNodeRcv;
+}
+
+
+//current verificatin code for VRFC3
+bool hasDupMsg(int [1, NUM_NODES]numRcvNode){
+    bool duplicated = false;
+    for(i:int[0, MAX_MSG_REQ]){
+        for(j:int[0, MAX_MSG_REQ]){
+            if(mrxApp[numRcvNode][i].pending and mrxApp[numRcvNode][j].pending and (i!=j)){
+                if((mrxApp[numRcvNode][i].id == mrxApp[numRcvNode][j].id) and (mrxApp[numRcvNode][i].data == mrxApp[numRcvNode][j].data))    duplicated=true;
+            }
+        }
+    }
+    return duplicated;
+}
+//old verificatin code for VRFC3
+bool hasDuplicatedReception(){
+    bool duplicated=false;
+    for(i:int[0, MAX_MSG_REQ]){
+        for(j:int[0, MAX_MSG_REQ]){
+            if(mrxApp[1][i].pending and mrxApp[1][j].pending and (i!=j)){
+                if((mrxApp[1][i].id == mrxApp[1][j].id) and (mrxApp[1][i].data == mrxApp[1][j].data))    duplicated=true;
+            }
+        }
+    }
+    return duplicated;
+}
+/*
+bool correct_rx_node_exist(){
+    bool exist = false;
+    for(i:int[1, NUM_NODES){
+        if((crlStates[i][CH0] == CORRECT_CTRL) and (ctrlStates[i][CH1]==CORRECT_CTRL))    exist=true;
+    }
+    return exist;
+}
+*/
+
+
+</declaration>
+	<template>
+		<name x="5" y="5">appP</name>
+		<parameter>int[0, NUM_NODES] thisNode</parameter>
+		<declaration>// Place local declarations here.
+int [0, MAX_MSG_NUM] numMtxReq = 0;
+void mtxReq(){
+    mtxApp[thisNode][iMtxApp[thisNode]].id  = mIdTable[thisNode][0];
+    mtxApp[thisNode][iMtxApp[thisNode]].data  = iMtxApp[thisNode];
+    mtxApp[thisNode][iMtxApp[thisNode]].pending = true;
+    ftxDrv[thisNode][iFtxDrv[thisNode]].id = mIdTable[thisNode][0];
+    ftxDrv[thisNode][iFtxDrv[thisNode]].data = iMtxApp[thisNode];
+    ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH0] = true;
+    ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH1] = true;
+    ftxCtrl[thisNode][iFtxCtrl[thisNode]].id = mIdTable[thisNode][0];
+    ftxCtrl[thisNode][iFtxCtrl[thisNode]].data = iMtxApp[thisNode];
+    ftxCtrl[thisNode][iFtxCtrl[thisNode]].pending[CH0] = true;
+    ftxCtrl[thisNode][iFtxCtrl[thisNode]].pending[CH1] = true;
+    numMtxReq++;
+    txTmrActivated = true;
+       
+}
+void updateBufIndex(){
+    if(numMtxReq != MAX_MSG_NUM){
+        iMtxApp[thisNode]++;
+        iFtxDrv[thisNode]++;
+        iFtxCtrl[thisNode]++;
+    } 
+}
+bool isMtxReqExceed(){
+    if(numMtxReq&lt;MAX_MSG_NUM)    return false;
+    else    return true;
+}
+/*
+bool isNextPeriodMsg(){
+    bool nextPeriod = false;
+    if(!ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH0] and !ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH1]){
+        for(i:int[1, NUM_NODES]){
+            if(frxDrv[i][iFrxDrv[i]].pending[CH0] or frxDrv[i][iFrxDrv[i]].pending[CH1])    nextPeriod = true;
+        }
+    }
+    else    nextPeriod = false;
+    return nextPeriod;
+}*/
+
+bool isNextPeriodMsg(){
+    int[0, MAX_ID_NUM] iRxBuf=0;
+    bool nextPeriod = true;
+    if(!ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH0] and !ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH1]){
+        for(i:int[1, NUM_NODES]){
+            if(frxDrv[i][iFrxDrv[i]].pending[CH0] or frxDrv[i][iFrxDrv[i]].pending[CH1])    nextPeriod = false;
+        }
+    }
+    else    nextPeriod = false;
+    return nextPeriod;
+}
+
+//20241008 is chstate both normal? 
+
+bool isNextPeriodMsgEnv(){
+    // E8: if ENFORCE_ENVELOPE=false, only the condition "windows of all receivers are closed" is removed.
+    // (the previous-transfer-complete condition is kept -- also relaxing sender-side queuing would change what is verified)
+    if(ENFORCE_ENVELOPE)    return isNextPeriodMsg();
+    else{
+        if(!ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH0] and
+           !ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH1])    return true;
+        else    return false;
+    }
+}
+
+bool isChStateBothNormal(){
+    if(chStates[thisNode][0]==CH_NORMAL &amp;&amp; chStates[thisNode][1] ==CH_NORMAL)
+        return true;
+    else return false;
+}
+
+</declaration>
+		<location id="id0" x="170" y="-34">
+			<name x="119" y="-59">mtx_req</name>
+		</location>
+		<location id="id1" x="-51" y="76">
+			<name x="-76" y="42">idle</name>
+		</location>
+		<init ref="id1"/>
+		<transition id="id2">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="-34" y="-8">!someInterruptPending() and
+isNextPeriodMsgEnv()</label>
+			<label kind="assignment" x="-33" y="34">updateBufIndex()</label>
+			<nail x="170" y="76"/>
+		</transition>
+		<transition id="id3">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-59" y="-102">!someInterruptPending() and
+!isMtxReqExceed() and
+isChStateBothNormal()</label>
+			<label kind="assignment" x="-42" y="-34">mtxReq()</label>
+			<nail x="-51" y="-34"/>
+		</transition>
+	</template>
+	<template>
+		<name>ctrlP</name>
+		<parameter>int[0, NUM_NODES] thisNode, int[0, NUM_CH-1] thisCh, int[0, NUM_CH-1] otherCh</parameter>
+		<declaration>
+void updateArbitFrm(){
+    int[0, MAX_ID_NUM] iFrmId = ftxCtrl[thisNode][iFtxCtrl[thisNode]].id;
+    arbitFrms[iFrmId][thisCh].numNode = thisNode;
+    arbitFrms[iFrmId][thisCh].id = ftxCtrl[thisNode][iFtxCtrl[thisNode]].id;
+    arbitFrms[iFrmId][thisCh].data = ftxCtrl[thisNode][iFtxCtrl[thisNode]].data;
+    arbitFrms[iFrmId][thisCh].pending = true;
+}
+
+
+void ftxSuccess(){
+    if(thisCh == 0)    setInterrupt(thisNode, INT_TX0);
+    else               setInterrupt(thisNode, INT_TX1);
+    ftxCtrl[thisNode][iFtxCtrl[thisNode]].pending[thisCh] = false;
+}
+void frxSuccess(){
+    if(thisCh ==0)    setInterrupt(thisNode, INT_RX0);
+    else              setInterrupt(thisNode, INT_RX1);
+    for(i:int [0, MAX_ID_NUM]){     
+        if(arbitFrms[i][thisCh].pending == true){
+            frxCtrl[thisNode][iFrxCtrl[thisNode]].id = arbitFrms[i][thisCh].id;
+            frxCtrl[thisNode][iFrxCtrl[thisNode]].data = arbitFrms[i][thisCh].data;
+            frxCtrl[thisNode][iFrxCtrl[thisNode]].pending[thisCh] = true;
+        }
+    }
+}
+bool isCtrlTxBufEmpty(){
+    return !ftxCtrl[thisNode][iFtxCtrl[thisNode]].pending[thisCh];
+}
+bool isThisCtrlCorrect(){
+    return (ctrlStates[thisNode][thisCh]==CORRECT_CTRL);
+}
+bool isFrmAcceptable(){
+    if(chErr[thisCh].inconErr&amp;&amp;(chErr[thisCh].omissionNode!=thisNode))    return true;
+    else return false;
+}
+bool isFtxCurrupted(){
+    if(chErr[thisCh].inconErr &amp;&amp; !chErr[thisCh].retransFtx) return false;
+    else    return true;
+}
+bool isCtrlViolatedAssum(){
+    bool violated = false;
+    for(i:int [0, MAX_MSG_REQ]){
+            //20241008 ftxDb[i].pending[thisCh] -&gt; ftxCtrl[thisNode][iFtxCtrl[thisNode]].pending[thisCh]
+//        if((ftxDb[i].id == ftxCtrl[thisNode][iFtxCtrl[thisNode]].id) &amp;&amp;(ftxDb[i].data==ftxCtrl[thisNode][iFtxCtrl[thisNode]].data) &amp;&amp; (ftxDb[i].pending[thisCh]==true)){
+        if((ftxDb[i].id == ftxCtrl[thisNode][iFtxCtrl[thisNode]].id) &amp;&amp;(ftxDb[i].data==ftxCtrl[thisNode][iFtxCtrl[thisNode]].data) &amp;&amp; (ftxCtrl[thisNode][iFtxCtrl[thisNode]].pending[thisCh]==true)){
+
+            //20241008 thisch- -&gt; otherch
+/*
+            if(ftxDb[i].ifo[thisCh] ==true)    violated = true;
+            else if(ftxDb[i].imo[thisCh] == true)    violated =true;
+*/
+            if(ftxDb[i].ifo[otherCh] ==true)    violated = true;
+            else if(ftxDb[i].imo[otherCh] == true)    violated =true;
+        }
+    }
+    return violated;
+}
+
+bool someCorrectRxCtrl(){
+    bool exist=false;
+    for(i:int[0, NUM_NODES]){
+        if((i!=thisNode)&amp;&amp;(ctrlStates[i][thisCh] == CORRECT_CTRL))    exist = true;
+    }
+    return exist;
+}
+void setCrashed(){
+    ctrlStates[thisNode][thisCh] = FAULT_CTRL;
+    //20241008 set interrupt CAN_ERR
+    setInterrupt(thisNode, thisCh+INT_CAN0_ERR);
+}</declaration>
+		<location id="id4" x="-204" y="-34">
+			<name x="-264" y="-59">crashed</name>
+		</location>
+		<location id="id5" x="348" y="34">
+			<name x="297" y="17">wait_tx_event</name>
+		</location>
+		<location id="id6" x="-272" y="0">
+			<name x="-348" y="0">wait_rx_event</name>
+		</location>
+		<location id="id7" x="204" y="0">
+			<name x="170" y="8">wait_arbitration</name>
+		</location>
+		<location id="id8" x="0" y="0">
+			<name x="-34" y="-17">idle</name>
+		</location>
+		<init ref="id8"/>
+		<transition id="id9">
+			<source ref="id6"/>
+			<target ref="id8"/>
+			<label kind="guard" x="-272" y="119">!isFrmAcceptable()</label>
+			<label kind="synchronisation" x="-272" y="136">commErr[thisCh]?</label>
+			<nail x="-272" y="153"/>
+			<nail x="-68" y="153"/>
+		</transition>
+		<transition id="id10">
+			<source ref="id6"/>
+			<target ref="id8"/>
+			<label kind="guard" x="-238" y="68">isFrmAcceptable()</label>
+			<label kind="synchronisation" x="-238" y="85">commErr[thisCh]?</label>
+			<label kind="assignment" x="-238" y="102">frxSuccess()</label>
+			<nail x="-238" y="102"/>
+			<nail x="-68" y="102"/>
+		</transition>
+		<transition id="id11">
+			<source ref="id6"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="-204" y="34">commEvent[thisCh]?</label>
+			<label kind="assignment" x="-204" y="51">frxSuccess()</label>
+			<nail x="-204" y="68"/>
+			<nail x="-68" y="68"/>
+		</transition>
+		<transition id="id12">
+			<source ref="id5"/>
+			<target ref="id8"/>
+			<label kind="guard" x="229" y="119">isFtxCurrupted()</label>
+			<label kind="synchronisation" x="229" y="136">commErr[thisCh]?</label>
+			<nail x="348" y="153"/>
+			<nail x="136" y="153"/>
+		</transition>
+		<transition id="id13">
+			<source ref="id5"/>
+			<target ref="id8"/>
+			<label kind="guard" x="178" y="68">!isFtxCurrupted()</label>
+			<label kind="synchronisation" x="178" y="85">commErr[thisCh]?</label>
+			<label kind="assignment" x="178" y="102">ftxSuccess()</label>
+			<nail x="306" y="102"/>
+			<nail x="136" y="102"/>
+		</transition>
+		<transition id="id14">
+			<source ref="id5"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="153" y="34">commEvent[thisCh]?</label>
+			<label kind="assignment" x="153" y="51">ftxSuccess()</label>
+			<nail x="272" y="68"/>
+			<nail x="136" y="68"/>
+		</transition>
+		<transition id="id15">
+			<source ref="id8"/>
+			<target ref="id4"/>
+			<label kind="guard" x="-178" y="-51">!isCtrlViolatedAssum()</label>
+			<label kind="assignment" x="-178" y="-34">setCrashed()</label>
+			<nail x="-34" y="-34"/>
+		</transition>
+		<transition id="id16">
+			<source ref="id7"/>
+			<target ref="id5"/>
+			<label kind="guard" x="221" y="-34">txNode[thisCh]==thisNode</label>
+			<label kind="synchronisation" x="221" y="-17">transmit[thisCh]?</label>
+			<nail x="348" y="0"/>
+		</transition>
+		<transition id="id17">
+			<source ref="id7"/>
+			<target ref="id6"/>
+			<label kind="guard" x="-102" y="-127">txNode[thisCh]!=thisNode</label>
+			<label kind="synchronisation" x="-102" y="-110">transmit[thisCh]?</label>
+			<nail x="204" y="-93"/>
+			<nail x="-272" y="-93"/>
+		</transition>
+		<transition id="id18">
+			<source ref="id8"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="-246" y="0">transmit[thisCh]?</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id8"/>
+			<target ref="id7"/>
+			<label kind="guard" x="8" y="-93">!isCtrlTxBufEmpty() and
+isThisCtrlCorrect() and
+someCorrectRxCtrl() and
+!someInterruptPending()</label>
+			<label kind="synchronisation" x="17" y="-17">arbit[thisCh]!</label>
+			<label kind="assignment" x="17" y="0">updateArbitFrm()</label>
+		</transition>
+	</template>
+	<template>
+		<name>channelP</name>
+		<parameter>int[0, NUM_CH-1] thisCh, int[0, NUM_CH-1] otherCh</parameter>
+		<declaration>
+int[0, CONS_COMM_ERR_TH] consCommErr =0;
+
+bool isFrmReg2FtxDb(int[0, MAX_ID_NUM] ftxId, int[0, MAX_MSG_REQ] ftxData){
+    bool registered=false;
+    for(i:int[0, MAX_MSG_REQ]){
+        if((ftxDb[i].id == ftxId)&amp;&amp;(ftxDb[i].data == ftxData)&amp;&amp;(ftxDb[i].pending[thisCh] == true))    registered = true;
+    }
+    return registered;
+}
+void write2FtxDb(int[0, MAX_ID_NUM] ftxId, int[0, MAX_MSG_REQ] ftxData){
+    bool wrote=false;
+    for(i:int[0, MAX_MSG_REQ]){
+        if((ftxDb[i].id == ftxId)&amp;&amp;(ftxDb[i].data == ftxData)&amp;&amp;!wrote){
+            ftxDb[i].pending[thisCh] = true;
+            wrote = true;
+        }
+    }
+    if(!wrote){
+        ftxDb[iFtxDb].id = ftxId;
+        ftxDb[iFtxDb].data = ftxData;
+        ftxDb[iFtxDb].pending[thisCh] = true;
+        if(iFtxDb+1 != MAX_MSG_NUM)    iFtxDb++;
+    }
+    
+}
+void arbitFtx(){
+    int[0, MAX_ID_NUM] ftxId;
+    int[0, MAX_MSG_REQ] ftxData;
+    bool frmDecided = false;
+    for(i:int [0, MAX_ID_NUM]){
+        if(!frmDecided){
+            if(arbitFrms[i][thisCh].pending){
+                txNode[thisCh] = arbitFrms[i][thisCh].numNode;
+                frmDecided = true;
+                ftxId = arbitFrms[i][thisCh].id;
+                ftxData = arbitFrms[i][thisCh].data;
+            }
+        }
+        else{
+            arbitFrms[i][thisCh].pending = false;
+        }
+    }
+    if(!isFrmReg2FtxDb(ftxId, ftxData))    write2FtxDb(ftxId, ftxData);
+}
+void clearArbitFrm(){
+    for(i:int [0, MAX_ID_NUM]){
+        arbitFrms[i][thisCh].pending = false;
+    }
+}
+int[0, MAX_MSG_REQ] getFtxDbIndex(){
+    int[0, MAX_ID_NUM] ftxId;
+    int[0, MAX_MSG_REQ] ftxData;
+    int [0, MAX_MSG_REQ] iErrFtx;
+    for(i:int [0, MAX_ID_NUM]){
+        if(arbitFrms[i][thisCh].pending){
+            ftxId = arbitFrms[i][thisCh].id;
+            ftxData = arbitFrms[i][thisCh].data;
+        }
+    } 
+    for(i:int [0, MAX_MSG_REQ]){
+        if((ftxDb[i].id == ftxId) &amp;&amp;(ftxDb[i].data==ftxData) &amp;&amp; (ftxDb[i].pending[thisCh]==true)){
+            iErrFtx = i;
+        }
+    }  
+    return iErrFtx;  
+}
+
+void inconErrRetrans(int[0, NUM_NODES] numNode){
+    int [0, MAX_MSG_REQ] iErrFtx;
+    chErr[thisCh].inconErr = true;
+    chErr[thisCh].retransFtx = true;
+    if(numNode==txNode[thisCh]) chErr[thisCh].omissionNode = (numNode+1)%MAX_NODE;
+    else    chErr[thisCh].omissionNode = numNode;
+    // have to record about ifo happen
+    iErrFtx = getFtxDbIndex();
+    ftxDb[iErrFtx].ifo[thisCh] = true;
+}
+void inconErr(int[0, NUM_NODES] numNode){
+    int [0, MAX_MSG_REQ] iErrFtx;
+    chErr[thisCh].inconErr = true;
+    chErr[thisCh].retransFtx = false;
+    if(numNode==txNode[thisCh]) chErr[thisCh].omissionNode = (numNode+1)%MAX_NODE;
+    else    chErr[thisCh].omissionNode = numNode;
+    // have to record about imo happen
+    iErrFtx = getFtxDbIndex();
+    ftxDb[iErrFtx].imo[thisCh] = true;
+    // have to clear the pending of ftxDb
+    ftxDb[iErrFtx].pending[thisCh] = false;
+}
+void correctComm(){
+    int[0, MAX_MSG_REQ] iCorrectFtx;
+    iCorrectFtx = getFtxDbIndex();
+    ftxDb[iCorrectFtx].pending[thisCh] = false;
+    consCommErr=0;
+}
+bool isOtherChTxCtrlCorrect(){
+    if(ctrlStates[txNode[thisCh]][otherCh]== CORRECT_CTRL)    return true;
+    else    return false;
+}
+bool isOtherChHadIMO(){
+    int[0, MAX_MSG_REQ] iErrFtx;
+    bool hadIMO=false;
+    iErrFtx = getFtxDbIndex();
+    if(ftxDb[iErrFtx].imo[otherCh]) hadIMO=true;
+    return hadIMO;
+}</declaration>
+		<location id="id20" x="238" y="119">
+			<name x="204" y="127">ifo_fault</name>
+			<committed/>
+		</location>
+		<location id="id21" x="238" y="34">
+			<name x="195" y="42">imo_fault</name>
+			<committed/>
+		</location>
+		<location id="id22" x="102" y="34">
+			<name x="8" y="25">intermission</name>
+		</location>
+		<location id="id23" x="510" y="33">
+			<name x="459" y="-9">signaling_complete</name>
+			<committed/>
+		</location>
+		<location id="id24" x="374" y="-67">
+			<name x="364" y="-101">arbit_complete</name>
+		</location>
+		<location id="id25" x="238" y="-67">
+			<name x="204" y="-58">arbitration</name>
+		</location>
+		<location id="id26" x="102" y="-67">
+			<name x="60" y="-84">idle</name>
+		</location>
+		<init ref="id26"/>
+		<transition id="id27">
+			<source ref="id20"/>
+			<target ref="id22"/>
+			<label kind="synchronisation" x="110" y="102">commErr[thisCh]!</label>
+			<nail x="102" y="119"/>
+		</transition>
+		<transition id="id28">
+			<source ref="id23"/>
+			<target ref="id20"/>
+			<label kind="select" x="255" y="76">omitNode:int[1,NUM_NODES-1]</label>
+			<label kind="guard" x="255" y="93">consCommErr&lt;CONS_COMM_ERR_TH</label>
+			<label kind="assignment" x="255" y="119">consCommErr++,
+inconErrRetrans(omitNode)</label>
+			<nail x="510" y="119"/>
+		</transition>
+		<transition id="id29">
+			<source ref="id21"/>
+			<target ref="id22"/>
+			<label kind="synchronisation" x="119" y="8">commErr[thisCh]!</label>
+		</transition>
+		<transition id="id30">
+			<source ref="id23"/>
+			<target ref="id21"/>
+			<label kind="select" x="255" y="-42">omitNode:int[1, NUM_NODES-1]</label>
+			<label kind="guard" x="255" y="-26">isOtherChTxCtrlCorrect() and
+!isOtherChHadIMO() and
+consCommErr&lt;CONS_COMM_ERR_TH</label>
+			<label kind="assignment" x="255" y="34">consCommErr++,
+inconErr(omitNode)</label>
+		</transition>
+		<transition id="id31">
+			<source ref="id24"/>
+			<target ref="id23"/>
+			<label kind="synchronisation" x="392" y="-84">transmit[thisCh]!</label>
+			<nail x="510" y="-67"/>
+		</transition>
+		<transition id="id32">
+			<source ref="id22"/>
+			<target ref="id26"/>
+			<label kind="assignment" x="0" y="-17">clearArbitFrm()</label>
+		</transition>
+		<transition id="id33">
+			<source ref="id23"/>
+			<target ref="id22"/>
+			<label kind="synchronisation" x="187" y="161">commEvent[thisCh]!</label>
+			<label kind="assignment" x="187" y="178">correctComm()</label>
+			<nail x="510" y="178"/>
+			<nail x="102" y="178"/>
+		</transition>
+		<transition id="id34">
+			<source ref="id25"/>
+			<target ref="id24"/>
+			<label kind="assignment" x="280" y="-67">arbitFtx()</label>
+		</transition>
+		<transition id="id35">
+			<source ref="id25"/>
+			<target ref="id25"/>
+			<label kind="synchronisation" x="204" y="-118">arbit[thisCh]?</label>
+			<nail x="264" y="-101"/>
+			<nail x="213" y="-101"/>
+		</transition>
+		<transition id="id36">
+			<source ref="id26"/>
+			<target ref="id25"/>
+			<label kind="synchronisation" x="110" y="-92">arbit[thisCh]?</label>
+		</transition>
+	</template>
+	<template>
+		<name>ftxIsrP</name>
+		<parameter>int[0,NUM_NODES] thisNode, int[INT_TX0, INT_TX1] thisIntSrc</parameter>
+		<declaration>/*
+void txRoutine(){
+    int[0,NUM_CH-1] thisCh = thisIntSrc - INT_TX0;
+    int[0,NUM_CH-1] otherCh = (thisCh+1)%2;
+    ftxDrv[thisNode][iFtxDrv[thisNode]].pending[thisCh] = false;
+    if(ftxDrv[thisNode][iFtxDrv[thisNode]].pending[otherCh] == true){
+        mtxApp[thisNode][iMtxApp[thisNode]].pending = false;
+    }
+}*/
+
+void txRoutine(){
+    int[0,NUM_CH-1] thisCh = thisIntSrc - INT_TX0;
+    int[0,NUM_CH-1] otherCh = (thisCh+1)%2;
+    ftxDrv[thisNode][iFtxDrv[thisNode]].pending[thisCh] = false;
+    
+    //correction 20241008
+    if(ftxDrv[thisNode][iFtxDrv[thisNode]].pending[otherCh] == false){
+        mtxApp[thisNode][iMtxApp[thisNode]].pending = false;
+        txTmrActivated = false;
+    }
+    else if(chStates[thisNode][otherCh]==CH_FAILURE){
+    //exit routine;
+    }
+    else{
+        mtxApp[thisNode][iMtxApp[thisNode]].pending = false;
+        txTmrActivated = false;
+    }
+}</declaration>
+		<location id="id37" x="170" y="68">
+			<name x="178" y="42">executed</name>
+			<committed/>
+		</location>
+		<location id="id38" x="0" y="0">
+			<name x="-10" y="-34">idle</name>
+		</location>
+		<init ref="id38"/>
+		<transition id="id39">
+			<source ref="id37"/>
+			<target ref="id38"/>
+			<label kind="synchronisation" x="18" y="85">isrStop[thisNode]!</label>
+			<label kind="assignment" x="18" y="102">clearInterrupt(thisNode, thisIntSrc)</label>
+			<nail x="170" y="102"/>
+			<nail x="0" y="102"/>
+		</transition>
+		<transition id="id40">
+			<source ref="id38"/>
+			<target ref="id37"/>
+			<label kind="guard" x="18" y="-34">isNextInterrupt(thisNode, thisIntSrc)</label>
+			<label kind="synchronisation" x="18" y="-17">isrExecute[thisNode]?</label>
+			<label kind="assignment" x="18" y="0">txRoutine()</label>
+			<nail x="170" y="0"/>
+		</transition>
+	</template>
+	<template>
+		<name>frxIsrP</name>
+		<parameter>int[0,NUM_NODES] thisNode, int[INT_RX0, INT_RX1] thisIntSrc</parameter>
+		<declaration>void rxRoutine(){
+    int[0, NUM_CH-1] thisCh = thisIntSrc-INT_RX0;
+    int[0, NUM_CH-1] otherCh = (thisCh+1)%2;
+    // Capture the received frame contents before advancing the index (E8).
+    int[0, MAX_ID_NUM] rxId = frxCtrl[thisNode][iFrxCtrl[thisNode]].id;
+    int[0, MAX_MSG_NUM] rxData = frxCtrl[thisNode][iFrxCtrl[thisNode]].data;
+    bool inWindow = false;
+    bool tidMatch = true;
+
+    //common code
+    frxCtrl[thisNode][iFrxCtrl[thisNode]].pending[thisCh] = false;
+
+    //flow chart rx_cnt[x,fID]++
+    rxCnt[thisNode][thisCh]++;
+    inWindow = ((rxCnt[thisNode][thisCh]+rxCnt[thisNode][otherCh]) &gt; 1);
+
+    // ===== E8: suppression guard =====
+    //   time only (prior work)   : suppress &lt;- inWindow
+    //   TID-augmented (this work): suppress &lt;- inWindow and (TID == lastTid)
+    if(USE_TID_GUARD){
+        tidMatch = (hasDeliveredIn(thisNode) and
+                    ((rxData % TID_DOMAIN) == (lastDeliveredData(thisNode) % TID_DOMAIN)));
+    }
+
+    if(inWindow and tidMatch){
+        // E8 instrumentation: suppressing a 'new instance' according to ground truth is a false suppression.
+        // The comparison reference is derived from mrxApp, so no extra state is needed (only a 1-bit flag is added).
+        if(hasDeliveredIn(thisNode) and (rxData != lastDeliveredData(thisNode))){
+            sawFalseSuppress = true;
+        }
+        //replicate frame has received -- eliminate rx. frame
+        if(rxCnt[thisNode][thisCh] == 1){
+            frxDrv[thisNode][iFrxDrv[thisNode]].pending[thisCh] = true;
+        }
+    }
+    else{
+        // Window is open but TID differs = a new instance that arrived outside the envelope.
+        // Close the reception window of the previous instance and advance the buffer index (same effect as an rx timeout).
+        if(inWindow){
+            rxCnt[thisNode][0] = 0;
+            rxCnt[thisNode][1] = 0;
+            if((iMrxApp[thisNode]+1) &lt; MAX_MSG_NUM){
+                iMrxApp[thisNode]++;
+                iFrxDrv[thisNode]++;
+                iFrxCtrl[thisNode]++;
+            }
+            rxCnt[thisNode][thisCh] = 1;
+        }
+        // rx_tmr activate
+        rxTmrActivated[thisNode] = true;
+
+        //notice message rx
+        frxDrv[thisNode][iFrxDrv[thisNode]].id = rxId;
+        frxDrv[thisNode][iFrxDrv[thisNode]].data = rxData;
+        frxDrv[thisNode][iFrxDrv[thisNode]].pending[thisCh] = true;
+        // save the frm info to app buffer
+        mrxApp[thisNode][iMrxApp[thisNode]].id = rxId;
+        mrxApp[thisNode][iMrxApp[thisNode]].data = rxData;
+        mrxApp[thisNode][iMrxApp[thisNode]].pending = true;
+    }
+}
+
+</declaration>
+		<location id="id41" x="170" y="68">
+			<name x="187" y="59">executed</name>
+			<committed/>
+		</location>
+		<location id="id42" x="0" y="0">
+			<name x="-10" y="-34">idle</name>
+		</location>
+		<init ref="id42"/>
+		<transition id="id43">
+			<source ref="id41"/>
+			<target ref="id42"/>
+			<label kind="synchronisation" x="17" y="85">isrStop[thisNode]!</label>
+			<label kind="assignment" x="17" y="102">clearInterrupt(thisNode, thisIntSrc)</label>
+			<nail x="170" y="102"/>
+			<nail x="0" y="102"/>
+		</transition>
+		<transition id="id44">
+			<source ref="id42"/>
+			<target ref="id41"/>
+			<label kind="guard" x="18" y="-34">isNextInterrupt(thisNode, thisIntSrc)</label>
+			<label kind="synchronisation" x="18" y="-17">isrExecute[thisNode]?</label>
+			<label kind="assignment" x="18" y="0">rxRoutine()</label>
+			<nail x="170" y="0"/>
+		</transition>
+	</template>
+	<template>
+		<name>txTimerP</name>
+		<parameter>int[0, NUM_NODES] thisNode</parameter>
+		<declaration>//20241008 corrected update part "setInterrupt(thisNode, INT_RX_TIMEOUT)" -&gt; "setInterrupt(thisNode, INT_TX_TIMEOUT)"
+
+bool hasTransmissionTimeExceeded(){
+    bool timeout=false;
+    if(!ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH0] and ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH1]){
+        if(ctrlStates[thisNode][CH1] == FAULT_CTRL)    timeout=true;
+    }
+    else if(!ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH1] and ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH0]){
+        if(ctrlStates[thisNode][CH0] == FAULT_CTRL)    timeout=true;
+    }
+    return timeout;
+}</declaration>
+		<location id="id45" x="195" y="51">
+			<name x="212" y="34">timeout</name>
+			<committed/>
+		</location>
+		<location id="id46" x="-34" y="0">
+			<name x="-44" y="-34">idle</name>
+		</location>
+		<init ref="id46"/>
+		<transition id="id47">
+			<source ref="id45"/>
+			<target ref="id46"/>
+			<nail x="-34" y="51"/>
+		</transition>
+		<transition id="id48">
+			<source ref="id46"/>
+			<target ref="id45"/>
+			<label kind="guard" x="-8" y="-59">!someInterruptPending() and
+hasTransmissionTimeExceeded() and 
+txTmrActivated</label>
+			<label kind="assignment" x="-16" y="0">setInterrupt(thisNode, INT_TX_TIMEOUT)</label>
+			<nail x="195" y="0"/>
+		</transition>
+	</template>
+	<template>
+		<name>txTimerIsrP</name>
+		<parameter>int[0,NUM_NODES] thisNode, int[INT_TX_TIMEOUT, INT_TX_TIMEOUT] thisIntSrc</parameter>
+		<declaration>/*
+void ftxTimeoutProcess(){
+    if(!ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH0] and ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH1])    ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH1] = false;
+    else if(!ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH1] and ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH0])    ftxDrv[thisNode][iFtxDrv[thisNode]].pending[CH0] = false;
+}
+*/
+//20241008
+void mtxTimeoutRoutine(){
+    //update channel state as failure if frame tx. request valid
+    for(iChannel:int[0,NUM_CH-1]){
+        if(ftxDrv[thisNode][iFtxDrv[thisNode]].pending[iChannel]){
+            chStates[thisNode][iChannel] = CH_FAILURE;
+            //clear ftxDrv.pending
+//            ftxDrv[thisNode][iFtxDrv[thisNode]].pending[iChannel] = false;
+            //clear ftxCtrl.pending 
+//            ftxCtrl[thisNode][iFtxDrv[thisNode]].pending[iChannel] = false;
+        }
+    }
+    // if any channel state is normal
+    if( (chStates[thisNode][0]==CH_NORMAL) || (chStates[thisNode][1]==CH_NORMAL)){
+        //notice message tx success
+        mtxApp[thisNode][iMtxApp[thisNode]].pending = false;
+    }
+    //else if is there any channel with invalid frame tx. request
+    else if( !ftxDrv[thisNode][iFtxDrv[thisNode]].pending[0] || !ftxDrv[thisNode][iFtxDrv[thisNode]].pending[1] ){
+        //notice message tx success    
+        mtxApp[thisNode][iMtxApp[thisNode]].pending = false;
+    }
+    //else 
+    else{
+        //notice message tx failed   equal do nothing
+    }
+    //clear frame tx request, deactivate tx_tmr
+    for(iChannel:int[0,NUM_CH-1]){
+        if(ftxDrv[thisNode][iFtxDrv[thisNode]].pending[iChannel]){
+            //clear ftxDrv.pending
+            ftxDrv[thisNode][iFtxDrv[thisNode]].pending[iChannel] = false;
+            //clear ftxCtrl.pending 
+            ftxCtrl[thisNode][iFtxDrv[thisNode]].pending[iChannel] = false;
+        }
+    }
+    txTmrActivated = false;
+}</declaration>
+		<location id="id49" x="204" y="34">
+			<name x="204" y="42">executed</name>
+			<committed/>
+		</location>
+		<location id="id50" x="0" y="0">
+			<name x="-10" y="-34">idle</name>
+		</location>
+		<init ref="id50"/>
+		<transition id="id51">
+			<source ref="id49"/>
+			<target ref="id50"/>
+			<label kind="synchronisation" x="18" y="51">isrStop[thisNode]!</label>
+			<label kind="assignment" x="18" y="68">clearInterrupt(thisNode, thisIntSrc)</label>
+			<nail x="204" y="68"/>
+			<nail x="0" y="68"/>
+		</transition>
+		<transition id="id52">
+			<source ref="id50"/>
+			<target ref="id49"/>
+			<label kind="guard" x="18" y="-34">isNextInterrupt(thisNode, thisIntSrc)</label>
+			<label kind="synchronisation" x="18" y="-17">isrExecute[thisNode]?</label>
+			<label kind="assignment" x="18" y="0">mtxTimeoutRoutine()</label>
+			<nail x="204" y="0"/>
+		</transition>
+	</template>
+	<template>
+		<name>rxTimerP</name>
+		<parameter>int[0, NUM_NODES] thisNode</parameter>
+		<declaration>bool hasReceptionTimeExceeded(){
+    bool receptionTimeExceeded = false;
+    int[0, 0] frmTxNode=0;
+    if(frxDrv[thisNode][iFrxDrv[thisNode]].pending[CH0] or frxDrv[thisNode][iFrxDrv[thisNode]].pending[CH1]){
+        if(!ftxDrv[frmTxNode][iFtxDrv[frmTxNode]].pending[CH0] and !ftxDrv[frmTxNode][iFtxDrv[frmTxNode]].pending[CH1]){
+            receptionTimeExceeded = true;
+        }
+    }
+    return receptionTimeExceeded;
+}
+</declaration>
+		<location id="id53" x="195" y="85">
+			<name x="212" y="68">timeout</name>
+			<committed/>
+		</location>
+		<location id="id54" x="-34" y="34">
+			<name x="-44" y="0">idle</name>
+		</location>
+		<init ref="id54"/>
+		<transition id="id55">
+			<source ref="id53"/>
+			<target ref="id54"/>
+			<nail x="136" y="85"/>
+			<nail x="-34" y="85"/>
+		</transition>
+		<transition id="id56">
+			<source ref="id54"/>
+			<target ref="id53"/>
+			<label kind="guard" x="-8" y="-25">!someInterruptPending() and
+hasReceptionTimeExceeded() and
+rxTmrActivated[thisNode]</label>
+			<label kind="assignment" x="-16" y="34">setInterrupt(thisNode, INT_RX_TIMEOUT)</label>
+			<nail x="195" y="34"/>
+		</transition>
+	</template>
+	<template>
+		<name>rxTimerIsrP</name>
+		<parameter>int[0,NUM_NODES] thisNode, int[INT_RX_TIMEOUT, INT_RX_TIMEOUT] thisIntSrc</parameter>
+		<declaration>/*
+void clearRxPending(){
+    int[0, 0] frmTxNode=0;
+    //wiered condition, 
+    if(frxDrv[thisNode][iFrxDrv[thisNode]].pending[CH0] or frxDrv[thisNode][iFrxDrv[thisNode]].pending[CH1]){
+        // if ftx done in both channel. maybe condition for rxTmr timeout
+        if(!ftxDrv[frmTxNode][iFtxDrv[frmTxNode]].pending[CH0] and !ftxDrv[frmTxNode][iFtxDrv[frmTxNode]].pending[CH1]){
+            //
+            frxDrv[thisNode][iFrxDrv[thisNode]].pending[CH0] = false;
+            frxDrv[thisNode][iFrxDrv[thisNode]].pending[CH1] = false;
+        }
+    }
+    // reception index update
+    if((iMrxApp[thisNode]+1)&lt;MAX_MSG_NUM){
+        iMrxApp[thisNode]++;
+        iFrxDrv[thisNode]++;
+        iFrxCtrl[thisNode]++;
+    }
+}*/
+//20241008 
+void rxTimeoutRoutine(){
+    // update omission degree    
+    for(iChannel:int[0,NUM_CH-1]){
+        if(rxCnt[thisNode][0]&lt;1){
+            omissionDeg[thisNode][iChannel]++;    
+        }
+        else if(omissionDeg[thisNode][iChannel] &lt; 1){
+            omissionDeg[thisNode][iChannel] = 0;
+        }
+        else{
+            omissionDeg[thisNode][iChannel]--;
+        }
+    }    
+    // check od exceeds od_th and update chStates if od exceeds od_th
+    for(iChannel:int[0,NUM_CH-1]){
+        if(omissionDeg[thisNode][iChannel]&gt;OMISSION_DEG_TH){
+            chStates[thisNode][iChannel] = CH_FAILURE;
+        }
+    }
+    // clear rxCnt for next period msg. rx. 
+    rxCnt[thisNode][0]=0;
+    rxCnt[thisNode][1]=0;
+    // rx_tmr deactivate
+    rxTmrActivated[thisNode] = false;
+    // reception index update
+    if((iMrxApp[thisNode]+1)&lt;MAX_MSG_NUM){
+        iMrxApp[thisNode]++;
+        iFrxDrv[thisNode]++;
+        iFrxCtrl[thisNode]++;
+    }
+}
+</declaration>
+		<location id="id57" x="195" y="34">
+			<name x="212" y="25">executed</name>
+			<committed/>
+		</location>
+		<location id="id58" x="0" y="0">
+			<name x="-10" y="-34">idle</name>
+		</location>
+		<init ref="id58"/>
+		<transition id="id59">
+			<source ref="id57"/>
+			<target ref="id58"/>
+			<label kind="synchronisation" x="17" y="51">isrStop[thisNode]!</label>
+			<label kind="assignment" x="17" y="68">clearInterrupt(thisNode, thisIntSrc)</label>
+			<nail x="195" y="68"/>
+			<nail x="0" y="68"/>
+		</transition>
+		<transition id="id60">
+			<source ref="id58"/>
+			<target ref="id57"/>
+			<label kind="guard" x="18" y="-34">isNextInterrupt(thisNode, thisIntSrc)</label>
+			<label kind="synchronisation" x="18" y="-17">isrExecute[thisNode]?</label>
+			<label kind="assignment" x="18" y="0">rxTimeoutRoutine()</label>
+			<nail x="195" y="0"/>
+		</transition>
+	</template>
+	<template>
+		<name>canErrIsrP</name>
+		<parameter>int[0,NUM_NODES] thisNode, int[INT_CAN0_ERR, INT_CAN1_ERR] thisIntSrc</parameter>
+		<declaration>void chMonitorRoutine(){
+    int[0, NUM_CH-1] thisCh = thisIntSrc-INT_CAN0_ERR;
+    //update channel state
+    chStates[thisNode][thisCh] = CH_FAILURE;
+}</declaration>
+		<location id="id61" x="0" y="0">
+			<name x="-10" y="-34">idle</name>
+		</location>
+		<location id="id62" x="178" y="85">
+			<name x="195" y="68">executed</name>
+			<committed/>
+		</location>
+		<init ref="id61"/>
+		<transition id="id63">
+			<source ref="id62"/>
+			<target ref="id61"/>
+			<label kind="synchronisation" x="0" y="85">isrStop[thisNode]!</label>
+			<label kind="assignment" x="0" y="102">clearInterrupt(thisNode, thisIntSrc)</label>
+			<nail x="0" y="85"/>
+		</transition>
+		<transition id="id64">
+			<source ref="id61"/>
+			<target ref="id62"/>
+			<label kind="guard" x="34" y="-51">isNextInterrupt(thisNode, thisIntSrc)</label>
+			<label kind="synchronisation" x="34" y="-34">isrExecute[thisNode]?</label>
+			<label kind="assignment" x="34" y="-17">chMonitorRoutine()</label>
+			<nail x="178" y="0"/>
+		</transition>
+	</template>
+	<template>
+		<name>isrTriggerP</name>
+		<parameter>int[0,NUM_NODES] thisNode</parameter>
+		<location id="id65" x="170" y="34">
+			<name x="178" y="8">isrTriggered</name>
+		</location>
+		<location id="id66" x="0" y="0">
+			<name x="-10" y="-34">idle</name>
+		</location>
+		<init ref="id66"/>
+		<transition id="id67">
+			<source ref="id65"/>
+			<target ref="id66"/>
+			<label kind="synchronisation" x="18" y="51">isrStop[thisNode]?</label>
+			<nail x="170" y="68"/>
+			<nail x="0" y="68"/>
+		</transition>
+		<transition id="id68">
+			<source ref="id66"/>
+			<target ref="id65"/>
+			<label kind="guard" x="18" y="-34">someInterruptPending()</label>
+			<label kind="synchronisation" x="18" y="-17">isrExecute[thisNode]!</label>
+			<nail x="170" y="0"/>
+		</transition>
+	</template>
+	<template>
+		<name>initP</name>
+		<declaration>void initVariables()
+{
+    //init chStates as normal: CH_FAILURE = false, CH_NORMAL = true
+
+    for(iNode:int[0,MAX_NODE-1]){
+        for(iChannel:int[0,NUM_CH-1]){
+            chStates[iNode][iChannel] = CH_NORMAL;
+            rxCnt[iNode][iChannel]= 0;
+            omissionDeg[iNode][iChannel]= 0;
+        }
+    }
+
+
+}
+</declaration>
+		<location id="id69" x="-629" y="-178">
+			<name x="-639" y="-212">initStart</name>
+			<committed/>
+		</location>
+		<location id="id70" x="-459" y="-178">
+			<name x="-469" y="-212">initEnd</name>
+		</location>
+		<init ref="id69"/>
+		<transition id="id71">
+			<source ref="id69"/>
+			<target ref="id70"/>
+			<label kind="assignment" x="-603" y="-178">initVariables()</label>
+		</transition>
+	</template>
+	<system>// Place template instantiations here.
+initVar = initP();
+app0 = appP(0);
+ctrl00 = ctrlP(0,0,1);
+ctrl01 = ctrlP(0,1,0);
+ctrl10 = ctrlP(1,0,1);
+ctrl11 = ctrlP(1,1,0);
+ctrl20 = ctrlP(2,0,1);
+ctrl21 = ctrlP(2,1,0);
+
+ch0 = channelP(0,1);
+ch1 = channelP(1,0);
+ftxIsr00 = ftxIsrP(0,INT_TX0);
+ftxIsr01 = ftxIsrP(0, INT_TX1);
+txTimer0 = txTimerP(0);
+txTimerIsr0 = txTimerIsrP(0, INT_TX_TIMEOUT);
+
+frxIsr10 = frxIsrP(1, INT_RX0);
+frxIsr11 = frxIsrP(1, INT_RX1);
+rxTimer1 = rxTimerP(1);
+rxTimerIsr1 = rxTimerIsrP(1, INT_RX_TIMEOUT);
+
+frxIsr20 = frxIsrP(2, INT_RX0);
+frxIsr21 = frxIsrP(2, INT_RX1);
+rxTimer2 = rxTimerP(2);
+rxTimerIsr2 = rxTimerIsrP(2, INT_RX_TIMEOUT);
+
+canErrIsr00 = canErrIsrP(0, INT_CAN0_ERR);
+canErrIsr01 = canErrIsrP(0, INT_CAN1_ERR);
+canErrIsr10 = canErrIsrP(1, INT_CAN0_ERR);
+canErrIsr11 = canErrIsrP(1, INT_CAN1_ERR);
+canErrIsr20 = canErrIsrP(2, INT_CAN0_ERR);
+canErrIsr21 = canErrIsrP(2, INT_CAN1_ERR);
+
+isrTrigger0 = isrTriggerP(0);
+isrTrigger1 = isrTriggerP(1);
+isrTrigger2 = isrTriggerP(2);
+// List one or more processes to be composed into a system.
+system ctrl00, ctrl01, ctrl10, ctrl11, ctrl20, ctrl21, ch0, ch1, ftxIsr00, ftxIsr01, frxIsr10, frxIsr11, frxIsr20, frxIsr21,
+        rxTimer1, rxTimerIsr1, rxTimer2, rxTimerIsr2,txTimer0, txTimerIsr0, canErrIsr00, canErrIsr01, canErrIsr10, 
+        canErrIsr11, canErrIsr20, canErrIsr21, isrTrigger0, isrTrigger1, isrTrigger2, app0, initVar;
+    </system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] forall(nthMtxReq:int[0, MAX_MSG_REQ]) (
+	hasCorrectMtx(nthMtxReq) imply hasCorrectMrx(nthMtxReq)
+)
+			</formula>
+			<comment>Property 1. Validity
+			</comment>
+			<result outcome="success" type="quality" timestamp="2024-10-09 01:26:01 +0900">
+				<option key="--diagnostic" value="0"/>
+			</result>
+		</query>
+		<query>
+			<formula>A[] forall(numRcvNode:int[1, NUM_NODES])(
+	forall(nthMtxReq:int[0, MAX_MSG_REQ])(
+		hasCorrectMrxFinished(numRcvNode, nthMtxReq) imply 
+		hasCorrectMrxAtOtherNode(numRcvNode, nthMtxReq)
+	)
+)
+			</formula>
+			<comment>Property 2. Agreement
+			</comment>
+		</query>
+		<query>
+			<formula>A[] forall(numRcvNode:int[1, NUM_NODES]) !hasDupMsg(numRcvNode)
+			</formula>
+			<comment>Property 3. At-most once delivery
+			</comment>
+		</query>
+	</queries>
+</nta>

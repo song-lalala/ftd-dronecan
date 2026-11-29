@@ -1,0 +1,4998 @@
+version 3
+run FullB_GE_FTD_time-14-20260724-00:10:43-62804
+attr configname FullB_GE_FTD_time
+attr datetime 20260724-00:10:43
+attr datetimef 20260724-001043
+attr experiment FullB_GE_FTD_time
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network FtdCanFullNetwork
+attr processid 62804
+attr repetition 14
+attr replication #14
+attr resultdir results
+attr runnumber 14
+attr seedset 14
+config description "동일 환경, FTD 원형(time dedup): 전 메시지셋에서 원형 vs transferId 비교(갭③)"
+config extends FullB_GE_FTD
+config **.dedupPolicy "\"time\""
+config description "동결 메시지셋 전 플로우 + 양 채널 독립 GE 버스트 + FTD-CAN-U(tid): CH 플로우 방어 관찰"
+config extends FullB_L1
+config repeat 30
+config **.errorModel "\"ge\""
+config **.geBerB 1e-2
+config **.dedupPolicy "\"transferId\""
+config description "동결 메시지셋 전 플로우 주입 — 부하수준 L1"
+config network FtdCanFullNetwork
+config sim-time-limit 60s
+config cmdenv-express-mode true
+config *.numSenders 24
+config *.snd[0].sender true
+config *.snd[0].canId 0
+config *.snd[0].period 0.002500000s
+config *.snd[0].startTime 0.001000s
+config *.snd[0].deadline 0.002500s
+config *.snd[0].dedupWindow 0.000340000s
+config *.snd[1].sender true
+config *.snd[1].canId 1
+config *.snd[1].period 0.100000000s
+config *.snd[1].startTime 0.001213s
+config *.snd[1].deadline 0.050000s
+config *.snd[1].dedupWindow 0.000500000s
+config *.snd[2].sender true
+config *.snd[2].canId 2
+config *.snd[2].period 0.005000000s
+config *.snd[2].startTime 0.001426s
+config *.snd[2].framesPerTransfer 4
+config *.snd[2].deadline 0.005000s
+config *.snd[2].dedupWindow 0.000660000s
+config *.snd[3].sender true
+config *.snd[3].canId 4
+config *.snd[3].period 0.020000000s
+config *.snd[3].startTime 0.001639s
+config *.snd[3].framesPerTransfer 4
+config *.snd[3].deadline 0.020000s
+config *.snd[3].dedupWindow 0.001300000s
+config *.snd[4].sender true
+config *.snd[4].canId 6
+config *.snd[4].period 0.100000000s
+config *.snd[4].startTime 0.001852s
+config *.snd[4].dualSend false
+config *.snd[4].deadline 0.100000s
+config *.snd[4].dedupWindow 0.000000000s
+config *.snd[5].sender true
+config *.snd[5].canId 8
+config *.snd[5].period 0.050000000s
+config *.snd[5].startTime 0.002065s
+config *.snd[5].deadline 0.100000s
+config *.snd[5].dedupWindow 0.002100000s
+config *.snd[6].sender true
+config *.snd[6].canId 9
+config *.snd[6].period 0.040000000s
+config *.snd[6].startTime 0.002278s
+config *.snd[6].deadline 0.100000s
+config *.snd[6].dedupWindow 0.002260000s
+config *.snd[7].sender true
+config *.snd[7].canId 10
+config *.snd[7].period 0.200000000s
+config *.snd[7].startTime 0.002491s
+config *.snd[7].framesPerTransfer 10
+config *.snd[7].deadline 0.200000s
+config *.snd[7].dedupWindow 0.002420000s
+config *.snd[8].sender true
+config *.snd[8].canId 11
+config *.snd[8].period 1.000000000s
+config *.snd[8].startTime 0.002704s
+config *.snd[8].framesPerTransfer 2
+config *.snd[8].dualSend false
+config *.snd[8].deadline 1.000000s
+config *.snd[8].dedupWindow 0.000000000s
+config *.snd[9].sender true
+config *.snd[9].canId 12
+config *.snd[9].period 0.100000000s
+config *.snd[9].startTime 0.002917s
+config *.snd[9].framesPerTransfer 3
+config *.snd[9].dualSend false
+config *.snd[9].deadline 0.100000s
+config *.snd[9].dedupWindow 0.000000000s
+config *.snd[10].sender true
+config *.snd[10].canId 12
+config *.snd[10].period 0.100000000s
+config *.snd[10].startTime 0.003130s
+config *.snd[10].framesPerTransfer 3
+config *.snd[10].dualSend false
+config *.snd[10].deadline 0.100000s
+config *.snd[10].dedupWindow 0.000000000s
+config *.snd[11].sender true
+config *.snd[11].canId 12
+config *.snd[11].period 0.100000000s
+config *.snd[11].startTime 0.003343s
+config *.snd[11].framesPerTransfer 3
+config *.snd[11].dualSend false
+config *.snd[11].deadline 0.100000s
+config *.snd[11].dedupWindow 0.000000000s
+config *.snd[12].sender true
+config *.snd[12].canId 12
+config *.snd[12].period 0.100000000s
+config *.snd[12].startTime 0.003556s
+config *.snd[12].framesPerTransfer 3
+config *.snd[12].dualSend false
+config *.snd[12].deadline 0.100000s
+config *.snd[12].dedupWindow 0.000000000s
+config *.snd[13].sender true
+config *.snd[13].canId 14
+config *.snd[13].period 0.200000000s
+config *.snd[13].startTime 0.003769s
+config *.snd[13].framesPerTransfer 7
+config *.snd[13].dualSend false
+config *.snd[13].deadline 0.200000s
+config *.snd[13].dedupWindow 0.000000000s
+config *.snd[14].sender true
+config *.snd[14].canId 20
+config *.snd[14].period 1.000000000s
+config *.snd[14].startTime 0.003982s
+config *.snd[14].dualSend false
+config *.snd[14].deadline 1.000000s
+config *.snd[14].dedupWindow 0.000000000s
+config *.snd[15].sender true
+config *.snd[15].canId 20
+config *.snd[15].period 1.000000000s
+config *.snd[15].startTime 0.004195s
+config *.snd[15].dualSend false
+config *.snd[15].deadline 1.000000s
+config *.snd[15].dedupWindow 0.000000000s
+config *.snd[16].sender true
+config *.snd[16].canId 20
+config *.snd[16].period 1.000000000s
+config *.snd[16].startTime 0.004408s
+config *.snd[16].dualSend false
+config *.snd[16].deadline 1.000000s
+config *.snd[16].dedupWindow 0.000000000s
+config *.snd[17].sender true
+config *.snd[17].canId 20
+config *.snd[17].period 1.000000000s
+config *.snd[17].startTime 0.004621s
+config *.snd[17].dualSend false
+config *.snd[17].deadline 1.000000s
+config *.snd[17].dedupWindow 0.000000000s
+config *.snd[18].sender true
+config *.snd[18].canId 20
+config *.snd[18].period 1.000000000s
+config *.snd[18].startTime 0.004834s
+config *.snd[18].dualSend false
+config *.snd[18].deadline 1.000000s
+config *.snd[18].dedupWindow 0.000000000s
+config *.snd[19].sender true
+config *.snd[19].canId 20
+config *.snd[19].period 1.000000000s
+config *.snd[19].startTime 0.005047s
+config *.snd[19].dualSend false
+config *.snd[19].deadline 1.000000s
+config *.snd[19].dedupWindow 0.000000000s
+config *.snd[20].sender true
+config *.snd[20].canId 20
+config *.snd[20].period 1.000000000s
+config *.snd[20].startTime 0.005260s
+config *.snd[20].dualSend false
+config *.snd[20].deadline 1.000000s
+config *.snd[20].dedupWindow 0.000000000s
+config *.snd[21].sender true
+config *.snd[21].canId 20
+config *.snd[21].period 1.000000000s
+config *.snd[21].startTime 0.005473s
+config *.snd[21].dualSend false
+config *.snd[21].deadline 1.000000s
+config *.snd[21].dedupWindow 0.000000000s
+config *.snd[22].sender true
+config *.snd[22].canId 24
+config *.snd[22].period 0.050000000s
+config *.snd[22].startTime 0.005686s
+config *.snd[22].framesPerTransfer 7
+config *.snd[22].dualSend false
+config *.snd[22].dedupWindow 0.000000000s
+config *.snd[23].sender true
+config *.snd[23].canId 28
+config *.snd[23].period 0.008000000s
+config *.snd[23].startTime 0.005899s
+config *.snd[23].dualSend false
+config *.snd[23].dedupWindow 0.000000000s
+config network CanDemoNetwork
+config sim-time-limit 5s
+config cmdenv-express-mode true
+config **.bus.bitrate 1e6
+
+par FtdCanFullNetwork.busA typename "\"CanBus\""
+par FtdCanFullNetwork.busA bitrate 1e+06
+par FtdCanFullNetwork.busA dataBitrate 5e+06
+par FtdCanFullNetwork.busA mode "\"classic\""
+par FtdCanFullNetwork.busA errorModel "\"ge\""
+par FtdCanFullNetwork.busA ber 0
+par FtdCanFullNetwork.busA geTauG 1s
+attr unit s
+par FtdCanFullNetwork.busA geTauB 0.05s
+attr unit s
+par FtdCanFullNetwork.busA geBerG 0
+par FtdCanFullNetwork.busA geBerB 0.01
+par FtdCanFullNetwork.busA retransmit true
+par FtdCanFullNetwork.busA errorFrameBits 20
+par FtdCanFullNetwork.busA lastBitEvery 0
+par FtdCanFullNetwork.busA lastBitNoRetx false
+par FtdCanFullNetwork.busA lastBitMissGate -1
+par FtdCanFullNetwork.busA downStart 0s
+attr unit s
+par FtdCanFullNetwork.busA downEnd 0s
+attr unit s
+scalar FtdCanFullNetwork.busA utilization 0.3112
+scalar FtdCanFullNetwork.busA deliveredFrames 116700
+scalar FtdCanFullNetwork.busA deliveredBits 18672000
+scalar FtdCanFullNetwork.busA frameErrors 21560
+scalar FtdCanFullNetwork.busA retx 21560
+scalar FtdCanFullNetwork.busA lastBitEvents 0
+scalar FtdCanFullNetwork.busA droppedDown 0
+scalar FtdCanFullNetwork.busA bitsPerError 866.0482374768089
+par FtdCanFullNetwork.busB typename "\"CanBus\""
+par FtdCanFullNetwork.busB bitrate 1e+06
+par FtdCanFullNetwork.busB dataBitrate 5e+06
+par FtdCanFullNetwork.busB mode "\"classic\""
+par FtdCanFullNetwork.busB errorModel "\"ge\""
+par FtdCanFullNetwork.busB ber 0
+par FtdCanFullNetwork.busB geTauG 1s
+attr unit s
+par FtdCanFullNetwork.busB geTauB 0.05s
+attr unit s
+par FtdCanFullNetwork.busB geBerG 0
+par FtdCanFullNetwork.busB geBerB 0.01
+par FtdCanFullNetwork.busB retransmit true
+par FtdCanFullNetwork.busB errorFrameBits 20
+par FtdCanFullNetwork.busB lastBitEvery 0
+par FtdCanFullNetwork.busB lastBitNoRetx false
+par FtdCanFullNetwork.busB lastBitMissGate -1
+par FtdCanFullNetwork.busB downStart 0s
+attr unit s
+par FtdCanFullNetwork.busB downEnd 0s
+attr unit s
+scalar FtdCanFullNetwork.busB utilization 0.2408
+scalar FtdCanFullNetwork.busB deliveredFrames 90300
+scalar FtdCanFullNetwork.busB deliveredBits 14448000
+scalar FtdCanFullNetwork.busB frameErrors 8802
+scalar FtdCanFullNetwork.busB retx 8802
+scalar FtdCanFullNetwork.busB lastBitEvents 0
+scalar FtdCanFullNetwork.busB droppedDown 0
+scalar FtdCanFullNetwork.busB bitsPerError 1641.445126107703
+par FtdCanFullNetwork.snd[0] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[0] sender true
+par FtdCanFullNetwork.snd[0] dualSend true
+par FtdCanFullNetwork.snd[0] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[0] dedupWindow 0.00034s
+attr unit s
+par FtdCanFullNetwork.snd[0] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[0] startTime 0.001s
+attr unit s
+par FtdCanFullNetwork.snd[0] period 0.0025s
+attr unit s
+par FtdCanFullNetwork.snd[0] deadline 0.0025s
+attr unit s
+par FtdCanFullNetwork.snd[0] canId 0
+par FtdCanFullNetwork.snd[0] payloadB 8
+par FtdCanFullNetwork.snd[0] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[0] sent 24000
+scalar FtdCanFullNetwork.snd[0] deliveredToApp 32525
+scalar FtdCanFullNetwork.snd[0] uniqueDelivered 31097
+scalar FtdCanFullNetwork.snd[0] dupDelivered 1428
+scalar FtdCanFullNetwork.snd[0] suppressedOk 17035
+scalar FtdCanFullNetwork.snd[0] suppressedFalse 180
+scalar FtdCanFullNetwork.snd[0] staleDropped 0
+scalar FtdCanFullNetwork.snd[0] deadlineMiss 1765
+scalar FtdCanFullNetwork.snd[0] latMean_us 4713.418850692993
+scalar FtdCanFullNetwork.snd[0] latMax_us 655001
+scalar FtdCanFullNetwork.snd[0] skewN 18600
+scalar FtdCanFullNetwork.snd[0] skewMean_us 3701.4737634408607
+scalar FtdCanFullNetwork.snd[0] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[0] skewOverW22 0
+scalar FtdCanFullNetwork.snd[0] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[0] f1_uniq 600
+scalar FtdCanFullNetwork.snd[0] f1_dup 51
+scalar FtdCanFullNetwork.snd[0] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[0] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[0] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[0] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[0] f2_dup 1015
+scalar FtdCanFullNetwork.snd[0] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[0] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[0] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[0] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[0] f4_dup 193
+scalar FtdCanFullNetwork.snd[0] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[0] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[0] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[0] f6_uniq 600
+scalar FtdCanFullNetwork.snd[0] f6_dup 0
+scalar FtdCanFullNetwork.snd[0] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[0] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[0] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[0] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[0] f8_dup 66
+scalar FtdCanFullNetwork.snd[0] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[0] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[0] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[0] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[0] f9_dup 73
+scalar FtdCanFullNetwork.snd[0] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[0] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[0] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[0] f10_uniq 300
+scalar FtdCanFullNetwork.snd[0] f10_dup 30
+scalar FtdCanFullNetwork.snd[0] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[0] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[0] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[0] f11_uniq 60
+scalar FtdCanFullNetwork.snd[0] f11_dup 0
+scalar FtdCanFullNetwork.snd[0] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[0] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[0] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[0] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[0] f12_dup 0
+scalar FtdCanFullNetwork.snd[0] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[0] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[0] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[0] f14_uniq 300
+scalar FtdCanFullNetwork.snd[0] f14_dup 0
+scalar FtdCanFullNetwork.snd[0] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[0] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[0] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[0] f20_uniq 480
+scalar FtdCanFullNetwork.snd[0] f20_dup 0
+scalar FtdCanFullNetwork.snd[0] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[0] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[0] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[0] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[0] f24_dup 0
+scalar FtdCanFullNetwork.snd[0] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[0] f24_dMiss 384
+scalar FtdCanFullNetwork.snd[0] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[0] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[0] f28_dup 0
+scalar FtdCanFullNetwork.snd[0] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[0] f28_dMiss 1225
+scalar FtdCanFullNetwork.snd[0] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[0] e2eLatency:histogram
+field count 31097
+field mean 0.004713418850692993
+field stddev 0.029384565235306203
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 146.573186
+field sqrsum 27.540785170716
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	30010
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	28
+bin	0.15360000000000001	32
+bin	0.1632	28
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	10
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[0] e2eLatency:stats
+field count 31097
+field mean 0.004713418850692993
+field stddev 0.029384565235306203
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 146.573186
+field sqrsum 27.540785170716
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[1] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[1] sender true
+par FtdCanFullNetwork.snd[1] dualSend true
+par FtdCanFullNetwork.snd[1] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[1] dedupWindow 5e-04s
+attr unit s
+par FtdCanFullNetwork.snd[1] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[1] startTime 0.001213s
+attr unit s
+par FtdCanFullNetwork.snd[1] period 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[1] deadline 0.05s
+attr unit s
+par FtdCanFullNetwork.snd[1] canId 1
+par FtdCanFullNetwork.snd[1] payloadB 8
+par FtdCanFullNetwork.snd[1] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[1] sent 600
+scalar FtdCanFullNetwork.snd[1] deliveredToApp 57474
+scalar FtdCanFullNetwork.snd[1] uniqueDelivered 54480
+scalar FtdCanFullNetwork.snd[1] dupDelivered 2994
+scalar FtdCanFullNetwork.snd[1] suppressedOk 38801
+scalar FtdCanFullNetwork.snd[1] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[1] staleDropped 0
+scalar FtdCanFullNetwork.snd[1] deadlineMiss 608
+scalar FtdCanFullNetwork.snd[1] latMean_us 2761.0780653450806
+scalar FtdCanFullNetwork.snd[1] latMax_us 655001
+scalar FtdCanFullNetwork.snd[1] skewN 42000
+scalar FtdCanFullNetwork.snd[1] skewMean_us 1693.5179523809525
+scalar FtdCanFullNetwork.snd[1] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[1] skewOverW22 0
+scalar FtdCanFullNetwork.snd[1] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[1] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[1] f0_dup 1617
+scalar FtdCanFullNetwork.snd[1] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[1] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[1] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[1] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[1] f2_dup 1015
+scalar FtdCanFullNetwork.snd[1] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[1] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[1] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[1] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[1] f4_dup 193
+scalar FtdCanFullNetwork.snd[1] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[1] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[1] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[1] f6_uniq 600
+scalar FtdCanFullNetwork.snd[1] f6_dup 0
+scalar FtdCanFullNetwork.snd[1] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[1] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[1] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[1] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[1] f8_dup 66
+scalar FtdCanFullNetwork.snd[1] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[1] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[1] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[1] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[1] f9_dup 73
+scalar FtdCanFullNetwork.snd[1] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[1] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[1] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[1] f10_uniq 300
+scalar FtdCanFullNetwork.snd[1] f10_dup 30
+scalar FtdCanFullNetwork.snd[1] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[1] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[1] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[1] f11_uniq 60
+scalar FtdCanFullNetwork.snd[1] f11_dup 0
+scalar FtdCanFullNetwork.snd[1] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[1] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[1] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[1] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[1] f12_dup 0
+scalar FtdCanFullNetwork.snd[1] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[1] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[1] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[1] f14_uniq 300
+scalar FtdCanFullNetwork.snd[1] f14_dup 0
+scalar FtdCanFullNetwork.snd[1] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[1] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[1] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[1] f20_uniq 480
+scalar FtdCanFullNetwork.snd[1] f20_dup 0
+scalar FtdCanFullNetwork.snd[1] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[1] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[1] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[1] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[1] f24_dup 0
+scalar FtdCanFullNetwork.snd[1] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[1] f24_dMiss 61
+scalar FtdCanFullNetwork.snd[1] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[1] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[1] f28_dup 0
+scalar FtdCanFullNetwork.snd[1] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[1] f28_dMiss 386
+scalar FtdCanFullNetwork.snd[1] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[1] e2eLatency:histogram
+field count 54480
+field mean 0.0027610780653450806
+field stddev 0.02231413626588983
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 150.423533
+field sqrsum 27.541551695707
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53393
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	28
+bin	0.15360000000000001	32
+bin	0.1632	28
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	10
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[1] e2eLatency:stats
+field count 54480
+field mean 0.0027610780653450806
+field stddev 0.02231413626588983
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 150.423533
+field sqrsum 27.541551695707
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[2] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[2] sender true
+par FtdCanFullNetwork.snd[2] dualSend true
+par FtdCanFullNetwork.snd[2] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[2] dedupWindow 0.00066s
+attr unit s
+par FtdCanFullNetwork.snd[2] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[2] startTime 0.001426s
+attr unit s
+par FtdCanFullNetwork.snd[2] period 0.005s
+attr unit s
+par FtdCanFullNetwork.snd[2] deadline 0.005s
+attr unit s
+par FtdCanFullNetwork.snd[2] canId 2
+par FtdCanFullNetwork.snd[2] payloadB 8
+par FtdCanFullNetwork.snd[2] framesPerTransfer 4
+scalar FtdCanFullNetwork.snd[2] sent 12000
+scalar FtdCanFullNetwork.snd[2] deliveredToApp 45136
+scalar FtdCanFullNetwork.snd[2] uniqueDelivered 43106
+scalar FtdCanFullNetwork.snd[2] dupDelivered 2030
+scalar FtdCanFullNetwork.snd[2] suppressedOk 28473
+scalar FtdCanFullNetwork.snd[2] suppressedFalse 131
+scalar FtdCanFullNetwork.snd[2] staleDropped 0
+scalar FtdCanFullNetwork.snd[2] deadlineMiss 964
+scalar FtdCanFullNetwork.snd[2] latMean_us 3279.504871711594
+scalar FtdCanFullNetwork.snd[2] latMax_us 655001
+scalar FtdCanFullNetwork.snd[2] skewN 30600
+scalar FtdCanFullNetwork.snd[2] skewMean_us 1691.9308823529414
+scalar FtdCanFullNetwork.snd[2] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[2] skewOverW22 0
+scalar FtdCanFullNetwork.snd[2] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[2] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[2] f0_dup 1617
+scalar FtdCanFullNetwork.snd[2] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[2] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[2] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[2] f1_uniq 600
+scalar FtdCanFullNetwork.snd[2] f1_dup 51
+scalar FtdCanFullNetwork.snd[2] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[2] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[2] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[2] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[2] f4_dup 193
+scalar FtdCanFullNetwork.snd[2] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[2] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[2] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[2] f6_uniq 600
+scalar FtdCanFullNetwork.snd[2] f6_dup 0
+scalar FtdCanFullNetwork.snd[2] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[2] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[2] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[2] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[2] f8_dup 66
+scalar FtdCanFullNetwork.snd[2] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[2] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[2] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[2] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[2] f9_dup 73
+scalar FtdCanFullNetwork.snd[2] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[2] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[2] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[2] f10_uniq 300
+scalar FtdCanFullNetwork.snd[2] f10_dup 30
+scalar FtdCanFullNetwork.snd[2] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[2] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[2] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[2] f11_uniq 60
+scalar FtdCanFullNetwork.snd[2] f11_dup 0
+scalar FtdCanFullNetwork.snd[2] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[2] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[2] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[2] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[2] f12_dup 0
+scalar FtdCanFullNetwork.snd[2] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[2] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[2] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[2] f14_uniq 300
+scalar FtdCanFullNetwork.snd[2] f14_dup 0
+scalar FtdCanFullNetwork.snd[2] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[2] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[2] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[2] f20_uniq 480
+scalar FtdCanFullNetwork.snd[2] f20_dup 0
+scalar FtdCanFullNetwork.snd[2] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[2] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[2] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[2] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[2] f24_dup 0
+scalar FtdCanFullNetwork.snd[2] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[2] f24_dMiss 162
+scalar FtdCanFullNetwork.snd[2] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[2] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[2] f28_dup 0
+scalar FtdCanFullNetwork.snd[2] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[2] f28_dMiss 720
+scalar FtdCanFullNetwork.snd[2] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[2] e2eLatency:histogram
+field count 43106
+field mean 0.0032795048717115943
+field stddev 0.025035941494294348
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 141.366337
+field sqrsum 27.481755179117
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	42087
+bin	0.012	143
+bin	0.024	98
+bin	0.036000000000000004	128
+bin	0.048	81
+bin	0.06000000000000001	81
+bin	0.07200000000000001	56
+bin	0.084	61
+bin	0.096	31
+bin	0.10800000000000001	29
+bin	0.12000000000000001	19
+bin	0.132	21
+bin	0.14400000000000002	33
+bin	0.15600000000000003	42
+bin	0.168	26
+bin	0.18000000000000002	19
+bin	0.192	15
+bin	0.20400000000000001	9
+bin	0.21600000000000003	7
+bin	0.22800000000000004	6
+bin	0.24000000000000002	5
+bin	0.252	6
+bin	0.264	8
+bin	0.276	7
+bin	0.28800000000000003	10
+bin	0.30000000000000004	8
+bin	0.312	4
+bin	0.324	4
+bin	0.336	2
+bin	0.34800000000000003	3
+bin	0.36000000000000004	1
+bin	0.372	2
+bin	0.384	4
+bin	0.396	4
+bin	0.40800000000000003	4
+bin	0.42000000000000004	3
+bin	0.43200000000000005	1
+bin	0.44400000000000006	3
+bin	0.456	2
+bin	0.468	1
+bin	0.48000000000000004	2
+bin	0.492	3
+bin	0.504	4
+bin	0.516	4
+bin	0.528	2
+bin	0.54	1
+bin	0.552	3
+bin	0.5640000000000001	1
+bin	0.5760000000000001	2
+bin	0.5880000000000001	1
+bin	0.6	3
+bin	0.612	2
+bin	0.624	1
+bin	0.636	2
+bin	0.648	1
+bin	0.66	0
+statistic FtdCanFullNetwork.snd[2] e2eLatency:stats
+field count 43106
+field mean 0.0032795048717115943
+field stddev 0.025035941494294348
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 141.366337
+field sqrsum 27.481755179117
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[3] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[3] sender true
+par FtdCanFullNetwork.snd[3] dualSend true
+par FtdCanFullNetwork.snd[3] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[3] dedupWindow 0.0013s
+attr unit s
+par FtdCanFullNetwork.snd[3] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[3] startTime 0.001639s
+attr unit s
+par FtdCanFullNetwork.snd[3] period 0.02s
+attr unit s
+par FtdCanFullNetwork.snd[3] deadline 0.02s
+attr unit s
+par FtdCanFullNetwork.snd[3] canId 4
+par FtdCanFullNetwork.snd[3] payloadB 8
+par FtdCanFullNetwork.snd[3] framesPerTransfer 4
+scalar FtdCanFullNetwork.snd[3] sent 3000
+scalar FtdCanFullNetwork.snd[3] deliveredToApp 54943
+scalar FtdCanFullNetwork.snd[3] uniqueDelivered 52091
+scalar FtdCanFullNetwork.snd[3] dupDelivered 2852
+scalar FtdCanFullNetwork.snd[3] suppressedOk 36561
+scalar FtdCanFullNetwork.snd[3] suppressedFalse 236
+scalar FtdCanFullNetwork.snd[3] staleDropped 0
+scalar FtdCanFullNetwork.snd[3] deadlineMiss 795
+scalar FtdCanFullNetwork.snd[3] latMean_us 2823.1349753316313
+scalar FtdCanFullNetwork.snd[3] latMax_us 655001
+scalar FtdCanFullNetwork.snd[3] skewN 39600
+scalar FtdCanFullNetwork.snd[3] skewMean_us 1208.9928282828282
+scalar FtdCanFullNetwork.snd[3] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[3] skewOverW22 0
+scalar FtdCanFullNetwork.snd[3] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[3] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[3] f0_dup 1617
+scalar FtdCanFullNetwork.snd[3] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[3] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[3] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[3] f1_uniq 600
+scalar FtdCanFullNetwork.snd[3] f1_dup 51
+scalar FtdCanFullNetwork.snd[3] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[3] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[3] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[3] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[3] f2_dup 1015
+scalar FtdCanFullNetwork.snd[3] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[3] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[3] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[3] f6_uniq 600
+scalar FtdCanFullNetwork.snd[3] f6_dup 0
+scalar FtdCanFullNetwork.snd[3] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[3] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[3] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[3] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[3] f8_dup 66
+scalar FtdCanFullNetwork.snd[3] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[3] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[3] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[3] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[3] f9_dup 73
+scalar FtdCanFullNetwork.snd[3] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[3] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[3] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[3] f10_uniq 300
+scalar FtdCanFullNetwork.snd[3] f10_dup 30
+scalar FtdCanFullNetwork.snd[3] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[3] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[3] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[3] f11_uniq 60
+scalar FtdCanFullNetwork.snd[3] f11_dup 0
+scalar FtdCanFullNetwork.snd[3] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[3] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[3] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[3] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[3] f12_dup 0
+scalar FtdCanFullNetwork.snd[3] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[3] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[3] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[3] f14_uniq 300
+scalar FtdCanFullNetwork.snd[3] f14_dup 0
+scalar FtdCanFullNetwork.snd[3] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[3] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[3] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[3] f20_uniq 480
+scalar FtdCanFullNetwork.snd[3] f20_dup 0
+scalar FtdCanFullNetwork.snd[3] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[3] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[3] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[3] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[3] f24_dup 0
+scalar FtdCanFullNetwork.snd[3] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[3] f24_dMiss 87
+scalar FtdCanFullNetwork.snd[3] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[3] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[3] f28_dup 0
+scalar FtdCanFullNetwork.snd[3] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[3] f28_dMiss 552
+scalar FtdCanFullNetwork.snd[3] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[3] e2eLatency:histogram
+field count 52091
+field mean 0.002823134975331631
+field stddev 0.02281471801360841
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 147.059924
+field sqrsum 27.528606655241997
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	51013
+bin	0.009600000000000001	139
+bin	0.019200000000000002	94
+bin	0.028800000000000003	81
+bin	0.038400000000000004	112
+bin	0.048	65
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	28
+bin	0.15360000000000001	32
+bin	0.1632	28
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	10
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[3] e2eLatency:stats
+field count 52091
+field mean 0.002823134975331631
+field stddev 0.02281471801360841
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 147.059924
+field sqrsum 27.528606655241997
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[4] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[4] sender true
+par FtdCanFullNetwork.snd[4] dualSend false
+par FtdCanFullNetwork.snd[4] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[4] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[4] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[4] startTime 0.001852s
+attr unit s
+par FtdCanFullNetwork.snd[4] period 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[4] deadline 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[4] canId 6
+par FtdCanFullNetwork.snd[4] payloadB 8
+par FtdCanFullNetwork.snd[4] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[4] sent 600
+scalar FtdCanFullNetwork.snd[4] deliveredToApp 57525
+scalar FtdCanFullNetwork.snd[4] uniqueDelivered 54480
+scalar FtdCanFullNetwork.snd[4] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[4] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[4] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[4] staleDropped 0
+scalar FtdCanFullNetwork.snd[4] deadlineMiss 394
+scalar FtdCanFullNetwork.snd[4] latMean_us 2674.4320668135097
+scalar FtdCanFullNetwork.snd[4] latMax_us 655001
+scalar FtdCanFullNetwork.snd[4] skewN 42600
+scalar FtdCanFullNetwork.snd[4] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[4] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[4] skewOverW22 0
+scalar FtdCanFullNetwork.snd[4] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[4] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[4] f0_dup 1617
+scalar FtdCanFullNetwork.snd[4] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[4] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[4] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[4] f1_uniq 600
+scalar FtdCanFullNetwork.snd[4] f1_dup 51
+scalar FtdCanFullNetwork.snd[4] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[4] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[4] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[4] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[4] f2_dup 1015
+scalar FtdCanFullNetwork.snd[4] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[4] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[4] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[4] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[4] f4_dup 193
+scalar FtdCanFullNetwork.snd[4] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[4] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[4] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[4] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[4] f8_dup 66
+scalar FtdCanFullNetwork.snd[4] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[4] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[4] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[4] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[4] f9_dup 73
+scalar FtdCanFullNetwork.snd[4] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[4] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[4] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[4] f10_uniq 300
+scalar FtdCanFullNetwork.snd[4] f10_dup 30
+scalar FtdCanFullNetwork.snd[4] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[4] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[4] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[4] f11_uniq 60
+scalar FtdCanFullNetwork.snd[4] f11_dup 0
+scalar FtdCanFullNetwork.snd[4] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[4] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[4] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[4] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[4] f12_dup 0
+scalar FtdCanFullNetwork.snd[4] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[4] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[4] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[4] f14_uniq 300
+scalar FtdCanFullNetwork.snd[4] f14_dup 0
+scalar FtdCanFullNetwork.snd[4] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[4] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[4] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[4] f20_uniq 480
+scalar FtdCanFullNetwork.snd[4] f20_dup 0
+scalar FtdCanFullNetwork.snd[4] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[4] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[4] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[4] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[4] f24_dup 0
+scalar FtdCanFullNetwork.snd[4] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[4] f24_dMiss 32
+scalar FtdCanFullNetwork.snd[4] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[4] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[4] f28_dup 0
+scalar FtdCanFullNetwork.snd[4] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[4] f28_dMiss 214
+scalar FtdCanFullNetwork.snd[4] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[4] e2eLatency:histogram
+field count 54480
+field mean 0.0026744320668135096
+field stddev 0.021966642081947076
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 145.703059
+field sqrsum 26.677608089993
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53438
+bin	0.009600000000000001	136
+bin	0.019200000000000002	93
+bin	0.028800000000000003	78
+bin	0.038400000000000004	107
+bin	0.048	63
+bin	0.057600000000000005	62
+bin	0.06720000000000001	48
+bin	0.07680000000000001	48
+bin	0.0864	47
+bin	0.09600000000000002	26
+bin	0.10560000000000001	25
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	15
+bin	0.14400000000000002	26
+bin	0.15360000000000001	31
+bin	0.1632	28
+bin	0.1728	17
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	8
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	8
+bin	0.26880000000000004	3
+bin	0.27840000000000004	7
+bin	0.28800000000000003	10
+bin	0.29760000000000003	4
+bin	0.30720000000000003	3
+bin	0.3168	5
+bin	0.3264	3
+bin	0.336	2
+bin	0.3456	1
+bin	0.3552	2
+bin	0.3648	1
+bin	0.3744	2
+bin	0.384	4
+bin	0.3936	1
+bin	0.4032	2
+bin	0.41280000000000006	6
+bin	0.4224	1
+bin	0.43200000000000005	1
+bin	0.4416	1
+bin	0.45120000000000005	3
+bin	0.46080000000000004	1
+bin	0.47040000000000004	1
+bin	0.48000000000000004	1
+bin	0.48960000000000004	3
+bin	0.49920000000000003	2
+bin	0.5088	5
+bin	0.5184	1
+bin	0.528	1
+bin	0.5376	2
+bin	0.5472	2
+bin	0.5568	1
+bin	0.5664	1
+bin	0.576	2
+bin	0.5856	1
+bin	0.5952	2
+bin	0.6048	1
+bin	0.6144000000000001	2
+bin	0.624	1
+bin	0.6336	1
+bin	0.6432	1
+bin	0.6528	1
+bin	0.6624	0
+statistic FtdCanFullNetwork.snd[4] e2eLatency:stats
+field count 54480
+field mean 0.0026744320668135096
+field stddev 0.021966642081947076
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 145.703059
+field sqrsum 26.677608089993
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[5] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[5] sender true
+par FtdCanFullNetwork.snd[5] dualSend true
+par FtdCanFullNetwork.snd[5] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[5] dedupWindow 0.0021s
+attr unit s
+par FtdCanFullNetwork.snd[5] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[5] startTime 0.002065s
+attr unit s
+par FtdCanFullNetwork.snd[5] period 0.05s
+attr unit s
+par FtdCanFullNetwork.snd[5] deadline 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[5] canId 8
+par FtdCanFullNetwork.snd[5] payloadB 8
+par FtdCanFullNetwork.snd[5] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[5] sent 1200
+scalar FtdCanFullNetwork.snd[5] deliveredToApp 56862
+scalar FtdCanFullNetwork.snd[5] uniqueDelivered 53883
+scalar FtdCanFullNetwork.snd[5] dupDelivered 2979
+scalar FtdCanFullNetwork.snd[5] suppressedOk 38221
+scalar FtdCanFullNetwork.snd[5] suppressedFalse 257
+scalar FtdCanFullNetwork.snd[5] staleDropped 0
+scalar FtdCanFullNetwork.snd[5] deadlineMiss 406
+scalar FtdCanFullNetwork.snd[5] latMean_us 2779.4773861885938
+scalar FtdCanFullNetwork.snd[5] latMax_us 655001
+scalar FtdCanFullNetwork.snd[5] skewN 41400
+scalar FtdCanFullNetwork.snd[5] skewMean_us 1479.3142995169082
+scalar FtdCanFullNetwork.snd[5] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[5] skewOverW22 0
+scalar FtdCanFullNetwork.snd[5] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[5] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[5] f0_dup 1617
+scalar FtdCanFullNetwork.snd[5] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[5] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[5] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[5] f1_uniq 600
+scalar FtdCanFullNetwork.snd[5] f1_dup 51
+scalar FtdCanFullNetwork.snd[5] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[5] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[5] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[5] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[5] f2_dup 1015
+scalar FtdCanFullNetwork.snd[5] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[5] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[5] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[5] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[5] f4_dup 193
+scalar FtdCanFullNetwork.snd[5] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[5] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[5] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[5] f6_uniq 600
+scalar FtdCanFullNetwork.snd[5] f6_dup 0
+scalar FtdCanFullNetwork.snd[5] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[5] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[5] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[5] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[5] f9_dup 73
+scalar FtdCanFullNetwork.snd[5] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[5] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[5] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[5] f10_uniq 300
+scalar FtdCanFullNetwork.snd[5] f10_dup 30
+scalar FtdCanFullNetwork.snd[5] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[5] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[5] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[5] f11_uniq 60
+scalar FtdCanFullNetwork.snd[5] f11_dup 0
+scalar FtdCanFullNetwork.snd[5] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[5] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[5] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[5] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[5] f12_dup 0
+scalar FtdCanFullNetwork.snd[5] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[5] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[5] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[5] f14_uniq 300
+scalar FtdCanFullNetwork.snd[5] f14_dup 0
+scalar FtdCanFullNetwork.snd[5] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[5] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[5] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[5] f20_uniq 480
+scalar FtdCanFullNetwork.snd[5] f20_dup 0
+scalar FtdCanFullNetwork.snd[5] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[5] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[5] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[5] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[5] f24_dup 0
+scalar FtdCanFullNetwork.snd[5] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[5] f24_dMiss 32
+scalar FtdCanFullNetwork.snd[5] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[5] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[5] f28_dup 0
+scalar FtdCanFullNetwork.snd[5] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[5] f28_dMiss 214
+scalar FtdCanFullNetwork.snd[5] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[5] e2eLatency:histogram
+field count 53883
+field mean 0.002779477386188594
+field stddev 0.022431563934879557
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.76658
+field sqrsum 27.528351435658
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	52800
+bin	0.009600000000000001	141
+bin	0.019200000000000002	95
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	25
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	28
+bin	0.15360000000000001	32
+bin	0.1632	28
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	10
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[5] e2eLatency:stats
+field count 53883
+field mean 0.002779477386188594
+field stddev 0.022431563934879557
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.76658
+field sqrsum 27.528351435658
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[6] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[6] sender true
+par FtdCanFullNetwork.snd[6] dualSend true
+par FtdCanFullNetwork.snd[6] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[6] dedupWindow 0.00226s
+attr unit s
+par FtdCanFullNetwork.snd[6] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[6] startTime 0.002278s
+attr unit s
+par FtdCanFullNetwork.snd[6] period 0.04s
+attr unit s
+par FtdCanFullNetwork.snd[6] deadline 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[6] canId 9
+par FtdCanFullNetwork.snd[6] payloadB 8
+par FtdCanFullNetwork.snd[6] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[6] sent 1500
+scalar FtdCanFullNetwork.snd[6] deliveredToApp 56555
+scalar FtdCanFullNetwork.snd[6] uniqueDelivered 53583
+scalar FtdCanFullNetwork.snd[6] dupDelivered 2972
+scalar FtdCanFullNetwork.snd[6] suppressedOk 37929
+scalar FtdCanFullNetwork.snd[6] suppressedFalse 256
+scalar FtdCanFullNetwork.snd[6] staleDropped 0
+scalar FtdCanFullNetwork.snd[6] deadlineMiss 407
+scalar FtdCanFullNetwork.snd[6] latMean_us 2787.670473844316
+scalar FtdCanFullNetwork.snd[6] latMax_us 655001
+scalar FtdCanFullNetwork.snd[6] skewN 41100
+scalar FtdCanFullNetwork.snd[6] skewMean_us 1405.662895377129
+scalar FtdCanFullNetwork.snd[6] skewMax_us 504474
+scalar FtdCanFullNetwork.snd[6] skewOverW22 0
+scalar FtdCanFullNetwork.snd[6] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[6] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[6] f0_dup 1617
+scalar FtdCanFullNetwork.snd[6] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[6] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[6] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[6] f1_uniq 600
+scalar FtdCanFullNetwork.snd[6] f1_dup 51
+scalar FtdCanFullNetwork.snd[6] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[6] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[6] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[6] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[6] f2_dup 1015
+scalar FtdCanFullNetwork.snd[6] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[6] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[6] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[6] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[6] f4_dup 193
+scalar FtdCanFullNetwork.snd[6] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[6] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[6] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[6] f6_uniq 600
+scalar FtdCanFullNetwork.snd[6] f6_dup 0
+scalar FtdCanFullNetwork.snd[6] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[6] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[6] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[6] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[6] f8_dup 66
+scalar FtdCanFullNetwork.snd[6] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[6] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[6] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[6] f10_uniq 300
+scalar FtdCanFullNetwork.snd[6] f10_dup 30
+scalar FtdCanFullNetwork.snd[6] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[6] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[6] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[6] f11_uniq 60
+scalar FtdCanFullNetwork.snd[6] f11_dup 0
+scalar FtdCanFullNetwork.snd[6] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[6] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[6] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[6] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[6] f12_dup 0
+scalar FtdCanFullNetwork.snd[6] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[6] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[6] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[6] f14_uniq 300
+scalar FtdCanFullNetwork.snd[6] f14_dup 0
+scalar FtdCanFullNetwork.snd[6] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[6] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[6] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[6] f20_uniq 480
+scalar FtdCanFullNetwork.snd[6] f20_dup 0
+scalar FtdCanFullNetwork.snd[6] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[6] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[6] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[6] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[6] f24_dup 0
+scalar FtdCanFullNetwork.snd[6] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[6] f24_dMiss 32
+scalar FtdCanFullNetwork.snd[6] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[6] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[6] f28_dup 0
+scalar FtdCanFullNetwork.snd[6] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[6] f28_dMiss 214
+scalar FtdCanFullNetwork.snd[6] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[6] e2eLatency:histogram
+field count 53583
+field mean 0.002787670473844316
+field stddev 0.022494146189668607
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.371747
+field sqrsum 27.528173895905
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	52500
+bin	0.009600000000000001	142
+bin	0.019200000000000002	96
+bin	0.028800000000000003	81
+bin	0.038400000000000004	112
+bin	0.048	66
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	48
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	28
+bin	0.15360000000000001	32
+bin	0.1632	28
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	10
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[6] e2eLatency:stats
+field count 53583
+field mean 0.002787670473844316
+field stddev 0.022494146189668607
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.371747
+field sqrsum 27.528173895905
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[7] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[7] sender true
+par FtdCanFullNetwork.snd[7] dualSend true
+par FtdCanFullNetwork.snd[7] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[7] dedupWindow 0.00242s
+attr unit s
+par FtdCanFullNetwork.snd[7] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[7] startTime 0.002491s
+attr unit s
+par FtdCanFullNetwork.snd[7] period 0.2s
+attr unit s
+par FtdCanFullNetwork.snd[7] deadline 0.2s
+attr unit s
+par FtdCanFullNetwork.snd[7] canId 10
+par FtdCanFullNetwork.snd[7] payloadB 8
+par FtdCanFullNetwork.snd[7] framesPerTransfer 10
+scalar FtdCanFullNetwork.snd[7] sent 300
+scalar FtdCanFullNetwork.snd[7] deliveredToApp 57795
+scalar FtdCanFullNetwork.snd[7] uniqueDelivered 54780
+scalar FtdCanFullNetwork.snd[7] dupDelivered 3015
+scalar FtdCanFullNetwork.snd[7] suppressedOk 39080
+scalar FtdCanFullNetwork.snd[7] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[7] staleDropped 0
+scalar FtdCanFullNetwork.snd[7] deadlineMiss 267
+scalar FtdCanFullNetwork.snd[7] latMean_us 2735.130339539978
+scalar FtdCanFullNetwork.snd[7] latMax_us 655001
+scalar FtdCanFullNetwork.snd[7] skewN 42300
+scalar FtdCanFullNetwork.snd[7] skewMean_us 1625.9890780141843
+scalar FtdCanFullNetwork.snd[7] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[7] skewOverW22 0
+scalar FtdCanFullNetwork.snd[7] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[7] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[7] f0_dup 1617
+scalar FtdCanFullNetwork.snd[7] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[7] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[7] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[7] f1_uniq 600
+scalar FtdCanFullNetwork.snd[7] f1_dup 51
+scalar FtdCanFullNetwork.snd[7] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[7] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[7] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[7] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[7] f2_dup 1015
+scalar FtdCanFullNetwork.snd[7] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[7] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[7] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[7] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[7] f4_dup 193
+scalar FtdCanFullNetwork.snd[7] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[7] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[7] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[7] f6_uniq 600
+scalar FtdCanFullNetwork.snd[7] f6_dup 0
+scalar FtdCanFullNetwork.snd[7] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[7] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[7] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[7] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[7] f8_dup 66
+scalar FtdCanFullNetwork.snd[7] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[7] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[7] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[7] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[7] f9_dup 73
+scalar FtdCanFullNetwork.snd[7] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[7] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[7] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[7] f11_uniq 60
+scalar FtdCanFullNetwork.snd[7] f11_dup 0
+scalar FtdCanFullNetwork.snd[7] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[7] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[7] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[7] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[7] f12_dup 0
+scalar FtdCanFullNetwork.snd[7] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[7] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[7] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[7] f14_uniq 300
+scalar FtdCanFullNetwork.snd[7] f14_dup 0
+scalar FtdCanFullNetwork.snd[7] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[7] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[7] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[7] f20_uniq 480
+scalar FtdCanFullNetwork.snd[7] f20_dup 0
+scalar FtdCanFullNetwork.snd[7] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[7] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[7] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[7] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[7] f24_dup 0
+scalar FtdCanFullNetwork.snd[7] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[7] f24_dMiss 13
+scalar FtdCanFullNetwork.snd[7] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[7] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[7] f28_dup 0
+scalar FtdCanFullNetwork.snd[7] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[7] f28_dMiss 93
+scalar FtdCanFullNetwork.snd[7] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[7] e2eLatency:histogram
+field count 54780
+field mean 0.0027351303395399783
+field stddev 0.022254571549079935
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.83044
+field sqrsum 27.539979522034
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53693
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	28
+bin	0.15360000000000001	32
+bin	0.1632	28
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	10
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[7] e2eLatency:stats
+field count 54780
+field mean 0.0027351303395399783
+field stddev 0.022254571549079935
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.83044
+field sqrsum 27.539979522034
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[8] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[8] sender true
+par FtdCanFullNetwork.snd[8] dualSend false
+par FtdCanFullNetwork.snd[8] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[8] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[8] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[8] startTime 0.002704s
+attr unit s
+par FtdCanFullNetwork.snd[8] period 1s
+attr unit s
+par FtdCanFullNetwork.snd[8] deadline 1s
+attr unit s
+par FtdCanFullNetwork.snd[8] canId 11
+par FtdCanFullNetwork.snd[8] payloadB 8
+par FtdCanFullNetwork.snd[8] framesPerTransfer 2
+scalar FtdCanFullNetwork.snd[8] sent 60
+scalar FtdCanFullNetwork.snd[8] deliveredToApp 58065
+scalar FtdCanFullNetwork.snd[8] uniqueDelivered 55020
+scalar FtdCanFullNetwork.snd[8] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[8] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[8] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[8] staleDropped 0
+scalar FtdCanFullNetwork.snd[8] deadlineMiss 161
+scalar FtdCanFullNetwork.snd[8] latMean_us 2720.897818974918
+scalar FtdCanFullNetwork.snd[8] latMax_us 655001
+scalar FtdCanFullNetwork.snd[8] skewN 42600
+scalar FtdCanFullNetwork.snd[8] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[8] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[8] skewOverW22 0
+scalar FtdCanFullNetwork.snd[8] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[8] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[8] f0_dup 1617
+scalar FtdCanFullNetwork.snd[8] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[8] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[8] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[8] f1_uniq 600
+scalar FtdCanFullNetwork.snd[8] f1_dup 51
+scalar FtdCanFullNetwork.snd[8] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[8] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[8] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[8] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[8] f2_dup 1015
+scalar FtdCanFullNetwork.snd[8] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[8] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[8] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[8] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[8] f4_dup 193
+scalar FtdCanFullNetwork.snd[8] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[8] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[8] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[8] f6_uniq 600
+scalar FtdCanFullNetwork.snd[8] f6_dup 0
+scalar FtdCanFullNetwork.snd[8] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[8] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[8] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[8] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[8] f8_dup 66
+scalar FtdCanFullNetwork.snd[8] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[8] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[8] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[8] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[8] f9_dup 73
+scalar FtdCanFullNetwork.snd[8] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[8] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[8] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[8] f10_uniq 300
+scalar FtdCanFullNetwork.snd[8] f10_dup 30
+scalar FtdCanFullNetwork.snd[8] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[8] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[8] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[8] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[8] f12_dup 0
+scalar FtdCanFullNetwork.snd[8] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[8] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[8] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[8] f14_uniq 300
+scalar FtdCanFullNetwork.snd[8] f14_dup 0
+scalar FtdCanFullNetwork.snd[8] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[8] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[8] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[8] f20_uniq 480
+scalar FtdCanFullNetwork.snd[8] f20_dup 0
+scalar FtdCanFullNetwork.snd[8] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[8] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[8] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[8] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[8] f24_dup 0
+scalar FtdCanFullNetwork.snd[8] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[8] f24_dMiss 0
+scalar FtdCanFullNetwork.snd[8] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[8] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[8] f28_dup 0
+scalar FtdCanFullNetwork.snd[8] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[8] f28_dMiss 0
+scalar FtdCanFullNetwork.snd[8] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[8] e2eLatency:histogram
+field count 55020
+field mean 0.002720897818974918
+field stddev 0.022159880261367008
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.703798
+field sqrsum 27.424975008938
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53937
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	16
+bin	0.14400000000000002	28
+bin	0.15360000000000001	30
+bin	0.1632	28
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	6
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	10
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[8] e2eLatency:stats
+field count 55020
+field mean 0.002720897818974918
+field stddev 0.022159880261367008
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.703798
+field sqrsum 27.424975008938
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[9] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[9] sender true
+par FtdCanFullNetwork.snd[9] dualSend false
+par FtdCanFullNetwork.snd[9] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[9] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[9] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[9] startTime 0.002917s
+attr unit s
+par FtdCanFullNetwork.snd[9] period 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[9] deadline 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[9] canId 12
+par FtdCanFullNetwork.snd[9] payloadB 8
+par FtdCanFullNetwork.snd[9] framesPerTransfer 3
+scalar FtdCanFullNetwork.snd[9] sent 600
+scalar FtdCanFullNetwork.snd[9] deliveredToApp 57525
+scalar FtdCanFullNetwork.snd[9] uniqueDelivered 54480
+scalar FtdCanFullNetwork.snd[9] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[9] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[9] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[9] staleDropped 0
+scalar FtdCanFullNetwork.snd[9] deadlineMiss 393
+scalar FtdCanFullNetwork.snd[9] latMean_us 2657.155635095448
+scalar FtdCanFullNetwork.snd[9] latMax_us 655001
+scalar FtdCanFullNetwork.snd[9] skewN 42600
+scalar FtdCanFullNetwork.snd[9] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[9] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[9] skewOverW22 0
+scalar FtdCanFullNetwork.snd[9] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[9] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[9] f0_dup 1617
+scalar FtdCanFullNetwork.snd[9] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[9] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[9] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[9] f1_uniq 600
+scalar FtdCanFullNetwork.snd[9] f1_dup 51
+scalar FtdCanFullNetwork.snd[9] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[9] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[9] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[9] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[9] f2_dup 1015
+scalar FtdCanFullNetwork.snd[9] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[9] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[9] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[9] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[9] f4_dup 193
+scalar FtdCanFullNetwork.snd[9] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[9] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[9] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[9] f6_uniq 600
+scalar FtdCanFullNetwork.snd[9] f6_dup 0
+scalar FtdCanFullNetwork.snd[9] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[9] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[9] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[9] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[9] f8_dup 66
+scalar FtdCanFullNetwork.snd[9] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[9] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[9] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[9] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[9] f9_dup 73
+scalar FtdCanFullNetwork.snd[9] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[9] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[9] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[9] f10_uniq 300
+scalar FtdCanFullNetwork.snd[9] f10_dup 30
+scalar FtdCanFullNetwork.snd[9] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[9] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[9] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[9] f11_uniq 60
+scalar FtdCanFullNetwork.snd[9] f11_dup 0
+scalar FtdCanFullNetwork.snd[9] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[9] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[9] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[9] f12_uniq 1800
+scalar FtdCanFullNetwork.snd[9] f12_dup 0
+scalar FtdCanFullNetwork.snd[9] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[9] f12_dMiss 42
+scalar FtdCanFullNetwork.snd[9] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[9] f14_uniq 300
+scalar FtdCanFullNetwork.snd[9] f14_dup 0
+scalar FtdCanFullNetwork.snd[9] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[9] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[9] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[9] f20_uniq 480
+scalar FtdCanFullNetwork.snd[9] f20_dup 0
+scalar FtdCanFullNetwork.snd[9] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[9] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[9] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[9] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[9] f24_dup 0
+scalar FtdCanFullNetwork.snd[9] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[9] f24_dMiss 32
+scalar FtdCanFullNetwork.snd[9] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[9] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[9] f28_dup 0
+scalar FtdCanFullNetwork.snd[9] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[9] f28_dMiss 214
+scalar FtdCanFullNetwork.snd[9] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[9] e2eLatency:histogram
+field count 54480
+field mean 0.002657155635095448
+field stddev 0.021901085633376907
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 144.761839
+field sqrsum 26.515918507323
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53441
+bin	0.009600000000000001	137
+bin	0.019200000000000002	93
+bin	0.028800000000000003	78
+bin	0.038400000000000004	105
+bin	0.048	65
+bin	0.057600000000000005	61
+bin	0.06720000000000001	48
+bin	0.07680000000000001	47
+bin	0.0864	46
+bin	0.09600000000000002	27
+bin	0.10560000000000001	25
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	16
+bin	0.14400000000000002	27
+bin	0.15360000000000001	30
+bin	0.1632	26
+bin	0.1728	17
+bin	0.1824	13
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	8
+bin	0.2688000000000001	3
+bin	0.2784000000000001	6
+bin	0.2880000000000001	10
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	4
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	5
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	4
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[9] e2eLatency:stats
+field count 54480
+field mean 0.002657155635095448
+field stddev 0.021901085633376907
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 144.761839
+field sqrsum 26.515918507323
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[10] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[10] sender true
+par FtdCanFullNetwork.snd[10] dualSend false
+par FtdCanFullNetwork.snd[10] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[10] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[10] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[10] startTime 0.00313s
+attr unit s
+par FtdCanFullNetwork.snd[10] period 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[10] deadline 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[10] canId 12
+par FtdCanFullNetwork.snd[10] payloadB 8
+par FtdCanFullNetwork.snd[10] framesPerTransfer 3
+scalar FtdCanFullNetwork.snd[10] sent 600
+scalar FtdCanFullNetwork.snd[10] deliveredToApp 57525
+scalar FtdCanFullNetwork.snd[10] uniqueDelivered 54480
+scalar FtdCanFullNetwork.snd[10] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[10] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[10] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[10] staleDropped 0
+scalar FtdCanFullNetwork.snd[10] deadlineMiss 393
+scalar FtdCanFullNetwork.snd[10] latMean_us 2650.7727422907487
+scalar FtdCanFullNetwork.snd[10] latMax_us 655001
+scalar FtdCanFullNetwork.snd[10] skewN 42600
+scalar FtdCanFullNetwork.snd[10] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[10] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[10] skewOverW22 0
+scalar FtdCanFullNetwork.snd[10] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[10] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[10] f0_dup 1617
+scalar FtdCanFullNetwork.snd[10] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[10] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[10] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[10] f1_uniq 600
+scalar FtdCanFullNetwork.snd[10] f1_dup 51
+scalar FtdCanFullNetwork.snd[10] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[10] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[10] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[10] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[10] f2_dup 1015
+scalar FtdCanFullNetwork.snd[10] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[10] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[10] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[10] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[10] f4_dup 193
+scalar FtdCanFullNetwork.snd[10] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[10] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[10] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[10] f6_uniq 600
+scalar FtdCanFullNetwork.snd[10] f6_dup 0
+scalar FtdCanFullNetwork.snd[10] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[10] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[10] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[10] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[10] f8_dup 66
+scalar FtdCanFullNetwork.snd[10] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[10] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[10] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[10] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[10] f9_dup 73
+scalar FtdCanFullNetwork.snd[10] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[10] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[10] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[10] f10_uniq 300
+scalar FtdCanFullNetwork.snd[10] f10_dup 30
+scalar FtdCanFullNetwork.snd[10] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[10] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[10] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[10] f11_uniq 60
+scalar FtdCanFullNetwork.snd[10] f11_dup 0
+scalar FtdCanFullNetwork.snd[10] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[10] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[10] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[10] f12_uniq 1800
+scalar FtdCanFullNetwork.snd[10] f12_dup 0
+scalar FtdCanFullNetwork.snd[10] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[10] f12_dMiss 42
+scalar FtdCanFullNetwork.snd[10] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[10] f14_uniq 300
+scalar FtdCanFullNetwork.snd[10] f14_dup 0
+scalar FtdCanFullNetwork.snd[10] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[10] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[10] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[10] f20_uniq 480
+scalar FtdCanFullNetwork.snd[10] f20_dup 0
+scalar FtdCanFullNetwork.snd[10] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[10] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[10] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[10] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[10] f24_dup 0
+scalar FtdCanFullNetwork.snd[10] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[10] f24_dMiss 32
+scalar FtdCanFullNetwork.snd[10] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[10] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[10] f28_dup 0
+scalar FtdCanFullNetwork.snd[10] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[10] f28_dMiss 214
+scalar FtdCanFullNetwork.snd[10] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[10] e2eLatency:histogram
+field count 54480
+field mean 0.002650772742290749
+field stddev 0.02187987289342674
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 144.414099
+field sqrsum 26.463477313509
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53443
+bin	0.009600000000000001	136
+bin	0.019200000000000002	93
+bin	0.028800000000000003	78
+bin	0.038400000000000004	105
+bin	0.048	64
+bin	0.057600000000000005	61
+bin	0.06720000000000001	48
+bin	0.07680000000000001	47
+bin	0.0864	46
+bin	0.09600000000000002	27
+bin	0.10560000000000001	25
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	16
+bin	0.14400000000000002	27
+bin	0.15360000000000001	30
+bin	0.1632	26
+bin	0.1728	17
+bin	0.1824	13
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	8
+bin	0.2688000000000001	3
+bin	0.2784000000000001	6
+bin	0.2880000000000001	10
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	3
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	5
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	4
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[10] e2eLatency:stats
+field count 54480
+field mean 0.002650772742290749
+field stddev 0.02187987289342674
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 144.414099
+field sqrsum 26.463477313509
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[11] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[11] sender true
+par FtdCanFullNetwork.snd[11] dualSend false
+par FtdCanFullNetwork.snd[11] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[11] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[11] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[11] startTime 0.003343s
+attr unit s
+par FtdCanFullNetwork.snd[11] period 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[11] deadline 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[11] canId 12
+par FtdCanFullNetwork.snd[11] payloadB 8
+par FtdCanFullNetwork.snd[11] framesPerTransfer 3
+scalar FtdCanFullNetwork.snd[11] sent 600
+scalar FtdCanFullNetwork.snd[11] deliveredToApp 57525
+scalar FtdCanFullNetwork.snd[11] uniqueDelivered 54480
+scalar FtdCanFullNetwork.snd[11] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[11] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[11] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[11] staleDropped 0
+scalar FtdCanFullNetwork.snd[11] deadlineMiss 393
+scalar FtdCanFullNetwork.snd[11] latMean_us 2645.917749632893
+scalar FtdCanFullNetwork.snd[11] latMax_us 655001
+scalar FtdCanFullNetwork.snd[11] skewN 42600
+scalar FtdCanFullNetwork.snd[11] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[11] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[11] skewOverW22 0
+scalar FtdCanFullNetwork.snd[11] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[11] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[11] f0_dup 1617
+scalar FtdCanFullNetwork.snd[11] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[11] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[11] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[11] f1_uniq 600
+scalar FtdCanFullNetwork.snd[11] f1_dup 51
+scalar FtdCanFullNetwork.snd[11] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[11] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[11] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[11] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[11] f2_dup 1015
+scalar FtdCanFullNetwork.snd[11] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[11] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[11] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[11] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[11] f4_dup 193
+scalar FtdCanFullNetwork.snd[11] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[11] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[11] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[11] f6_uniq 600
+scalar FtdCanFullNetwork.snd[11] f6_dup 0
+scalar FtdCanFullNetwork.snd[11] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[11] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[11] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[11] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[11] f8_dup 66
+scalar FtdCanFullNetwork.snd[11] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[11] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[11] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[11] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[11] f9_dup 73
+scalar FtdCanFullNetwork.snd[11] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[11] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[11] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[11] f10_uniq 300
+scalar FtdCanFullNetwork.snd[11] f10_dup 30
+scalar FtdCanFullNetwork.snd[11] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[11] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[11] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[11] f11_uniq 60
+scalar FtdCanFullNetwork.snd[11] f11_dup 0
+scalar FtdCanFullNetwork.snd[11] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[11] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[11] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[11] f12_uniq 1800
+scalar FtdCanFullNetwork.snd[11] f12_dup 0
+scalar FtdCanFullNetwork.snd[11] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[11] f12_dMiss 42
+scalar FtdCanFullNetwork.snd[11] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[11] f14_uniq 300
+scalar FtdCanFullNetwork.snd[11] f14_dup 0
+scalar FtdCanFullNetwork.snd[11] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[11] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[11] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[11] f20_uniq 480
+scalar FtdCanFullNetwork.snd[11] f20_dup 0
+scalar FtdCanFullNetwork.snd[11] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[11] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[11] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[11] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[11] f24_dup 0
+scalar FtdCanFullNetwork.snd[11] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[11] f24_dMiss 32
+scalar FtdCanFullNetwork.snd[11] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[11] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[11] f28_dup 0
+scalar FtdCanFullNetwork.snd[11] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[11] f28_dMiss 214
+scalar FtdCanFullNetwork.snd[11] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[11] e2eLatency:histogram
+field count 54480
+field mean 0.002645917749632893
+field stddev 0.021877480506465735
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 144.149599
+field sqrsum 26.456373230815
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53443
+bin	0.009600000000000001	138
+bin	0.019200000000000002	92
+bin	0.028800000000000003	78
+bin	0.038400000000000004	104
+bin	0.048	64
+bin	0.057600000000000005	62
+bin	0.06720000000000001	47
+bin	0.07680000000000001	47
+bin	0.0864	46
+bin	0.09600000000000002	27
+bin	0.10560000000000001	25
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	16
+bin	0.14400000000000002	27
+bin	0.15360000000000001	30
+bin	0.1632	27
+bin	0.1728	16
+bin	0.1824	13
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	8
+bin	0.2688000000000001	3
+bin	0.2784000000000001	6
+bin	0.2880000000000001	10
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	3
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	5
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	4
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[11] e2eLatency:stats
+field count 54480
+field mean 0.002645917749632893
+field stddev 0.021877480506465735
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 144.149599
+field sqrsum 26.456373230815
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[12] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[12] sender true
+par FtdCanFullNetwork.snd[12] dualSend false
+par FtdCanFullNetwork.snd[12] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[12] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[12] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[12] startTime 0.003556s
+attr unit s
+par FtdCanFullNetwork.snd[12] period 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[12] deadline 0.1s
+attr unit s
+par FtdCanFullNetwork.snd[12] canId 12
+par FtdCanFullNetwork.snd[12] payloadB 8
+par FtdCanFullNetwork.snd[12] framesPerTransfer 3
+scalar FtdCanFullNetwork.snd[12] sent 600
+scalar FtdCanFullNetwork.snd[12] deliveredToApp 57525
+scalar FtdCanFullNetwork.snd[12] uniqueDelivered 54480
+scalar FtdCanFullNetwork.snd[12] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[12] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[12] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[12] staleDropped 0
+scalar FtdCanFullNetwork.snd[12] deadlineMiss 393
+scalar FtdCanFullNetwork.snd[12] latMean_us 2640.2782488986786
+scalar FtdCanFullNetwork.snd[12] latMax_us 655001
+scalar FtdCanFullNetwork.snd[12] skewN 42600
+scalar FtdCanFullNetwork.snd[12] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[12] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[12] skewOverW22 0
+scalar FtdCanFullNetwork.snd[12] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[12] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[12] f0_dup 1617
+scalar FtdCanFullNetwork.snd[12] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[12] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[12] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[12] f1_uniq 600
+scalar FtdCanFullNetwork.snd[12] f1_dup 51
+scalar FtdCanFullNetwork.snd[12] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[12] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[12] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[12] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[12] f2_dup 1015
+scalar FtdCanFullNetwork.snd[12] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[12] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[12] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[12] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[12] f4_dup 193
+scalar FtdCanFullNetwork.snd[12] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[12] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[12] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[12] f6_uniq 600
+scalar FtdCanFullNetwork.snd[12] f6_dup 0
+scalar FtdCanFullNetwork.snd[12] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[12] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[12] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[12] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[12] f8_dup 66
+scalar FtdCanFullNetwork.snd[12] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[12] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[12] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[12] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[12] f9_dup 73
+scalar FtdCanFullNetwork.snd[12] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[12] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[12] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[12] f10_uniq 300
+scalar FtdCanFullNetwork.snd[12] f10_dup 30
+scalar FtdCanFullNetwork.snd[12] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[12] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[12] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[12] f11_uniq 60
+scalar FtdCanFullNetwork.snd[12] f11_dup 0
+scalar FtdCanFullNetwork.snd[12] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[12] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[12] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[12] f12_uniq 1800
+scalar FtdCanFullNetwork.snd[12] f12_dup 0
+scalar FtdCanFullNetwork.snd[12] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[12] f12_dMiss 42
+scalar FtdCanFullNetwork.snd[12] f12_latMax_us 516476.99999999994
+scalar FtdCanFullNetwork.snd[12] f14_uniq 300
+scalar FtdCanFullNetwork.snd[12] f14_dup 0
+scalar FtdCanFullNetwork.snd[12] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[12] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[12] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[12] f20_uniq 480
+scalar FtdCanFullNetwork.snd[12] f20_dup 0
+scalar FtdCanFullNetwork.snd[12] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[12] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[12] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[12] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[12] f24_dup 0
+scalar FtdCanFullNetwork.snd[12] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[12] f24_dMiss 32
+scalar FtdCanFullNetwork.snd[12] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[12] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[12] f28_dup 0
+scalar FtdCanFullNetwork.snd[12] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[12] f28_dMiss 214
+scalar FtdCanFullNetwork.snd[12] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[12] e2eLatency:histogram
+field count 54480
+field mean 0.0026402782488986784
+field stddev 0.021875779494276836
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 143.842359
+field sqrsum 26.450694509721
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53444
+bin	0.009600000000000001	137
+bin	0.019200000000000002	92
+bin	0.028800000000000003	79
+bin	0.038400000000000004	103
+bin	0.048	64
+bin	0.057600000000000005	63
+bin	0.06720000000000001	46
+bin	0.07680000000000001	47
+bin	0.0864	46
+bin	0.09600000000000002	27
+bin	0.10560000000000001	25
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	16
+bin	0.14400000000000002	27
+bin	0.15360000000000001	30
+bin	0.1632	27
+bin	0.1728	16
+bin	0.1824	13
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	8
+bin	0.2688000000000001	3
+bin	0.2784000000000001	6
+bin	0.2880000000000001	10
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	3
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	5
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	4
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[12] e2eLatency:stats
+field count 54480
+field mean 0.0026402782488986784
+field stddev 0.021875779494276836
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 143.842359
+field sqrsum 26.450694509721
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[13] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[13] sender true
+par FtdCanFullNetwork.snd[13] dualSend false
+par FtdCanFullNetwork.snd[13] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[13] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[13] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[13] startTime 0.003769s
+attr unit s
+par FtdCanFullNetwork.snd[13] period 0.2s
+attr unit s
+par FtdCanFullNetwork.snd[13] deadline 0.2s
+attr unit s
+par FtdCanFullNetwork.snd[13] canId 14
+par FtdCanFullNetwork.snd[13] payloadB 8
+par FtdCanFullNetwork.snd[13] framesPerTransfer 7
+scalar FtdCanFullNetwork.snd[13] sent 300
+scalar FtdCanFullNetwork.snd[13] deliveredToApp 57825
+scalar FtdCanFullNetwork.snd[13] uniqueDelivered 54780
+scalar FtdCanFullNetwork.snd[13] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[13] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[13] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[13] staleDropped 0
+scalar FtdCanFullNetwork.snd[13] deadlineMiss 265
+scalar FtdCanFullNetwork.snd[13] latMean_us 2678.9537239868564
+scalar FtdCanFullNetwork.snd[13] latMax_us 655001
+scalar FtdCanFullNetwork.snd[13] skewN 42600
+scalar FtdCanFullNetwork.snd[13] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[13] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[13] skewOverW22 0
+scalar FtdCanFullNetwork.snd[13] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[13] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[13] f0_dup 1617
+scalar FtdCanFullNetwork.snd[13] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[13] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[13] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[13] f1_uniq 600
+scalar FtdCanFullNetwork.snd[13] f1_dup 51
+scalar FtdCanFullNetwork.snd[13] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[13] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[13] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[13] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[13] f2_dup 1015
+scalar FtdCanFullNetwork.snd[13] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[13] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[13] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[13] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[13] f4_dup 193
+scalar FtdCanFullNetwork.snd[13] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[13] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[13] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[13] f6_uniq 600
+scalar FtdCanFullNetwork.snd[13] f6_dup 0
+scalar FtdCanFullNetwork.snd[13] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[13] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[13] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[13] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[13] f8_dup 66
+scalar FtdCanFullNetwork.snd[13] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[13] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[13] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[13] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[13] f9_dup 73
+scalar FtdCanFullNetwork.snd[13] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[13] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[13] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[13] f10_uniq 300
+scalar FtdCanFullNetwork.snd[13] f10_dup 30
+scalar FtdCanFullNetwork.snd[13] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[13] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[13] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[13] f11_uniq 60
+scalar FtdCanFullNetwork.snd[13] f11_dup 0
+scalar FtdCanFullNetwork.snd[13] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[13] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[13] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[13] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[13] f12_dup 0
+scalar FtdCanFullNetwork.snd[13] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[13] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[13] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[13] f20_uniq 480
+scalar FtdCanFullNetwork.snd[13] f20_dup 0
+scalar FtdCanFullNetwork.snd[13] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[13] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[13] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[13] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[13] f24_dup 0
+scalar FtdCanFullNetwork.snd[13] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[13] f24_dMiss 13
+scalar FtdCanFullNetwork.snd[13] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[13] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[13] f28_dup 0
+scalar FtdCanFullNetwork.snd[13] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[13] f28_dMiss 93
+scalar FtdCanFullNetwork.snd[13] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[13] e2eLatency:histogram
+field count 54780
+field mean 0.0026789537239868566
+field stddev 0.02205106827034319
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 146.753085
+field sqrsum 27.029412211828998
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53714
+bin	0.009600000000000001	141
+bin	0.019200000000000002	95
+bin	0.028800000000000003	79
+bin	0.038400000000000004	110
+bin	0.048	65
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	47
+bin	0.0864	48
+bin	0.09600000000000002	26
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	26
+bin	0.15360000000000001	31
+bin	0.1632	26
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	9
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	2
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[13] e2eLatency:stats
+field count 54780
+field mean 0.0026789537239868566
+field stddev 0.02205106827034319
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 146.753085
+field sqrsum 27.029412211828998
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[14] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[14] sender true
+par FtdCanFullNetwork.snd[14] dualSend false
+par FtdCanFullNetwork.snd[14] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[14] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[14] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[14] startTime 0.003982s
+attr unit s
+par FtdCanFullNetwork.snd[14] period 1s
+attr unit s
+par FtdCanFullNetwork.snd[14] deadline 1s
+attr unit s
+par FtdCanFullNetwork.snd[14] canId 20
+par FtdCanFullNetwork.snd[14] payloadB 8
+par FtdCanFullNetwork.snd[14] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[14] sent 60
+scalar FtdCanFullNetwork.snd[14] deliveredToApp 58065
+scalar FtdCanFullNetwork.snd[14] uniqueDelivered 55020
+scalar FtdCanFullNetwork.snd[14] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[14] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[14] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[14] staleDropped 0
+scalar FtdCanFullNetwork.snd[14] deadlineMiss 161
+scalar FtdCanFullNetwork.snd[14] latMean_us 2716.1737186477644
+scalar FtdCanFullNetwork.snd[14] latMax_us 655001
+scalar FtdCanFullNetwork.snd[14] skewN 42600
+scalar FtdCanFullNetwork.snd[14] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[14] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[14] skewOverW22 0
+scalar FtdCanFullNetwork.snd[14] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[14] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[14] f0_dup 1617
+scalar FtdCanFullNetwork.snd[14] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[14] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[14] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[14] f1_uniq 600
+scalar FtdCanFullNetwork.snd[14] f1_dup 51
+scalar FtdCanFullNetwork.snd[14] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[14] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[14] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[14] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[14] f2_dup 1015
+scalar FtdCanFullNetwork.snd[14] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[14] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[14] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[14] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[14] f4_dup 193
+scalar FtdCanFullNetwork.snd[14] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[14] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[14] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[14] f6_uniq 600
+scalar FtdCanFullNetwork.snd[14] f6_dup 0
+scalar FtdCanFullNetwork.snd[14] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[14] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[14] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[14] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[14] f8_dup 66
+scalar FtdCanFullNetwork.snd[14] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[14] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[14] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[14] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[14] f9_dup 73
+scalar FtdCanFullNetwork.snd[14] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[14] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[14] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[14] f10_uniq 300
+scalar FtdCanFullNetwork.snd[14] f10_dup 30
+scalar FtdCanFullNetwork.snd[14] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[14] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[14] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[14] f11_uniq 60
+scalar FtdCanFullNetwork.snd[14] f11_dup 0
+scalar FtdCanFullNetwork.snd[14] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[14] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[14] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[14] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[14] f12_dup 0
+scalar FtdCanFullNetwork.snd[14] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[14] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[14] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[14] f14_uniq 300
+scalar FtdCanFullNetwork.snd[14] f14_dup 0
+scalar FtdCanFullNetwork.snd[14] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[14] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[14] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[14] f20_uniq 420
+scalar FtdCanFullNetwork.snd[14] f20_dup 0
+scalar FtdCanFullNetwork.snd[14] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[14] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[14] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[14] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[14] f24_dup 0
+scalar FtdCanFullNetwork.snd[14] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[14] f24_dMiss 0
+scalar FtdCanFullNetwork.snd[14] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[14] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[14] f28_dup 0
+scalar FtdCanFullNetwork.snd[14] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[14] f28_dMiss 0
+scalar FtdCanFullNetwork.snd[14] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[14] e2eLatency:histogram
+field count 55020
+field mean 0.0027161737186477642
+field stddev 0.02214068343070195
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.44387799999998
+field sqrsum 27.376771974049998
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53937
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	27
+bin	0.15360000000000001	31
+bin	0.1632	27
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	9
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[14] e2eLatency:stats
+field count 55020
+field mean 0.0027161737186477642
+field stddev 0.02214068343070195
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.44387799999998
+field sqrsum 27.376771974049998
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[15] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[15] sender true
+par FtdCanFullNetwork.snd[15] dualSend false
+par FtdCanFullNetwork.snd[15] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[15] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[15] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[15] startTime 0.004195s
+attr unit s
+par FtdCanFullNetwork.snd[15] period 1s
+attr unit s
+par FtdCanFullNetwork.snd[15] deadline 1s
+attr unit s
+par FtdCanFullNetwork.snd[15] canId 20
+par FtdCanFullNetwork.snd[15] payloadB 8
+par FtdCanFullNetwork.snd[15] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[15] sent 60
+scalar FtdCanFullNetwork.snd[15] deliveredToApp 58065
+scalar FtdCanFullNetwork.snd[15] uniqueDelivered 55020
+scalar FtdCanFullNetwork.snd[15] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[15] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[15] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[15] staleDropped 0
+scalar FtdCanFullNetwork.snd[15] deadlineMiss 161
+scalar FtdCanFullNetwork.snd[15] latMean_us 2716.2315158124316
+scalar FtdCanFullNetwork.snd[15] latMax_us 655001
+scalar FtdCanFullNetwork.snd[15] skewN 42600
+scalar FtdCanFullNetwork.snd[15] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[15] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[15] skewOverW22 0
+scalar FtdCanFullNetwork.snd[15] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[15] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[15] f0_dup 1617
+scalar FtdCanFullNetwork.snd[15] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[15] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[15] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[15] f1_uniq 600
+scalar FtdCanFullNetwork.snd[15] f1_dup 51
+scalar FtdCanFullNetwork.snd[15] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[15] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[15] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[15] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[15] f2_dup 1015
+scalar FtdCanFullNetwork.snd[15] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[15] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[15] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[15] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[15] f4_dup 193
+scalar FtdCanFullNetwork.snd[15] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[15] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[15] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[15] f6_uniq 600
+scalar FtdCanFullNetwork.snd[15] f6_dup 0
+scalar FtdCanFullNetwork.snd[15] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[15] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[15] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[15] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[15] f8_dup 66
+scalar FtdCanFullNetwork.snd[15] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[15] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[15] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[15] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[15] f9_dup 73
+scalar FtdCanFullNetwork.snd[15] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[15] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[15] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[15] f10_uniq 300
+scalar FtdCanFullNetwork.snd[15] f10_dup 30
+scalar FtdCanFullNetwork.snd[15] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[15] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[15] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[15] f11_uniq 60
+scalar FtdCanFullNetwork.snd[15] f11_dup 0
+scalar FtdCanFullNetwork.snd[15] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[15] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[15] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[15] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[15] f12_dup 0
+scalar FtdCanFullNetwork.snd[15] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[15] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[15] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[15] f14_uniq 300
+scalar FtdCanFullNetwork.snd[15] f14_dup 0
+scalar FtdCanFullNetwork.snd[15] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[15] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[15] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[15] f20_uniq 420
+scalar FtdCanFullNetwork.snd[15] f20_dup 0
+scalar FtdCanFullNetwork.snd[15] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[15] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[15] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[15] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[15] f24_dup 0
+scalar FtdCanFullNetwork.snd[15] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[15] f24_dMiss 0
+scalar FtdCanFullNetwork.snd[15] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[15] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[15] f28_dup 0
+scalar FtdCanFullNetwork.snd[15] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[15] f28_dMiss 0
+scalar FtdCanFullNetwork.snd[15] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[15] e2eLatency:histogram
+field count 55020
+field mean 0.0027162315158124318
+field stddev 0.022140723130246624
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.447058
+field sqrsum 27.376885969842
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53937
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	27
+bin	0.15360000000000001	31
+bin	0.1632	27
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	9
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[15] e2eLatency:stats
+field count 55020
+field mean 0.0027162315158124318
+field stddev 0.022140723130246624
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.447058
+field sqrsum 27.376885969842
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[16] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[16] sender true
+par FtdCanFullNetwork.snd[16] dualSend false
+par FtdCanFullNetwork.snd[16] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[16] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[16] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[16] startTime 0.004408s
+attr unit s
+par FtdCanFullNetwork.snd[16] period 1s
+attr unit s
+par FtdCanFullNetwork.snd[16] deadline 1s
+attr unit s
+par FtdCanFullNetwork.snd[16] canId 20
+par FtdCanFullNetwork.snd[16] payloadB 8
+par FtdCanFullNetwork.snd[16] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[16] sent 60
+scalar FtdCanFullNetwork.snd[16] deliveredToApp 58065
+scalar FtdCanFullNetwork.snd[16] uniqueDelivered 55020
+scalar FtdCanFullNetwork.snd[16] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[16] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[16] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[16] staleDropped 0
+scalar FtdCanFullNetwork.snd[16] deadlineMiss 161
+scalar FtdCanFullNetwork.snd[16] latMean_us 2716.2864049436566
+scalar FtdCanFullNetwork.snd[16] latMax_us 655001
+scalar FtdCanFullNetwork.snd[16] skewN 42600
+scalar FtdCanFullNetwork.snd[16] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[16] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[16] skewOverW22 0
+scalar FtdCanFullNetwork.snd[16] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[16] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[16] f0_dup 1617
+scalar FtdCanFullNetwork.snd[16] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[16] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[16] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[16] f1_uniq 600
+scalar FtdCanFullNetwork.snd[16] f1_dup 51
+scalar FtdCanFullNetwork.snd[16] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[16] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[16] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[16] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[16] f2_dup 1015
+scalar FtdCanFullNetwork.snd[16] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[16] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[16] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[16] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[16] f4_dup 193
+scalar FtdCanFullNetwork.snd[16] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[16] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[16] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[16] f6_uniq 600
+scalar FtdCanFullNetwork.snd[16] f6_dup 0
+scalar FtdCanFullNetwork.snd[16] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[16] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[16] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[16] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[16] f8_dup 66
+scalar FtdCanFullNetwork.snd[16] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[16] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[16] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[16] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[16] f9_dup 73
+scalar FtdCanFullNetwork.snd[16] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[16] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[16] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[16] f10_uniq 300
+scalar FtdCanFullNetwork.snd[16] f10_dup 30
+scalar FtdCanFullNetwork.snd[16] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[16] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[16] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[16] f11_uniq 60
+scalar FtdCanFullNetwork.snd[16] f11_dup 0
+scalar FtdCanFullNetwork.snd[16] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[16] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[16] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[16] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[16] f12_dup 0
+scalar FtdCanFullNetwork.snd[16] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[16] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[16] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[16] f14_uniq 300
+scalar FtdCanFullNetwork.snd[16] f14_dup 0
+scalar FtdCanFullNetwork.snd[16] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[16] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[16] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[16] f20_uniq 420
+scalar FtdCanFullNetwork.snd[16] f20_dup 0
+scalar FtdCanFullNetwork.snd[16] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[16] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[16] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[16] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[16] f24_dup 0
+scalar FtdCanFullNetwork.snd[16] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[16] f24_dMiss 0
+scalar FtdCanFullNetwork.snd[16] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[16] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[16] f28_dup 0
+scalar FtdCanFullNetwork.snd[16] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[16] f28_dMiss 0
+scalar FtdCanFullNetwork.snd[16] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[16] e2eLatency:histogram
+field count 55020
+field mean 0.0027162864049436568
+field stddev 0.022140741786052135
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.450078
+field sqrsum 27.376947827593998
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53937
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	27
+bin	0.15360000000000001	31
+bin	0.1632	27
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	9
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[16] e2eLatency:stats
+field count 55020
+field mean 0.0027162864049436568
+field stddev 0.022140741786052135
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.450078
+field sqrsum 27.376947827593998
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[17] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[17] sender true
+par FtdCanFullNetwork.snd[17] dualSend false
+par FtdCanFullNetwork.snd[17] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[17] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[17] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[17] startTime 0.004621s
+attr unit s
+par FtdCanFullNetwork.snd[17] period 1s
+attr unit s
+par FtdCanFullNetwork.snd[17] deadline 1s
+attr unit s
+par FtdCanFullNetwork.snd[17] canId 20
+par FtdCanFullNetwork.snd[17] payloadB 8
+par FtdCanFullNetwork.snd[17] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[17] sent 60
+scalar FtdCanFullNetwork.snd[17] deliveredToApp 58065
+scalar FtdCanFullNetwork.snd[17] uniqueDelivered 55020
+scalar FtdCanFullNetwork.snd[17] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[17] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[17] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[17] staleDropped 0
+scalar FtdCanFullNetwork.snd[17] deadlineMiss 161
+scalar FtdCanFullNetwork.snd[17] latMean_us 2716.3412940748813
+scalar FtdCanFullNetwork.snd[17] latMax_us 655001
+scalar FtdCanFullNetwork.snd[17] skewN 42600
+scalar FtdCanFullNetwork.snd[17] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[17] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[17] skewOverW22 0
+scalar FtdCanFullNetwork.snd[17] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[17] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[17] f0_dup 1617
+scalar FtdCanFullNetwork.snd[17] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[17] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[17] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[17] f1_uniq 600
+scalar FtdCanFullNetwork.snd[17] f1_dup 51
+scalar FtdCanFullNetwork.snd[17] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[17] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[17] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[17] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[17] f2_dup 1015
+scalar FtdCanFullNetwork.snd[17] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[17] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[17] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[17] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[17] f4_dup 193
+scalar FtdCanFullNetwork.snd[17] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[17] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[17] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[17] f6_uniq 600
+scalar FtdCanFullNetwork.snd[17] f6_dup 0
+scalar FtdCanFullNetwork.snd[17] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[17] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[17] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[17] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[17] f8_dup 66
+scalar FtdCanFullNetwork.snd[17] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[17] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[17] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[17] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[17] f9_dup 73
+scalar FtdCanFullNetwork.snd[17] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[17] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[17] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[17] f10_uniq 300
+scalar FtdCanFullNetwork.snd[17] f10_dup 30
+scalar FtdCanFullNetwork.snd[17] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[17] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[17] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[17] f11_uniq 60
+scalar FtdCanFullNetwork.snd[17] f11_dup 0
+scalar FtdCanFullNetwork.snd[17] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[17] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[17] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[17] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[17] f12_dup 0
+scalar FtdCanFullNetwork.snd[17] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[17] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[17] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[17] f14_uniq 300
+scalar FtdCanFullNetwork.snd[17] f14_dup 0
+scalar FtdCanFullNetwork.snd[17] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[17] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[17] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[17] f20_uniq 420
+scalar FtdCanFullNetwork.snd[17] f20_dup 0
+scalar FtdCanFullNetwork.snd[17] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[17] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[17] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[17] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[17] f24_dup 0
+scalar FtdCanFullNetwork.snd[17] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[17] f24_dMiss 0
+scalar FtdCanFullNetwork.snd[17] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[17] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[17] f28_dup 0
+scalar FtdCanFullNetwork.snd[17] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[17] f28_dMiss 0
+scalar FtdCanFullNetwork.snd[17] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[17] e2eLatency:histogram
+field count 55020
+field mean 0.0027163412940748814
+field stddev 0.0221407619695972
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.45309799999998
+field sqrsum 27.377013407786
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53937
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	27
+bin	0.15360000000000001	31
+bin	0.1632	27
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	9
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[17] e2eLatency:stats
+field count 55020
+field mean 0.0027163412940748814
+field stddev 0.0221407619695972
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.45309799999998
+field sqrsum 27.377013407786
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[18] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[18] sender true
+par FtdCanFullNetwork.snd[18] dualSend false
+par FtdCanFullNetwork.snd[18] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[18] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[18] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[18] startTime 0.004834s
+attr unit s
+par FtdCanFullNetwork.snd[18] period 1s
+attr unit s
+par FtdCanFullNetwork.snd[18] deadline 1s
+attr unit s
+par FtdCanFullNetwork.snd[18] canId 20
+par FtdCanFullNetwork.snd[18] payloadB 8
+par FtdCanFullNetwork.snd[18] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[18] sent 60
+scalar FtdCanFullNetwork.snd[18] deliveredToApp 58065
+scalar FtdCanFullNetwork.snd[18] uniqueDelivered 55020
+scalar FtdCanFullNetwork.snd[18] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[18] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[18] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[18] staleDropped 0
+scalar FtdCanFullNetwork.snd[18] deadlineMiss 161
+scalar FtdCanFullNetwork.snd[18] latMean_us 2716.3874591057797
+scalar FtdCanFullNetwork.snd[18] latMax_us 655001
+scalar FtdCanFullNetwork.snd[18] skewN 42600
+scalar FtdCanFullNetwork.snd[18] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[18] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[18] skewOverW22 0
+scalar FtdCanFullNetwork.snd[18] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[18] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[18] f0_dup 1617
+scalar FtdCanFullNetwork.snd[18] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[18] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[18] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[18] f1_uniq 600
+scalar FtdCanFullNetwork.snd[18] f1_dup 51
+scalar FtdCanFullNetwork.snd[18] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[18] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[18] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[18] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[18] f2_dup 1015
+scalar FtdCanFullNetwork.snd[18] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[18] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[18] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[18] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[18] f4_dup 193
+scalar FtdCanFullNetwork.snd[18] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[18] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[18] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[18] f6_uniq 600
+scalar FtdCanFullNetwork.snd[18] f6_dup 0
+scalar FtdCanFullNetwork.snd[18] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[18] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[18] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[18] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[18] f8_dup 66
+scalar FtdCanFullNetwork.snd[18] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[18] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[18] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[18] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[18] f9_dup 73
+scalar FtdCanFullNetwork.snd[18] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[18] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[18] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[18] f10_uniq 300
+scalar FtdCanFullNetwork.snd[18] f10_dup 30
+scalar FtdCanFullNetwork.snd[18] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[18] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[18] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[18] f11_uniq 60
+scalar FtdCanFullNetwork.snd[18] f11_dup 0
+scalar FtdCanFullNetwork.snd[18] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[18] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[18] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[18] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[18] f12_dup 0
+scalar FtdCanFullNetwork.snd[18] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[18] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[18] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[18] f14_uniq 300
+scalar FtdCanFullNetwork.snd[18] f14_dup 0
+scalar FtdCanFullNetwork.snd[18] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[18] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[18] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[18] f20_uniq 420
+scalar FtdCanFullNetwork.snd[18] f20_dup 0
+scalar FtdCanFullNetwork.snd[18] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[18] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[18] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[18] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[18] f24_dup 0
+scalar FtdCanFullNetwork.snd[18] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[18] f24_dMiss 0
+scalar FtdCanFullNetwork.snd[18] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[18] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[18] f28_dup 0
+scalar FtdCanFullNetwork.snd[18] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[18] f28_dMiss 0
+scalar FtdCanFullNetwork.snd[18] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[18] e2eLatency:histogram
+field count 55020
+field mean 0.0027163874591057797
+field stddev 0.022140717492394647
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.455638
+field sqrsum 27.376918846098
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53937
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	27
+bin	0.15360000000000001	31
+bin	0.1632	27
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	9
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[18] e2eLatency:stats
+field count 55020
+field mean 0.0027163874591057797
+field stddev 0.022140717492394647
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.455638
+field sqrsum 27.376918846098
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[19] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[19] sender true
+par FtdCanFullNetwork.snd[19] dualSend false
+par FtdCanFullNetwork.snd[19] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[19] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[19] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[19] startTime 0.005047s
+attr unit s
+par FtdCanFullNetwork.snd[19] period 1s
+attr unit s
+par FtdCanFullNetwork.snd[19] deadline 1s
+attr unit s
+par FtdCanFullNetwork.snd[19] canId 20
+par FtdCanFullNetwork.snd[19] payloadB 8
+par FtdCanFullNetwork.snd[19] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[19] sent 60
+scalar FtdCanFullNetwork.snd[19] deliveredToApp 58065
+scalar FtdCanFullNetwork.snd[19] uniqueDelivered 55020
+scalar FtdCanFullNetwork.snd[19] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[19] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[19] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[19] staleDropped 0
+scalar FtdCanFullNetwork.snd[19] deadlineMiss 161
+scalar FtdCanFullNetwork.snd[19] latMean_us 2716.4394402035623
+scalar FtdCanFullNetwork.snd[19] latMax_us 655001
+scalar FtdCanFullNetwork.snd[19] skewN 42600
+scalar FtdCanFullNetwork.snd[19] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[19] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[19] skewOverW22 0
+scalar FtdCanFullNetwork.snd[19] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[19] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[19] f0_dup 1617
+scalar FtdCanFullNetwork.snd[19] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[19] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[19] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[19] f1_uniq 600
+scalar FtdCanFullNetwork.snd[19] f1_dup 51
+scalar FtdCanFullNetwork.snd[19] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[19] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[19] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[19] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[19] f2_dup 1015
+scalar FtdCanFullNetwork.snd[19] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[19] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[19] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[19] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[19] f4_dup 193
+scalar FtdCanFullNetwork.snd[19] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[19] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[19] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[19] f6_uniq 600
+scalar FtdCanFullNetwork.snd[19] f6_dup 0
+scalar FtdCanFullNetwork.snd[19] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[19] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[19] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[19] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[19] f8_dup 66
+scalar FtdCanFullNetwork.snd[19] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[19] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[19] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[19] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[19] f9_dup 73
+scalar FtdCanFullNetwork.snd[19] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[19] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[19] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[19] f10_uniq 300
+scalar FtdCanFullNetwork.snd[19] f10_dup 30
+scalar FtdCanFullNetwork.snd[19] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[19] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[19] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[19] f11_uniq 60
+scalar FtdCanFullNetwork.snd[19] f11_dup 0
+scalar FtdCanFullNetwork.snd[19] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[19] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[19] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[19] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[19] f12_dup 0
+scalar FtdCanFullNetwork.snd[19] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[19] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[19] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[19] f14_uniq 300
+scalar FtdCanFullNetwork.snd[19] f14_dup 0
+scalar FtdCanFullNetwork.snd[19] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[19] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[19] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[19] f20_uniq 420
+scalar FtdCanFullNetwork.snd[19] f20_dup 0
+scalar FtdCanFullNetwork.snd[19] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[19] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[19] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[19] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[19] f24_dup 0
+scalar FtdCanFullNetwork.snd[19] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[19] f24_dMiss 0
+scalar FtdCanFullNetwork.snd[19] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[19] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[19] f28_dup 0
+scalar FtdCanFullNetwork.snd[19] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[19] f28_dMiss 0
+scalar FtdCanFullNetwork.snd[19] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[19] e2eLatency:histogram
+field count 55020
+field mean 0.002716439440203562
+field stddev 0.02214067954916804
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.458498
+field sqrsum 27.37684194221
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53937
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	27
+bin	0.15360000000000001	31
+bin	0.1632	27
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	9
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[19] e2eLatency:stats
+field count 55020
+field mean 0.002716439440203562
+field stddev 0.02214067954916804
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.458498
+field sqrsum 27.37684194221
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[20] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[20] sender true
+par FtdCanFullNetwork.snd[20] dualSend false
+par FtdCanFullNetwork.snd[20] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[20] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[20] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[20] startTime 0.00526s
+attr unit s
+par FtdCanFullNetwork.snd[20] period 1s
+attr unit s
+par FtdCanFullNetwork.snd[20] deadline 1s
+attr unit s
+par FtdCanFullNetwork.snd[20] canId 20
+par FtdCanFullNetwork.snd[20] payloadB 8
+par FtdCanFullNetwork.snd[20] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[20] sent 60
+scalar FtdCanFullNetwork.snd[20] deliveredToApp 58065
+scalar FtdCanFullNetwork.snd[20] uniqueDelivered 55020
+scalar FtdCanFullNetwork.snd[20] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[20] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[20] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[20] staleDropped 0
+scalar FtdCanFullNetwork.snd[20] deadlineMiss 161
+scalar FtdCanFullNetwork.snd[20] latMean_us 2716.430352599055
+scalar FtdCanFullNetwork.snd[20] latMax_us 655001
+scalar FtdCanFullNetwork.snd[20] skewN 42600
+scalar FtdCanFullNetwork.snd[20] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[20] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[20] skewOverW22 0
+scalar FtdCanFullNetwork.snd[20] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[20] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[20] f0_dup 1617
+scalar FtdCanFullNetwork.snd[20] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[20] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[20] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[20] f1_uniq 600
+scalar FtdCanFullNetwork.snd[20] f1_dup 51
+scalar FtdCanFullNetwork.snd[20] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[20] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[20] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[20] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[20] f2_dup 1015
+scalar FtdCanFullNetwork.snd[20] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[20] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[20] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[20] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[20] f4_dup 193
+scalar FtdCanFullNetwork.snd[20] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[20] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[20] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[20] f6_uniq 600
+scalar FtdCanFullNetwork.snd[20] f6_dup 0
+scalar FtdCanFullNetwork.snd[20] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[20] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[20] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[20] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[20] f8_dup 66
+scalar FtdCanFullNetwork.snd[20] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[20] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[20] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[20] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[20] f9_dup 73
+scalar FtdCanFullNetwork.snd[20] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[20] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[20] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[20] f10_uniq 300
+scalar FtdCanFullNetwork.snd[20] f10_dup 30
+scalar FtdCanFullNetwork.snd[20] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[20] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[20] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[20] f11_uniq 60
+scalar FtdCanFullNetwork.snd[20] f11_dup 0
+scalar FtdCanFullNetwork.snd[20] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[20] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[20] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[20] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[20] f12_dup 0
+scalar FtdCanFullNetwork.snd[20] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[20] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[20] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[20] f14_uniq 300
+scalar FtdCanFullNetwork.snd[20] f14_dup 0
+scalar FtdCanFullNetwork.snd[20] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[20] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[20] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[20] f20_uniq 420
+scalar FtdCanFullNetwork.snd[20] f20_dup 0
+scalar FtdCanFullNetwork.snd[20] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[20] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[20] f20_latMax_us 300067
+scalar FtdCanFullNetwork.snd[20] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[20] f24_dup 0
+scalar FtdCanFullNetwork.snd[20] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[20] f24_dMiss 0
+scalar FtdCanFullNetwork.snd[20] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[20] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[20] f28_dup 0
+scalar FtdCanFullNetwork.snd[20] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[20] f28_dMiss 0
+scalar FtdCanFullNetwork.snd[20] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[20] e2eLatency:histogram
+field count 55020
+field mean 0.002716430352599055
+field stddev 0.022139825711520573
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.457998
+field sqrsum 27.374759047481998
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53937
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	27
+bin	0.15360000000000001	31
+bin	0.1632	27
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	10
+bin	0.2976000000000001	4
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[20] e2eLatency:stats
+field count 55020
+field mean 0.002716430352599055
+field stddev 0.022139825711520573
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.457998
+field sqrsum 27.374759047481998
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[21] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[21] sender true
+par FtdCanFullNetwork.snd[21] dualSend false
+par FtdCanFullNetwork.snd[21] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[21] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[21] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[21] startTime 0.005473s
+attr unit s
+par FtdCanFullNetwork.snd[21] period 1s
+attr unit s
+par FtdCanFullNetwork.snd[21] deadline 1s
+attr unit s
+par FtdCanFullNetwork.snd[21] canId 20
+par FtdCanFullNetwork.snd[21] payloadB 8
+par FtdCanFullNetwork.snd[21] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[21] sent 60
+scalar FtdCanFullNetwork.snd[21] deliveredToApp 58065
+scalar FtdCanFullNetwork.snd[21] uniqueDelivered 55020
+scalar FtdCanFullNetwork.snd[21] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[21] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[21] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[21] staleDropped 0
+scalar FtdCanFullNetwork.snd[21] deadlineMiss 161
+scalar FtdCanFullNetwork.snd[21] latMean_us 2716.4852417302795
+scalar FtdCanFullNetwork.snd[21] latMax_us 655001
+scalar FtdCanFullNetwork.snd[21] skewN 42600
+scalar FtdCanFullNetwork.snd[21] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[21] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[21] skewOverW22 0
+scalar FtdCanFullNetwork.snd[21] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[21] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[21] f0_dup 1617
+scalar FtdCanFullNetwork.snd[21] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[21] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[21] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[21] f1_uniq 600
+scalar FtdCanFullNetwork.snd[21] f1_dup 51
+scalar FtdCanFullNetwork.snd[21] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[21] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[21] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[21] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[21] f2_dup 1015
+scalar FtdCanFullNetwork.snd[21] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[21] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[21] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[21] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[21] f4_dup 193
+scalar FtdCanFullNetwork.snd[21] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[21] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[21] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[21] f6_uniq 600
+scalar FtdCanFullNetwork.snd[21] f6_dup 0
+scalar FtdCanFullNetwork.snd[21] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[21] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[21] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[21] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[21] f8_dup 66
+scalar FtdCanFullNetwork.snd[21] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[21] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[21] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[21] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[21] f9_dup 73
+scalar FtdCanFullNetwork.snd[21] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[21] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[21] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[21] f10_uniq 300
+scalar FtdCanFullNetwork.snd[21] f10_dup 30
+scalar FtdCanFullNetwork.snd[21] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[21] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[21] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[21] f11_uniq 60
+scalar FtdCanFullNetwork.snd[21] f11_dup 0
+scalar FtdCanFullNetwork.snd[21] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[21] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[21] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[21] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[21] f12_dup 0
+scalar FtdCanFullNetwork.snd[21] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[21] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[21] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[21] f14_uniq 300
+scalar FtdCanFullNetwork.snd[21] f14_dup 0
+scalar FtdCanFullNetwork.snd[21] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[21] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[21] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[21] f20_uniq 420
+scalar FtdCanFullNetwork.snd[21] f20_dup 0
+scalar FtdCanFullNetwork.snd[21] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[21] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[21] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[21] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[21] f24_dup 0
+scalar FtdCanFullNetwork.snd[21] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[21] f24_dMiss 0
+scalar FtdCanFullNetwork.snd[21] f24_latMax_us 601774
+scalar FtdCanFullNetwork.snd[21] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[21] f28_dup 0
+scalar FtdCanFullNetwork.snd[21] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[21] f28_dMiss 0
+scalar FtdCanFullNetwork.snd[21] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[21] e2eLatency:histogram
+field count 55020
+field mean 0.0027164852417302797
+field stddev 0.02213986437849722
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.461018
+field sqrsum 27.374869656313997
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53937
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	27
+bin	0.15360000000000001	30
+bin	0.1632	28
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	10
+bin	0.2976000000000001	4
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.snd[21] e2eLatency:stats
+field count 55020
+field mean 0.0027164852417302797
+field stddev 0.02213986437849722
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 149.461018
+field sqrsum 27.374869656313997
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[22] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[22] sender true
+par FtdCanFullNetwork.snd[22] dualSend false
+par FtdCanFullNetwork.snd[22] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[22] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[22] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[22] startTime 0.005686s
+attr unit s
+par FtdCanFullNetwork.snd[22] period 0.05s
+attr unit s
+par FtdCanFullNetwork.snd[22] deadline 0s
+attr unit s
+par FtdCanFullNetwork.snd[22] canId 24
+par FtdCanFullNetwork.snd[22] payloadB 8
+par FtdCanFullNetwork.snd[22] framesPerTransfer 7
+scalar FtdCanFullNetwork.snd[22] sent 1200
+scalar FtdCanFullNetwork.snd[22] deliveredToApp 56925
+scalar FtdCanFullNetwork.snd[22] uniqueDelivered 53880
+scalar FtdCanFullNetwork.snd[22] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[22] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[22] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[22] staleDropped 0
+scalar FtdCanFullNetwork.snd[22] deadlineMiss 161
+scalar FtdCanFullNetwork.snd[22] latMean_us 2540.9975872308833
+scalar FtdCanFullNetwork.snd[22] latMax_us 655001
+scalar FtdCanFullNetwork.snd[22] skewN 42600
+scalar FtdCanFullNetwork.snd[22] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[22] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[22] skewOverW22 0
+scalar FtdCanFullNetwork.snd[22] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[22] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[22] f0_dup 1617
+scalar FtdCanFullNetwork.snd[22] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[22] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[22] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[22] f1_uniq 600
+scalar FtdCanFullNetwork.snd[22] f1_dup 51
+scalar FtdCanFullNetwork.snd[22] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[22] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[22] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[22] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[22] f2_dup 1015
+scalar FtdCanFullNetwork.snd[22] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[22] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[22] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[22] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[22] f4_dup 193
+scalar FtdCanFullNetwork.snd[22] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[22] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[22] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[22] f6_uniq 600
+scalar FtdCanFullNetwork.snd[22] f6_dup 0
+scalar FtdCanFullNetwork.snd[22] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[22] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[22] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[22] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[22] f8_dup 66
+scalar FtdCanFullNetwork.snd[22] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[22] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[22] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[22] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[22] f9_dup 73
+scalar FtdCanFullNetwork.snd[22] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[22] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[22] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[22] f10_uniq 300
+scalar FtdCanFullNetwork.snd[22] f10_dup 30
+scalar FtdCanFullNetwork.snd[22] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[22] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[22] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[22] f11_uniq 60
+scalar FtdCanFullNetwork.snd[22] f11_dup 0
+scalar FtdCanFullNetwork.snd[22] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[22] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[22] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[22] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[22] f12_dup 0
+scalar FtdCanFullNetwork.snd[22] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[22] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[22] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[22] f14_uniq 300
+scalar FtdCanFullNetwork.snd[22] f14_dup 0
+scalar FtdCanFullNetwork.snd[22] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[22] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[22] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[22] f20_uniq 480
+scalar FtdCanFullNetwork.snd[22] f20_dup 0
+scalar FtdCanFullNetwork.snd[22] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[22] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[22] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[22] f28_uniq 7500
+scalar FtdCanFullNetwork.snd[22] f28_dup 0
+scalar FtdCanFullNetwork.snd[22] f28_supFalse 0
+scalar FtdCanFullNetwork.snd[22] f28_dMiss 0
+scalar FtdCanFullNetwork.snd[22] f28_latMax_us 655001
+statistic FtdCanFullNetwork.snd[22] e2eLatency:histogram
+field count 53880
+field mean 0.0025409975872308834
+field stddev 0.021398161849740808
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 136.90895
+field sqrsum 25.018073520199998
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	52919
+bin	0.012000000000000002	157
+bin	0.024	92
+bin	0.036000000000000004	120
+bin	0.048	71
+bin	0.060000000000000005	73
+bin	0.07200000000000001	51
+bin	0.084	57
+bin	0.096	31
+bin	0.10800000000000001	24
+bin	0.12000000000000001	16
+bin	0.132	20
+bin	0.14400000000000002	31
+bin	0.15600000000000003	39
+bin	0.168	24
+bin	0.18000000000000002	18
+bin	0.192	14
+bin	0.20400000000000001	8
+bin	0.21600000000000003	6
+bin	0.22800000000000004	5
+bin	0.24000000000000002	5
+bin	0.252	5
+bin	0.264	7
+bin	0.276	7
+bin	0.28800000000000003	10
+bin	0.30000000000000004	7
+bin	0.312	3
+bin	0.324	4
+bin	0.336	2
+bin	0.34800000000000003	2
+bin	0.36000000000000004	1
+bin	0.372	2
+bin	0.384	4
+bin	0.396	3
+bin	0.40800000000000003	4
+bin	0.42000000000000004	3
+bin	0.43200000000000005	1
+bin	0.44400000000000006	2
+bin	0.456	2
+bin	0.468	1
+bin	0.48000000000000004	2
+bin	0.492	3
+bin	0.504	3
+bin	0.516	4
+bin	0.528	2
+bin	0.54	1
+bin	0.552	2
+bin	0.5640000000000001	1
+bin	0.5760000000000001	2
+bin	0.5880000000000001	1
+bin	0.6	2
+bin	0.612	2
+bin	0.624	1
+bin	0.636	2
+bin	0.648	1
+bin	0.66	0
+statistic FtdCanFullNetwork.snd[22] e2eLatency:stats
+field count 53880
+field mean 0.0025409975872308834
+field stddev 0.021398161849740808
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 136.90895
+field sqrsum 25.018073520199998
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.snd[23] typename "\"FtdCanApp\""
+par FtdCanFullNetwork.snd[23] sender true
+par FtdCanFullNetwork.snd[23] dualSend false
+par FtdCanFullNetwork.snd[23] dedupPolicy "\"time\""
+par FtdCanFullNetwork.snd[23] dedupWindow 0s
+attr unit s
+par FtdCanFullNetwork.snd[23] w22max 0s
+attr unit s
+par FtdCanFullNetwork.snd[23] startTime 0.005899s
+attr unit s
+par FtdCanFullNetwork.snd[23] period 0.008s
+attr unit s
+par FtdCanFullNetwork.snd[23] deadline 0s
+attr unit s
+par FtdCanFullNetwork.snd[23] canId 28
+par FtdCanFullNetwork.snd[23] payloadB 8
+par FtdCanFullNetwork.snd[23] framesPerTransfer 1
+scalar FtdCanFullNetwork.snd[23] sent 7500
+scalar FtdCanFullNetwork.snd[23] deliveredToApp 50625
+scalar FtdCanFullNetwork.snd[23] uniqueDelivered 47580
+scalar FtdCanFullNetwork.snd[23] dupDelivered 3045
+scalar FtdCanFullNetwork.snd[23] suppressedOk 39350
+scalar FtdCanFullNetwork.snd[23] suppressedFalse 265
+scalar FtdCanFullNetwork.snd[23] staleDropped 0
+scalar FtdCanFullNetwork.snd[23] deadlineMiss 161
+scalar FtdCanFullNetwork.snd[23] latMean_us 1591.5279739386297
+scalar FtdCanFullNetwork.snd[23] latMax_us 601774
+scalar FtdCanFullNetwork.snd[23] skewN 42600
+scalar FtdCanFullNetwork.snd[23] skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.snd[23] skewMax_us 526394
+scalar FtdCanFullNetwork.snd[23] skewOverW22 0
+scalar FtdCanFullNetwork.snd[23] chanTransferAborted 0
+scalar FtdCanFullNetwork.snd[23] f0_uniq 23983
+scalar FtdCanFullNetwork.snd[23] f0_dup 1617
+scalar FtdCanFullNetwork.snd[23] f0_supFalse 85
+scalar FtdCanFullNetwork.snd[23] f0_dMiss 5
+scalar FtdCanFullNetwork.snd[23] f0_latMax_us 3266
+scalar FtdCanFullNetwork.snd[23] f1_uniq 600
+scalar FtdCanFullNetwork.snd[23] f1_dup 51
+scalar FtdCanFullNetwork.snd[23] f1_supFalse 0
+scalar FtdCanFullNetwork.snd[23] f1_dMiss 0
+scalar FtdCanFullNetwork.snd[23] f1_latMax_us 1353
+scalar FtdCanFullNetwork.snd[23] f2_uniq 11974
+scalar FtdCanFullNetwork.snd[23] f2_dup 1015
+scalar FtdCanFullNetwork.snd[23] f2_supFalse 134
+scalar FtdCanFullNetwork.snd[23] f2_dMiss 79
+scalar FtdCanFullNetwork.snd[23] f2_latMax_us 101594
+scalar FtdCanFullNetwork.snd[23] f4_uniq 2989
+scalar FtdCanFullNetwork.snd[23] f4_dup 193
+scalar FtdCanFullNetwork.snd[23] f4_supFalse 29
+scalar FtdCanFullNetwork.snd[23] f4_dMiss 5
+scalar FtdCanFullNetwork.snd[23] f4_latMax_us 52267
+scalar FtdCanFullNetwork.snd[23] f6_uniq 600
+scalar FtdCanFullNetwork.snd[23] f6_dup 0
+scalar FtdCanFullNetwork.snd[23] f6_supFalse 0
+scalar FtdCanFullNetwork.snd[23] f6_dMiss 13
+scalar FtdCanFullNetwork.snd[23] f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.snd[23] f8_uniq 1197
+scalar FtdCanFullNetwork.snd[23] f8_dup 66
+scalar FtdCanFullNetwork.snd[23] f8_supFalse 8
+scalar FtdCanFullNetwork.snd[23] f8_dMiss 1
+scalar FtdCanFullNetwork.snd[23] f8_latMax_us 106528
+scalar FtdCanFullNetwork.snd[23] f9_uniq 1497
+scalar FtdCanFullNetwork.snd[23] f9_dup 73
+scalar FtdCanFullNetwork.snd[23] f9_supFalse 9
+scalar FtdCanFullNetwork.snd[23] f9_dMiss 0
+scalar FtdCanFullNetwork.snd[23] f9_latMax_us 86955
+scalar FtdCanFullNetwork.snd[23] f10_uniq 300
+scalar FtdCanFullNetwork.snd[23] f10_dup 30
+scalar FtdCanFullNetwork.snd[23] f10_supFalse 0
+scalar FtdCanFullNetwork.snd[23] f10_dMiss 0
+scalar FtdCanFullNetwork.snd[23] f10_latMax_us 2455
+scalar FtdCanFullNetwork.snd[23] f11_uniq 60
+scalar FtdCanFullNetwork.snd[23] f11_dup 0
+scalar FtdCanFullNetwork.snd[23] f11_supFalse 0
+scalar FtdCanFullNetwork.snd[23] f11_dMiss 0
+scalar FtdCanFullNetwork.snd[23] f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.snd[23] f12_uniq 2400
+scalar FtdCanFullNetwork.snd[23] f12_dup 0
+scalar FtdCanFullNetwork.snd[23] f12_supFalse 0
+scalar FtdCanFullNetwork.snd[23] f12_dMiss 56
+scalar FtdCanFullNetwork.snd[23] f12_latMax_us 516744
+scalar FtdCanFullNetwork.snd[23] f14_uniq 300
+scalar FtdCanFullNetwork.snd[23] f14_dup 0
+scalar FtdCanFullNetwork.snd[23] f14_supFalse 0
+scalar FtdCanFullNetwork.snd[23] f14_dMiss 2
+scalar FtdCanFullNetwork.snd[23] f14_latMax_us 494091
+scalar FtdCanFullNetwork.snd[23] f20_uniq 480
+scalar FtdCanFullNetwork.snd[23] f20_dup 0
+scalar FtdCanFullNetwork.snd[23] f20_supFalse 0
+scalar FtdCanFullNetwork.snd[23] f20_dMiss 0
+scalar FtdCanFullNetwork.snd[23] f20_latMax_us 300120
+scalar FtdCanFullNetwork.snd[23] f24_uniq 1200
+scalar FtdCanFullNetwork.snd[23] f24_dup 0
+scalar FtdCanFullNetwork.snd[23] f24_supFalse 0
+scalar FtdCanFullNetwork.snd[23] f24_dMiss 0
+scalar FtdCanFullNetwork.snd[23] f24_latMax_us 601774
+statistic FtdCanFullNetwork.snd[23] e2eLatency:histogram
+field count 47580
+field mean 0.0015915279739386297
+field stddev 0.014203694650660558
+field min 0.00015999999999999999
+field max 0.601774
+field sum 75.724901
+field sqrsum 9.719340880798999
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	47112
+bin	0.009600000000000001	75
+bin	0.019200000000000002	46
+bin	0.028800000000000003	28
+bin	0.038400000000000004	58
+bin	0.048	27
+bin	0.057600000000000005	28
+bin	0.06720000000000001	18
+bin	0.07680000000000001	17
+bin	0.0864	22
+bin	0.096	6
+bin	0.10560000000000001	10
+bin	0.11520000000000001	2
+bin	0.12480000000000001	2
+bin	0.13440000000000002	8
+bin	0.14400000000000002	18
+bin	0.15360000000000001	21
+bin	0.1632	18
+bin	0.1728	9
+bin	0.1824	5
+bin	0.192	1
+bin	0.20160000000000003	1
+bin	0.21120000000000003	2
+bin	0.22080000000000002	1
+bin	0.23040000000000005	1
+bin	0.24000000000000005	0
+bin	0.24960000000000004	0
+bin	0.25920000000000004	6
+bin	0.2688000000000001	1
+bin	0.2784000000000001	4
+bin	0.2880000000000001	7
+bin	0.2976000000000001	3
+bin	0.3072000000000001	1
+bin	0.3168000000000001	2
+bin	0.3264000000000001	0
+bin	0.3360000000000001	0
+bin	0.3456000000000001	0
+bin	0.35520000000000007	1
+bin	0.36480000000000007	0
+bin	0.37440000000000007	0
+bin	0.38400000000000006	3
+bin	0.39360000000000006	0
+bin	0.4032000000000001	2
+bin	0.41280000000000006	4
+bin	0.4224000000000001	0
+bin	0.4320000000000001	0
+bin	0.4416000000000001	0
+bin	0.4512000000000001	1
+bin	0.4608000000000001	0
+bin	0.4704000000000001	0
+bin	0.4800000000000001	0
+bin	0.4896000000000001	1
+bin	0.4992000000000001	2
+bin	0.5088000000000001	4
+bin	0.5184000000000002	0
+bin	0.5280000000000002	0
+bin	0.5376000000000002	0
+bin	0.5472000000000002	1
+bin	0.5568000000000002	0
+bin	0.5664000000000002	0
+bin	0.5760000000000002	0
+bin	0.5856000000000002	0
+bin	0.5952000000000002	1
+bin	0.6048000000000002	0
+statistic FtdCanFullNetwork.snd[23] e2eLatency:stats
+field count 47580
+field mean 0.0015915279739386297
+field stddev 0.014203694650660558
+field min 0.00015999999999999999
+field max 0.601774
+field sum 75.724901
+field sqrsum 9.719340880798999
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork.rx typename "\"FtdCanApp\""
+par FtdCanFullNetwork.rx sender false
+par FtdCanFullNetwork.rx dualSend true
+par FtdCanFullNetwork.rx dedupPolicy "\"time\""
+par FtdCanFullNetwork.rx dedupWindow 0.001s
+attr unit s
+par FtdCanFullNetwork.rx w22max 0s
+attr unit s
+par FtdCanFullNetwork.rx startTime 0.001s
+attr unit s
+par FtdCanFullNetwork.rx period 0.0025s
+attr unit s
+par FtdCanFullNetwork.rx deadline 0s
+attr unit s
+par FtdCanFullNetwork.rx canId 0
+par FtdCanFullNetwork.rx payloadB 8
+par FtdCanFullNetwork.rx framesPerTransfer 1
+scalar FtdCanFullNetwork.rx sent 0
+scalar FtdCanFullNetwork.rx deliveredToApp 58125
+scalar FtdCanFullNetwork.rx uniqueDelivered 55080
+scalar FtdCanFullNetwork.rx dupDelivered 3045
+scalar FtdCanFullNetwork.rx suppressedOk 39350
+scalar FtdCanFullNetwork.rx suppressedFalse 265
+scalar FtdCanFullNetwork.rx staleDropped 0
+scalar FtdCanFullNetwork.rx deadlineMiss 161
+scalar FtdCanFullNetwork.rx latMean_us 2732.7687000726214
+scalar FtdCanFullNetwork.rx latMax_us 655001
+scalar FtdCanFullNetwork.rx skewN 42600
+scalar FtdCanFullNetwork.rx skewMean_us 1672.2224647887324
+scalar FtdCanFullNetwork.rx skewMax_us 526394
+scalar FtdCanFullNetwork.rx skewOverW22 0
+scalar FtdCanFullNetwork.rx chanTransferAborted 0
+scalar FtdCanFullNetwork.rx f0_uniq 23983
+scalar FtdCanFullNetwork.rx f0_dup 1617
+scalar FtdCanFullNetwork.rx f0_supFalse 85
+scalar FtdCanFullNetwork.rx f0_dMiss 5
+scalar FtdCanFullNetwork.rx f0_latMax_us 3266
+scalar FtdCanFullNetwork.rx f1_uniq 600
+scalar FtdCanFullNetwork.rx f1_dup 51
+scalar FtdCanFullNetwork.rx f1_supFalse 0
+scalar FtdCanFullNetwork.rx f1_dMiss 0
+scalar FtdCanFullNetwork.rx f1_latMax_us 1353
+scalar FtdCanFullNetwork.rx f2_uniq 11974
+scalar FtdCanFullNetwork.rx f2_dup 1015
+scalar FtdCanFullNetwork.rx f2_supFalse 134
+scalar FtdCanFullNetwork.rx f2_dMiss 79
+scalar FtdCanFullNetwork.rx f2_latMax_us 101594
+scalar FtdCanFullNetwork.rx f4_uniq 2989
+scalar FtdCanFullNetwork.rx f4_dup 193
+scalar FtdCanFullNetwork.rx f4_supFalse 29
+scalar FtdCanFullNetwork.rx f4_dMiss 5
+scalar FtdCanFullNetwork.rx f4_latMax_us 52267
+scalar FtdCanFullNetwork.rx f6_uniq 600
+scalar FtdCanFullNetwork.rx f6_dup 0
+scalar FtdCanFullNetwork.rx f6_supFalse 0
+scalar FtdCanFullNetwork.rx f6_dMiss 13
+scalar FtdCanFullNetwork.rx f6_latMax_us 503727.99999999994
+scalar FtdCanFullNetwork.rx f8_uniq 1197
+scalar FtdCanFullNetwork.rx f8_dup 66
+scalar FtdCanFullNetwork.rx f8_supFalse 8
+scalar FtdCanFullNetwork.rx f8_dMiss 1
+scalar FtdCanFullNetwork.rx f8_latMax_us 106528
+scalar FtdCanFullNetwork.rx f9_uniq 1497
+scalar FtdCanFullNetwork.rx f9_dup 73
+scalar FtdCanFullNetwork.rx f9_supFalse 9
+scalar FtdCanFullNetwork.rx f9_dMiss 0
+scalar FtdCanFullNetwork.rx f9_latMax_us 86955
+scalar FtdCanFullNetwork.rx f10_uniq 300
+scalar FtdCanFullNetwork.rx f10_dup 30
+scalar FtdCanFullNetwork.rx f10_supFalse 0
+scalar FtdCanFullNetwork.rx f10_dMiss 0
+scalar FtdCanFullNetwork.rx f10_latMax_us 2455
+scalar FtdCanFullNetwork.rx f11_uniq 60
+scalar FtdCanFullNetwork.rx f11_dup 0
+scalar FtdCanFullNetwork.rx f11_supFalse 0
+scalar FtdCanFullNetwork.rx f11_dMiss 0
+scalar FtdCanFullNetwork.rx f11_latMax_us 215515.99999999997
+scalar FtdCanFullNetwork.rx f12_uniq 2400
+scalar FtdCanFullNetwork.rx f12_dup 0
+scalar FtdCanFullNetwork.rx f12_supFalse 0
+scalar FtdCanFullNetwork.rx f12_dMiss 56
+scalar FtdCanFullNetwork.rx f12_latMax_us 516744
+scalar FtdCanFullNetwork.rx f14_uniq 300
+scalar FtdCanFullNetwork.rx f14_dup 0
+scalar FtdCanFullNetwork.rx f14_supFalse 0
+scalar FtdCanFullNetwork.rx f14_dMiss 2
+scalar FtdCanFullNetwork.rx f14_latMax_us 494091
+scalar FtdCanFullNetwork.rx f20_uniq 480
+scalar FtdCanFullNetwork.rx f20_dup 0
+scalar FtdCanFullNetwork.rx f20_supFalse 0
+scalar FtdCanFullNetwork.rx f20_dMiss 0
+scalar FtdCanFullNetwork.rx f20_latMax_us 300120
+scalar FtdCanFullNetwork.rx f24_uniq 1200
+scalar FtdCanFullNetwork.rx f24_dup 0
+scalar FtdCanFullNetwork.rx f24_supFalse 0
+scalar FtdCanFullNetwork.rx f24_dMiss 0
+scalar FtdCanFullNetwork.rx f24_latMax_us 601774
+scalar FtdCanFullNetwork.rx f28_uniq 7500
+scalar FtdCanFullNetwork.rx f28_dup 0
+scalar FtdCanFullNetwork.rx f28_supFalse 0
+scalar FtdCanFullNetwork.rx f28_dMiss 0
+scalar FtdCanFullNetwork.rx f28_latMax_us 655001
+statistic FtdCanFullNetwork.rx e2eLatency:histogram
+field count 55080
+field mean 0.0027327687000726214
+field stddev 0.02219390462909502
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 150.52089999999998
+field sqrsum 27.541568934734
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	53993
+bin	0.009600000000000001	142
+bin	0.019200000000000002	97
+bin	0.028800000000000003	81
+bin	0.038400000000000004	113
+bin	0.048	67
+bin	0.057600000000000005	66
+bin	0.06720000000000001	50
+bin	0.07680000000000001	49
+bin	0.0864	49
+bin	0.09600000000000002	27
+bin	0.10560000000000001	26
+bin	0.11520000000000001	18
+bin	0.12480000000000002	14
+bin	0.13440000000000002	17
+bin	0.14400000000000002	28
+bin	0.15360000000000001	32
+bin	0.1632	28
+bin	0.1728	18
+bin	0.1824	14
+bin	0.192	12
+bin	0.20160000000000003	9
+bin	0.21120000000000005	7
+bin	0.22080000000000005	4
+bin	0.23040000000000005	5
+bin	0.24000000000000005	4
+bin	0.24960000000000004	3
+bin	0.25920000000000004	9
+bin	0.2688000000000001	3
+bin	0.2784000000000001	7
+bin	0.2880000000000001	10
+bin	0.2976000000000001	5
+bin	0.3072000000000001	3
+bin	0.3168000000000001	5
+bin	0.3264000000000001	3
+bin	0.3360000000000001	2
+bin	0.3456000000000001	1
+bin	0.35520000000000007	2
+bin	0.36480000000000007	1
+bin	0.37440000000000007	2
+bin	0.38400000000000006	4
+bin	0.39360000000000006	1
+bin	0.40320000000000006	3
+bin	0.41280000000000006	6
+bin	0.4224000000000001	1
+bin	0.43200000000000005	1
+bin	0.4416000000000001	1
+bin	0.4512000000000001	3
+bin	0.4608000000000001	1
+bin	0.4704000000000001	1
+bin	0.4800000000000001	1
+bin	0.4896000000000001	3
+bin	0.4992000000000001	3
+bin	0.5088000000000001	5
+bin	0.5184000000000002	1
+bin	0.5280000000000002	1
+bin	0.5376000000000002	2
+bin	0.5472000000000002	2
+bin	0.5568000000000002	1
+bin	0.5664000000000002	1
+bin	0.5760000000000002	2
+bin	0.5856000000000002	1
+bin	0.5952000000000002	2
+bin	0.6048000000000002	1
+bin	0.6144000000000003	2
+bin	0.6240000000000002	1
+bin	0.6336000000000003	1
+bin	0.6432000000000002	1
+bin	0.6528000000000003	1
+bin	0.6624000000000002	0
+statistic FtdCanFullNetwork.rx e2eLatency:stats
+field count 55080
+field mean 0.0027327687000726214
+field stddev 0.02219390462909502
+field min 0.00015999999999999999
+field max 0.6550009999999999
+field sum 150.52089999999998
+field sqrsum 27.541568934734
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanFullNetwork typename "\"FtdCanFullNetwork\""
+par FtdCanFullNetwork numSenders 24
+

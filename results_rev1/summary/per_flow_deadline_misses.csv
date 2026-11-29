@@ -1,0 +1,18 @@
+﻿flow,name,prio,crit,repl,FullB_GE_B0_nodedup_mean,FullB_GE_B0_nodedup_ci95,FullB_GE_B0_mean,FullB_GE_B0_ci95,FullB_GE_FTD_time_mean,FullB_GE_FTD_time_ci95,FullB_GE_FTD_mean,FullB_GE_FTD_ci95
+F01,ESC drive command,0,A,CH,69.233,5.568,69.233,5.568,2.633,0.639,0.233,0.188
+F09,safety/arming status,1,B,CH,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+F02,attitude/angular-rate solution,2,A,CH,438.8,32.113,438.8,32.113,58.033,6.545,17.567,5.236
+F03,backup raw IMU,4,B,CH,100.133,8.622,100.133,8.622,4.2,1.202,4.367,1.536
+F10,time sync,6,C,SC,4.8,1.035,4.8,1.035,4.8,1.035,4.8,1.035
+F04,magnetometer,8,B,CH,8.833,1.701,8.833,1.701,0.133,0.129,0.033,0.068
+F05,barometric pressure,9,B,CH,12.033,1.96,12.033,1.96,0.367,0.25,0.1,0.15
+F06,GNSS navigation fix,10,B,CH,0.4,0.232,0.4,0.232,0.0,0.0,0.0,0.0
+F06A,GNSS auxiliary,11,C,SC,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+F07,ESC status (x4),12,C,SC,22.033,4.143,22.033,4.143,22.033,4.143,22.033,4.143
+F08,battery,14,C,SC,0.4,0.232,0.4,0.232,0.4,0.232,0.4,0.232
+F11,heartbeat (x8),20,D,SC,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+F12,telemetry,24,D,-,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+F13,service/DNA,28,D,-,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+CH flow total,,,,,629.433,47.872,629.433,47.872,65.367,8.052,22.3,6.903
+non-CH flow total,,,,,27.233,5.284,27.233,5.284,27.233,5.284,27.233,5.284
+overall total,,,,,656.667,52.329,656.667,52.329,92.6,11.276,49.533,9.893

@@ -1,0 +1,5 @@
+﻿config,label,n_seeds,unique_mean,unique_ci95,dup_mean,dup_ci95,supFalse_mean,supFalse_ci95,loss_mean,loss_ci95,dMiss_mean,dMiss_ci95,appFail_mean,appFail_ci95
+FullB_GE_B0_nodedup,B0' single (no dedup),30,55138.167,2.685,0.0,0.0,0.0,0.0,1.833,2.685,656.667,52.329,658.5,51.658
+FullB_GE_B0,B0 single,30,55138.167,2.685,0.0,0.0,0.0,0.0,1.833,2.685,656.667,52.329,658.5,51.658
+FullB_GE_FTD_time,FTD-CAN (time only),30,55082.233,4.179,2635.3,112.348,237.8,13.985,57.767,4.179,92.6,11.276,150.367,14.293
+FullB_GE_FTD,FTD-DroneCAN (+TID),30,55138.8,1.817,3268.0,145.263,0.0,0.0,1.2,1.817,49.533,9.893,50.733,9.819

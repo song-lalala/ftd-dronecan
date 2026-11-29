@@ -1,0 +1,175 @@
+== Deterministic scenarios, standard receivers (nodeC = the receiver that misses the frame)
+R2_FailB_spec1ms       B lost    0  C lost    0  dupB 0
+R2_IMOB_spec1ms        B lost    0  C lost    0  dupB 0
+R2_MFIMOB_spec1ms      B lost    0  C lost    0  dupB 0
+R2_FailB_sF            B lost  400  C lost  400  dupB 0
+R2_IMOB_sF             B lost    0  C lost   20  dupB 0
+R2_MFIMOB_sF           B lost    0  C lost   40  dupB 0
+R2_FailB_sF1           B lost    0  C lost    0  dupB 0
+R2_IMOB_sF1            B lost    0  C lost    0  dupB 0
+R2_MFIMOB_sF1          B lost    0  C lost   40  dupB 0
+R2_FailB_sAF           B lost    0  C lost    0  dupB 0
+R2_IMOB_sAF            B lost    0  C lost    0  dupB 0
+R2_MFIMOB_sAF          B lost    0  C lost   40  dupB 0
+
+== i.i.d. bit errors, standard receivers vs FTD-DroneCAN
+R2_SW_spec1ms    1e-4 lost   203 / 720000 = 2.819e-04
+R2_SW_spec1ms    1e-5 lost     2 / 720000 = 2.778e-06
+R2_SW_spec1ms    1e-6 lost     0 / 720000 = 0.000e+00
+R2_SW_sF1        1e-4 lost   203 / 720000 = 2.819e-04
+R2_SW_sF1        1e-5 lost     2 / 720000 = 2.778e-06
+R2_SW_sF1        1e-6 lost     0 / 720000 = 0.000e+00
+R2_SW_sAF        1e-4 lost   220 / 720000 = 3.056e-04
+R2_SW_sAF        1e-5 lost     3 / 720000 = 4.167e-06
+R2_SW_sAF        1e-6 lost     3 / 720000 = 4.167e-06
+SW_BER_FTD_tid   1e-4 lost   203 / 720000 = 2.819e-04
+SW_BER_FTD_tid   1e-5 lost     2 / 720000 = 2.778e-06
+SW_BER_FTD_tid   1e-6 lost     0 / 720000 = 0.000e+00
+
+== Dual-channel multi-frame transfers, i.i.d. (BER 1e-4, retransmission off)
+MFD4_B0        loss 5.8203% +- 0.0908% (20953/360000)  dup/min 0.0
+MFD4_spec      loss 5.8400% +- 0.0662% (21024/360000)  dup/min 0.0
+MFD4_specA     loss 5.5322% +- 0.0656% (19916/360000)  dup/min 0.0
+MFD4_spec1ms   loss 0.3453% +- 0.0235% (1243/360000)  dup/min 0.0
+MFD4_sF        loss 5.8456% +- 0.0675% (21044/360000)  dup/min 0.0
+MFD4_sAF       loss 5.8008% +- 0.0683% (20883/360000)  dup/min 0.0
+MFD4_sF1       loss 4.4139% +- 0.0627% (15890/360000)  dup/min 0.0
+MFD4_FTD       loss 0.3453% +- 0.0235% (1243/360000)  dup/min 0.0
+MFD4_H16       loss 0.3453% +- 0.0235% (1243/360000)  dup/min 0.0
+MFD4_fwd       loss 0.3453% +- 0.0235% (1243/360000)  dup/min 0.0
+MFD10_B0       loss 13.9408% +- 0.1269% (50187/360000)  dup/min 0.0
+MFD10_spec     loss 13.9331% +- 0.0979% (50159/360000)  dup/min 0.0
+MFD10_specA    loss 12.4764% +- 0.0767% (44915/360000)  dup/min 0.0
+MFD10_spec1ms  loss 1.9542% +- 0.0458% (7035/360000)  dup/min 0.0
+MFD10_sF       loss 13.9447% +- 0.0929% (50201/360000)  dup/min 0.0
+MFD10_sAF      loss 13.9467% +- 0.0973% (50208/360000)  dup/min 0.0
+MFD10_sF1      loss 12.6725% +- 0.0960% (45621/360000)  dup/min 0.0
+MFD10_FTD      loss 1.9542% +- 0.0458% (7035/360000)  dup/min 0.0
+MFD10_H16      loss 1.9542% +- 0.0458% (7035/360000)  dup/min 0.0
+MFD10_fwd      loss 1.9542% +- 0.0458% (7035/360000)  dup/min 0.0
+
+== Ablation and burst-parameter grid, B2'' (transfer level)
+GE spec1ms                     n= 30 fail     0.17 +-   0.14  lost     0.00  dup      0.0  ooo      0.0
+GEP2 spec1ms 1e-2 10ms         n= 30 fail     0.00 +-   0.00  lost     0.00  dup      0.0  ooo      0.0
+GEP2 spec1ms 1e-2 50ms         n= 30 fail     0.17 +-   0.14  lost     0.00  dup      0.0  ooo      0.0
+GEP2 spec1ms 1e-2 200ms        n= 30 fail     1.73 +-   0.54  lost     0.07  dup      0.0  ooo      0.0
+GEP2 spec1ms 1e-1 10ms         n= 30 fail     2.07 +-   1.03  lost     0.00  dup     23.9  ooo     22.8
+GEP2 spec1ms 1e-1 50ms         n= 30 fail   110.37 +-  12.06  lost     0.20  dup   1434.3  ooo   1392.7
+GEP2 spec1ms 1e-1 200ms        n= 30 fail  1159.77 +- 108.71  lost     1.47  dup   6886.7  ooo   6824.3
+
+== Full message set and profiles: transfer-level vs frame-level baselines
+Full spec                      n= 30 fail   658.93 +-  51.40  lost     1.90  dup      0.0  ooo      0.0
+Full specA                     n= 30 fail    57.57 +-  10.07  lost     5.63  dup      0.0  ooo      0.0
+Full spec1ms                   n= 30 fail    50.83 +-   9.86  lost     1.27  dup      0.8  ooo      0.7
+Full sF                        n= 30 fail   658.93 +-  51.40  lost     1.90  dup      0.0  ooo      0.0
+Full sAF                       n= 30 fail    62.60 +-  10.32  lost    10.87  dup      0.0  ooo      0.0
+Full sF1                       n= 30 fail    54.13 +-  10.21  lost     6.20  dup      1.1  ooo      1.1
+Full FTD                       n= 30 fail    50.73 +-   9.82  lost     1.20  dup   3268.0  ooo   1228.2
+P2 spec                        n= 30 fail  1860.97 +- 139.02  lost     3.07  dup      0.0  ooo      0.0
+P2 specA                       n= 30 fail   320.57 +-  34.46  lost    15.03  dup    459.0  ooo    467.8
+P2 spec1ms                     n= 30 fail   318.27 +-  34.56  lost     8.00  dup    511.0  ooo    522.2
+P2 sF                          n= 30 fail  1860.97 +- 139.02  lost     3.07  dup      0.0  ooo      0.0
+P2 sAF                         n= 30 fail   327.77 +-  34.57  lost    48.57  dup    413.1  ooo    409.6
+P2 sF1                         n= 30 fail   335.37 +-  36.09  lost    27.27  dup    482.4  ooo    499.3
+P2 FTD                         n= 30 fail   150.83 +-  22.76  lost     0.53  dup   5311.6  ooo   3330.0
+P3 spec                        n= 30 fail  1412.97 +- 104.47  lost     2.57  dup      0.0  ooo      0.0
+P3 specA                       n= 30 fail   272.07 +-  31.76  lost    69.83  dup    231.8  ooo    239.1
+P3 spec1ms                     n= 30 fail   273.23 +-  31.94  lost    66.87  dup    247.0  ooo    259.3
+P3 sF                          n= 30 fail  1412.97 +- 104.47  lost     2.57  dup      0.0  ooo      0.0
+P3 sAF                         n= 30 fail   267.67 +-  31.63  lost    98.77  dup    179.0  ooo    187.2
+P3 sF1                         n= 30 fail   272.17 +-  32.41  lost    96.97  dup    196.1  ooo    212.8
+P3 FTD                         n= 30 fail   143.33 +-  19.87  lost     1.07  dup   3906.0  ooo   2581.1
+
+== Full message set, deadline misses of the replicated flows (frame-level baselines)
+R2_Full_sF         repl dMiss 629.8+-50.3   F02 440.6  F03 99.8  F06 0.5
+R2_Full_sAF        repl dMiss 24.5+-6.9   F02 18.5  F03 5.3  F06 0.1
+R2_Full_sF1        repl dMiss 20.7+-6.4   F02 16.0  F03 4.3  F06 0.0
+R2_Full_spec1ms    repl dMiss 22.3+-6.9   F02 17.5  F03 4.4  F06 0.0
+FullB_GE_FTD       repl dMiss 22.3+-6.9   F02 17.6  F03 4.4  F06 0.0
+
+== Transmit deadline 4p
+D4 GE B0                       n= 30 fail    51.83 +-   4.07  lost     0.00  dup      0.0  ooo      0.0
+D4 GE spec                     n= 30 fail    55.27 +-   5.14  lost     0.00  dup      0.0  ooo      0.0
+D4 GE specA                    n= 30 fail     0.27 +-   0.22  lost     0.07  dup      0.0  ooo      0.0
+D4 GE spec1ms                  n= 30 fail     0.17 +-   0.14  lost     0.00  dup      0.0  ooo      0.0
+D4 GE time                     n= 30 fail     7.90 +-   1.19  lost     6.60  dup   1357.2  ooo     82.5
+D4 GE tid                      n= 30 fail     0.17 +-   0.14  lost     0.00  dup   1417.3  ooo    104.9
+D4 GE H16                      n= 30 fail     0.17 +-   0.14  lost     0.00  dup      0.0  ooo      0.0
+D4 GE fwd                      n= 30 fail     0.17 +-   0.14  lost     0.00  dup      0.0  ooo      0.0
+D4 Full B0                     n= 30 fail   649.33 +-  50.04  lost    67.37  dup      0.0  ooo      0.0
+D4 Full sF                     n= 30 fail   651.93 +-  51.04  lost    70.10  dup      0.0  ooo      0.0
+D4 Full sAF                    n= 30 fail    60.40 +-  10.16  lost    12.33  dup      0.0  ooo      0.0
+D4 Full sF1                    n= 30 fail    51.83 +-   9.91  lost     7.63  dup      0.0  ooo      0.0
+D4 Full time                   n= 30 fail   136.77 +-  12.97  lost    54.53  dup   2579.7  ooo    773.6
+D4 Full tid                    n= 30 fail    48.40 +-   9.52  lost     1.73  dup   3128.1  ooo   1082.8
+D4 Full H16                    n= 30 fail    48.40 +-   9.52  lost     1.73  dup      0.0  ooo      0.0
+D4 Full fwd                    n= 30 fail    48.40 +-   9.52  lost     1.73  dup      0.0  ooo      0.0
+D4 P2 B0                       n= 30 fail  1566.20 +-  98.77  lost   664.93  dup      0.0  ooo      0.0
+D4 P2 sF                       n= 30 fail  1671.90 +- 128.56  lost   709.13  dup      0.0  ooo      0.0
+D4 P2 sAF                      n= 30 fail   120.67 +-  18.36  lost    36.13  dup      0.0  ooo      0.0
+D4 P2 sF1                      n= 30 fail   111.40 +-  17.38  lost    29.80  dup      0.0  ooo      0.0
+D4 P2 time                     n= 30 fail   257.93 +-  21.31  lost   129.73  dup   2574.2  ooo    981.8
+D4 P2 tid                      n= 30 fail    97.77 +-  16.85  lost    16.17  dup   3610.7  ooo   1619.7
+D4 P2 H16                      n= 30 fail    97.77 +-  16.85  lost    16.17  dup      0.0  ooo      0.0
+D4 P2 fwd                      n= 30 fail    97.77 +-  16.85  lost    16.17  dup      0.0  ooo      0.0
+D4 P3 B0                       n= 30 fail  1250.50 +-  89.49  lost   410.53  dup      0.0  ooo      0.0
+D4 P3 sF                       n= 30 fail  1223.77 +-  91.22  lost   397.20  dup      0.0  ooo      0.0
+D4 P3 sAF                      n= 30 fail   109.33 +-  17.88  lost    30.73  dup      0.0  ooo      0.0
+D4 P3 sF1                      n= 30 fail   102.53 +-  16.01  lost    25.20  dup      0.0  ooo      0.0
+D4 P3 time                     n= 30 fail   412.17 +-  29.06  lost   242.70  dup   1652.3  ooo    740.2
+D4 P3 tid                      n= 30 fail    93.40 +-  15.68  lost    15.17  dup   2795.0  ooo   1445.7
+D4 P3 H16                      n= 30 fail    93.40 +-  15.68  lost    15.17  dup      0.0  ooo      0.0
+D4 P3 fwd                      n= 30 fail    93.40 +-  15.68  lost    15.17  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 10ms B0           n= 30 fail     9.07 +-   1.41  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 10ms spec         n= 30 fail     9.60 +-   1.54  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 10ms specA        n= 30 fail     0.00 +-   0.00  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 10ms spec1ms      n= 30 fail     0.00 +-   0.00  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 10ms time         n= 30 fail     2.07 +-   0.61  lost     1.90  dup    288.8  ooo     14.4
+D4 GEP2 1e-2 10ms tid          n= 30 fail     0.00 +-   0.00  lost     0.00  dup    300.8  ooo     18.6
+D4 GEP2 1e-2 10ms H16          n= 30 fail     0.00 +-   0.00  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 10ms fwd          n= 30 fail     0.00 +-   0.00  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 50ms B0           n= 30 fail    51.83 +-   4.07  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 50ms spec         n= 30 fail    55.27 +-   5.14  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 50ms specA        n= 30 fail     0.27 +-   0.22  lost     0.07  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 50ms spec1ms      n= 30 fail     0.17 +-   0.14  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 50ms time         n= 30 fail     7.90 +-   1.19  lost     6.60  dup   1357.2  ooo     82.5
+D4 GEP2 1e-2 50ms tid          n= 30 fail     0.17 +-   0.14  lost     0.00  dup   1417.3  ooo    104.9
+D4 GEP2 1e-2 50ms H16          n= 30 fail     0.17 +-   0.14  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 50ms fwd          n= 30 fail     0.17 +-   0.14  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 200ms B0          n= 30 fail   203.97 +-  10.97  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 200ms spec        n= 30 fail   194.13 +-  14.14  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 200ms specA       n= 30 fail     1.90 +-   0.57  lost     0.13  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 200ms spec1ms     n= 30 fail     1.73 +-   0.54  lost     0.07  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 200ms time        n= 30 fail    26.57 +-   2.03  lost    19.80  dup   4549.2  ooo    289.4
+D4 GEP2 1e-2 200ms tid         n= 30 fail     1.57 +-   0.54  lost     0.00  dup   4759.0  ooo    368.9
+D4 GEP2 1e-2 200ms H16         n= 30 fail     1.57 +-   0.54  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-2 200ms fwd         n= 30 fail     1.57 +-   0.54  lost     0.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 10ms B0           n= 30 fail   197.30 +-  15.06  lost    91.50  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 10ms spec         n= 30 fail   187.27 +-  14.57  lost    82.90  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 10ms specA        n= 30 fail     1.80 +-   1.19  lost     0.60  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 10ms spec1ms      n= 30 fail     1.40 +-   0.91  lost     0.37  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 10ms time         n= 30 fail     4.43 +-   1.20  lost     3.57  dup    162.9  ooo    126.2
+D4 GEP2 1e-1 10ms tid          n= 30 fail     1.40 +-   0.91  lost     0.37  dup    308.9  ooo    206.4
+D4 GEP2 1e-1 10ms H16          n= 30 fail     1.40 +-   0.91  lost     0.37  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 10ms fwd          n= 30 fail     1.40 +-   0.91  lost     0.37  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 50ms B0           n= 30 fail  1028.73 +-  58.95  lost   872.00  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 50ms spec         n= 30 fail  1081.07 +-  62.65  lost   913.63  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 50ms specA        n= 30 fail    50.87 +-  10.43  lost    37.33  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 50ms spec1ms      n= 30 fail    49.23 +-   9.63  lost    36.03  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 50ms time         n= 30 fail    51.83 +-   9.65  lost    42.80  dup    197.3  ooo    183.4
+D4 GEP2 1e-1 50ms tid          n= 30 fail    48.07 +-   9.30  lost    34.17  dup    409.0  ooo    303.5
+D4 GEP2 1e-1 50ms H16          n= 30 fail    48.07 +-   9.30  lost    34.17  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 50ms fwd          n= 30 fail    48.07 +-   9.30  lost    34.17  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 200ms B0          n= 30 fail  4132.43 +- 228.50  lost  3972.83  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 200ms spec        n= 30 fail  4078.37 +- 213.86  lost  3922.63  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 200ms specA       n= 30 fail   739.77 +- 114.81  lost   695.87  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 200ms spec1ms     n= 30 fail   737.17 +- 114.77  lost   693.40  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 200ms time        n= 30 fail   728.17 +- 112.66  lost   694.73  dup    163.9  ooo    155.9
+D4 GEP2 1e-1 200ms tid         n= 30 fail   715.20 +- 111.90  lost   661.83  dup    344.0  ooo    259.8
+D4 GEP2 1e-1 200ms H16         n= 30 fail   715.20 +- 111.90  lost   661.83  dup      0.0  ooo      0.0
+D4 GEP2 1e-1 200ms fwd         n= 30 fail   715.20 +- 111.90  lost   661.83  dup      0.0  ooo      0.0
+
+== Measured L_max with the transmit deadline (maximum age of the replicated flows)
+Full f0=9860us f10=306895us f11=308762us f12=336604us f14=319857us f1=14227us f20=321084us f24=472420us f28=511387us f2=20160us f4=79947us f6=313134us f8=199295us f9=159282us
+P2 f0=10160us f10=381316us f11=196643us f12=343311us f14=266132us f1=51613us f20=231573us f24=401661us f28=502688us f2=16160us f4=40147us f5=39928us f6=325921us f8=197948us f9=159029us
+P3 f0=10320us f10=487509us f11=498176us f12=381990us f14=532311us f1=69507us f20=544687us f24=598954us f28=694661us f2=20320us f4=80067us f6=374068us f8=199255us f9=158962us

@@ -1,0 +1,4 @@
+# Result archives are binary; checksum lists keep LF so `sha256sum -c` works on every platform.
+*.tar.xz   binary
+*.tar.gz   binary
+SHA256SUMS text eol=lf

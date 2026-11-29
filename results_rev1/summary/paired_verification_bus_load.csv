@@ -1,0 +1,5 @@
+﻿config,label,n_seeds,identical_to_FTD,busA_err_mean,busA_util,busB_util,busA_frames,busB_frames
+FullB_GE_B0_nodedup,B0' single channel (no dedup),30,YES,12779.2,0.3112,0.0,116696.2,0.0
+FullB_GE_B0,B0 single channel,30,YES,12779.2,0.3112,0.0,116696.2,0.0
+FullB_GE_FTD_time,FTD-CAN (time only),30,YES,12779.2,0.3112,0.2408,116696.2,90297.9
+FullB_GE_FTD,FTD-DroneCAN (+TID),30,YES,12779.2,0.3112,0.2408,116696.2,90297.9

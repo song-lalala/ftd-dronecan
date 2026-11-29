@@ -1,0 +1,405 @@
+version 3
+run GE_FTD-18-20260723-23:29:08-32592
+attr configname GE_FTD
+attr datetime 20260723-23:29:08
+attr datetimef 20260723-232908
+attr experiment GE_FTD
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network FtdCanNetwork
+attr processid 32592
+attr repetition 18
+attr replication #18
+attr resultdir results
+attr runnumber 18
+attr seedset 18
+config description "GE 이중채널 + FTD-CAN 원형(time) dedup: 한계(중복 전달·오억제)가 '측정'됨"
+config extends FTD_Base
+config sim-time-limit 60s
+config repeat 30
+config **.errorModel "\"ge\""
+config **.geBerB 1e-2
+config *.nodeB.deadline 2.5ms
+config *.nodeC.deadline 2.5ms
+config description "공통 베이스: A(400Hz,id0,8B) -> B,C 수신"
+config network FtdCanNetwork
+config *.nodeA.sender true
+config network CanDemoNetwork
+config sim-time-limit 5s
+config cmdenv-express-mode true
+config **.bus.bitrate 1e6
+
+par FtdCanNetwork.busA typename "\"CanBus\""
+par FtdCanNetwork.busA bitrate 1e+06
+par FtdCanNetwork.busA dataBitrate 5e+06
+par FtdCanNetwork.busA mode "\"classic\""
+par FtdCanNetwork.busA errorModel "\"ge\""
+par FtdCanNetwork.busA ber 0
+par FtdCanNetwork.busA geTauG 1s
+attr unit s
+par FtdCanNetwork.busA geTauB 0.05s
+attr unit s
+par FtdCanNetwork.busA geBerG 0
+par FtdCanNetwork.busA geBerB 0.01
+par FtdCanNetwork.busA retransmit true
+par FtdCanNetwork.busA errorFrameBits 20
+par FtdCanNetwork.busA lastBitEvery 0
+par FtdCanNetwork.busA lastBitNoRetx false
+par FtdCanNetwork.busA lastBitMissGate -1
+par FtdCanNetwork.busA downStart 0s
+attr unit s
+par FtdCanNetwork.busA downEnd 0s
+attr unit s
+scalar FtdCanNetwork.busA utilization 0.064
+scalar FtdCanNetwork.busA deliveredFrames 24000
+scalar FtdCanNetwork.busA deliveredBits 3840000
+scalar FtdCanNetwork.busA frameErrors 5621
+scalar FtdCanNetwork.busA retx 5621
+scalar FtdCanNetwork.busA lastBitEvents 0
+scalar FtdCanNetwork.busA droppedDown 0
+scalar FtdCanNetwork.busA bitsPerError 683.1524639743818
+par FtdCanNetwork.busB typename "\"CanBus\""
+par FtdCanNetwork.busB bitrate 1e+06
+par FtdCanNetwork.busB dataBitrate 5e+06
+par FtdCanNetwork.busB mode "\"classic\""
+par FtdCanNetwork.busB errorModel "\"ge\""
+par FtdCanNetwork.busB ber 0
+par FtdCanNetwork.busB geTauG 1s
+attr unit s
+par FtdCanNetwork.busB geTauB 0.05s
+attr unit s
+par FtdCanNetwork.busB geBerG 0
+par FtdCanNetwork.busB geBerB 0.01
+par FtdCanNetwork.busB retransmit true
+par FtdCanNetwork.busB errorFrameBits 20
+par FtdCanNetwork.busB lastBitEvery 0
+par FtdCanNetwork.busB lastBitNoRetx false
+par FtdCanNetwork.busB lastBitMissGate -1
+par FtdCanNetwork.busB downStart 0s
+attr unit s
+par FtdCanNetwork.busB downEnd 0s
+attr unit s
+scalar FtdCanNetwork.busB utilization 0.064
+scalar FtdCanNetwork.busB deliveredFrames 24000
+scalar FtdCanNetwork.busB deliveredBits 3840000
+scalar FtdCanNetwork.busB frameErrors 4123
+scalar FtdCanNetwork.busB retx 4123
+scalar FtdCanNetwork.busB lastBitEvents 0
+scalar FtdCanNetwork.busB droppedDown 0
+scalar FtdCanNetwork.busB bitsPerError 931.3606597138006
+par FtdCanNetwork.nodeA typename "\"FtdCanApp\""
+par FtdCanNetwork.nodeA sender true
+par FtdCanNetwork.nodeA dualSend true
+par FtdCanNetwork.nodeA dedupPolicy "\"time\""
+par FtdCanNetwork.nodeA dedupWindow 0.001s
+attr unit s
+par FtdCanNetwork.nodeA w22max 0s
+attr unit s
+par FtdCanNetwork.nodeA startTime 0.001s
+attr unit s
+par FtdCanNetwork.nodeA period 0.0025s
+attr unit s
+par FtdCanNetwork.nodeA deadline 0s
+attr unit s
+par FtdCanNetwork.nodeA canId 0
+par FtdCanNetwork.nodeA payloadB 8
+par FtdCanNetwork.nodeA framesPerTransfer 1
+scalar FtdCanNetwork.nodeA sent 24000
+scalar FtdCanNetwork.nodeA deliveredToApp 0
+scalar FtdCanNetwork.nodeA uniqueDelivered 0
+scalar FtdCanNetwork.nodeA dupDelivered 0
+scalar FtdCanNetwork.nodeA suppressedOk 0
+scalar FtdCanNetwork.nodeA suppressedFalse 0
+scalar FtdCanNetwork.nodeA staleDropped 0
+scalar FtdCanNetwork.nodeA deadlineMiss 0
+scalar FtdCanNetwork.nodeA chanTransferAborted 0
+statistic FtdCanNetwork.nodeA e2eLatency:histogram
+field count 0
+field mean nan
+field stddev nan
+field min nan
+field max nan
+field sum 0
+field sqrsum 0
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	0
+bin	1	0
+statistic FtdCanNetwork.nodeA e2eLatency:stats
+field count 0
+field mean nan
+field stddev nan
+field min nan
+field max nan
+field sum 0
+field sqrsum 0
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanNetwork.nodeB typename "\"FtdCanApp\""
+par FtdCanNetwork.nodeB sender false
+par FtdCanNetwork.nodeB dualSend true
+par FtdCanNetwork.nodeB dedupPolicy "\"time\""
+par FtdCanNetwork.nodeB dedupWindow 0.001s
+attr unit s
+par FtdCanNetwork.nodeB w22max 0s
+attr unit s
+par FtdCanNetwork.nodeB startTime 0.001s
+attr unit s
+par FtdCanNetwork.nodeB period 0.0025s
+attr unit s
+par FtdCanNetwork.nodeB deadline 0.0025s
+attr unit s
+par FtdCanNetwork.nodeB canId 0
+par FtdCanNetwork.nodeB payloadB 8
+par FtdCanNetwork.nodeB framesPerTransfer 1
+scalar FtdCanNetwork.nodeB sent 0
+scalar FtdCanNetwork.nodeB deliveredToApp 24399
+scalar FtdCanNetwork.nodeB uniqueDelivered 23900
+scalar FtdCanNetwork.nodeB dupDelivered 499
+scalar FtdCanNetwork.nodeB suppressedOk 23255
+scalar FtdCanNetwork.nodeB suppressedFalse 346
+scalar FtdCanNetwork.nodeB staleDropped 0
+scalar FtdCanNetwork.nodeB deadlineMiss 4
+scalar FtdCanNetwork.nodeB latMean_us 168.1640167364017
+scalar FtdCanNetwork.nodeB latMax_us 4300
+scalar FtdCanNetwork.nodeB skewN 24000
+scalar FtdCanNetwork.nodeB skewMean_us 73.8975
+scalar FtdCanNetwork.nodeB skewMax_us 6300
+scalar FtdCanNetwork.nodeB skewOverW22 0
+scalar FtdCanNetwork.nodeB chanTransferAborted 0
+scalar FtdCanNetwork.nodeB f0_uniq 23900
+scalar FtdCanNetwork.nodeB f0_dup 499
+scalar FtdCanNetwork.nodeB f0_supFalse 346
+scalar FtdCanNetwork.nodeB f0_dMiss 4
+scalar FtdCanNetwork.nodeB f0_latMax_us 4300
+statistic FtdCanNetwork.nodeB e2eLatency:histogram
+field count 23900
+field mean 0.00016816401673640168
+field stddev 0.00010646514582427257
+field min 0.00015999999999999999
+field max 0.0043
+field sum 4.01912
+field sqrsum 0.0009467623999999999
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	0
+bin	6.000000000000001e-05	0
+bin	0.00012000000000000002	23673
+bin	0.00018	0
+bin	0.00024000000000000003	0
+bin	0.00030000000000000003	41
+bin	0.00036	0
+bin	0.00042	0
+bin	0.00048000000000000007	31
+bin	0.00054	0
+bin	0.0006000000000000001	0
+bin	0.0006600000000000001	34
+bin	0.00072	0
+bin	0.0007800000000000001	0
+bin	0.00084	26
+bin	0.0009000000000000001	0
+bin	0.0009600000000000001	0
+bin	0.00102	22
+bin	0.00108	0
+bin	0.0011400000000000002	0
+bin	0.0012000000000000001	14
+bin	0.00126	0
+bin	0.0013200000000000002	0
+bin	0.0013800000000000002	13
+bin	0.00144	0
+bin	0.0015	0
+bin	0.0015600000000000002	15
+bin	0.0016200000000000001	0
+bin	0.00168	0
+bin	0.00174	7
+bin	0.0018000000000000002	0
+bin	0.00186	0
+bin	0.00192	10
+bin	0.00198	0
+bin	0.00204	0
+bin	0.0021000000000000003	2
+bin	0.00216	0
+bin	0.00222	0
+bin	0.00228	4
+bin	0.00234	0
+bin	0.0024000000000000002	0
+bin	0.0024600000000000004	4
+bin	0.00252	0
+bin	0.0025800000000000003	0
+bin	0.00264	0
+bin	0.0027	0
+bin	0.0027600000000000003	0
+bin	0.00282	0
+bin	0.00288	0
+bin	0.0029400000000000003	0
+bin	0.003	0
+bin	0.0030600000000000002	0
+bin	0.0031200000000000004	0
+bin	0.00318	0
+bin	0.0032400000000000003	0
+bin	0.0033	0
+bin	0.00336	0
+bin	0.0034200000000000003	0
+bin	0.0034800000000000005	0
+bin	0.00354	0
+bin	0.0036000000000000003	0
+bin	0.00366	0
+bin	0.00372	1
+bin	0.0037800000000000004	0
+bin	0.0038400000000000005	0
+bin	0.0039000000000000003	2
+bin	0.00396	0
+bin	0.00402	0
+bin	0.00408	0
+bin	0.0041400000000000005	0
+bin	0.004200000000000001	0
+bin	0.00426	1
+bin	0.00432	0
+statistic FtdCanNetwork.nodeB e2eLatency:stats
+field count 23900
+field mean 0.00016816401673640168
+field stddev 0.00010646514582427257
+field min 0.00015999999999999999
+field max 0.0043
+field sum 4.01912
+field sqrsum 0.0009467623999999999
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanNetwork.nodeC typename "\"FtdCanApp\""
+par FtdCanNetwork.nodeC sender false
+par FtdCanNetwork.nodeC dualSend true
+par FtdCanNetwork.nodeC dedupPolicy "\"time\""
+par FtdCanNetwork.nodeC dedupWindow 0.001s
+attr unit s
+par FtdCanNetwork.nodeC w22max 0s
+attr unit s
+par FtdCanNetwork.nodeC startTime 0.001s
+attr unit s
+par FtdCanNetwork.nodeC period 0.0025s
+attr unit s
+par FtdCanNetwork.nodeC deadline 0.0025s
+attr unit s
+par FtdCanNetwork.nodeC canId 0
+par FtdCanNetwork.nodeC payloadB 8
+par FtdCanNetwork.nodeC framesPerTransfer 1
+scalar FtdCanNetwork.nodeC sent 0
+scalar FtdCanNetwork.nodeC deliveredToApp 24399
+scalar FtdCanNetwork.nodeC uniqueDelivered 23900
+scalar FtdCanNetwork.nodeC dupDelivered 499
+scalar FtdCanNetwork.nodeC suppressedOk 23255
+scalar FtdCanNetwork.nodeC suppressedFalse 346
+scalar FtdCanNetwork.nodeC staleDropped 0
+scalar FtdCanNetwork.nodeC deadlineMiss 4
+scalar FtdCanNetwork.nodeC latMean_us 168.1640167364017
+scalar FtdCanNetwork.nodeC latMax_us 4300
+scalar FtdCanNetwork.nodeC skewN 24000
+scalar FtdCanNetwork.nodeC skewMean_us 73.8975
+scalar FtdCanNetwork.nodeC skewMax_us 6300
+scalar FtdCanNetwork.nodeC skewOverW22 0
+scalar FtdCanNetwork.nodeC chanTransferAborted 0
+scalar FtdCanNetwork.nodeC f0_uniq 23900
+scalar FtdCanNetwork.nodeC f0_dup 499
+scalar FtdCanNetwork.nodeC f0_supFalse 346
+scalar FtdCanNetwork.nodeC f0_dMiss 4
+scalar FtdCanNetwork.nodeC f0_latMax_us 4300
+statistic FtdCanNetwork.nodeC e2eLatency:histogram
+field count 23900
+field mean 0.00016816401673640168
+field stddev 0.00010646514582427257
+field min 0.00015999999999999999
+field max 0.0043
+field sum 4.01912
+field sqrsum 0.0009467623999999999
+attr recordingmode histogram
+attr title "end-to-end latency"
+bin	-inf	0
+bin	0	0
+bin	6.000000000000001e-05	0
+bin	0.00012000000000000002	23673
+bin	0.00018	0
+bin	0.00024000000000000003	0
+bin	0.00030000000000000003	41
+bin	0.00036	0
+bin	0.00042	0
+bin	0.00048000000000000007	31
+bin	0.00054	0
+bin	0.0006000000000000001	0
+bin	0.0006600000000000001	34
+bin	0.00072	0
+bin	0.0007800000000000001	0
+bin	0.00084	26
+bin	0.0009000000000000001	0
+bin	0.0009600000000000001	0
+bin	0.00102	22
+bin	0.00108	0
+bin	0.0011400000000000002	0
+bin	0.0012000000000000001	14
+bin	0.00126	0
+bin	0.0013200000000000002	0
+bin	0.0013800000000000002	13
+bin	0.00144	0
+bin	0.0015	0
+bin	0.0015600000000000002	15
+bin	0.0016200000000000001	0
+bin	0.00168	0
+bin	0.00174	7
+bin	0.0018000000000000002	0
+bin	0.00186	0
+bin	0.00192	10
+bin	0.00198	0
+bin	0.00204	0
+bin	0.0021000000000000003	2
+bin	0.00216	0
+bin	0.00222	0
+bin	0.00228	4
+bin	0.00234	0
+bin	0.0024000000000000002	0
+bin	0.0024600000000000004	4
+bin	0.00252	0
+bin	0.0025800000000000003	0
+bin	0.00264	0
+bin	0.0027	0
+bin	0.0027600000000000003	0
+bin	0.00282	0
+bin	0.00288	0
+bin	0.0029400000000000003	0
+bin	0.003	0
+bin	0.0030600000000000002	0
+bin	0.0031200000000000004	0
+bin	0.00318	0
+bin	0.0032400000000000003	0
+bin	0.0033	0
+bin	0.00336	0
+bin	0.0034200000000000003	0
+bin	0.0034800000000000005	0
+bin	0.00354	0
+bin	0.0036000000000000003	0
+bin	0.00366	0
+bin	0.00372	1
+bin	0.0037800000000000004	0
+bin	0.0038400000000000005	0
+bin	0.0039000000000000003	2
+bin	0.00396	0
+bin	0.00402	0
+bin	0.00408	0
+bin	0.0041400000000000005	0
+bin	0.004200000000000001	0
+bin	0.00426	1
+bin	0.00432	0
+statistic FtdCanNetwork.nodeC e2eLatency:stats
+field count 23900
+field mean 0.00016816401673640168
+field stddev 0.00010646514582427257
+field min 0.00015999999999999999
+field max 0.0043
+field sum 4.01912
+field sqrsum 0.0009467623999999999
+attr recordingmode stats
+attr title "end-to-end latency"
+par FtdCanNetwork typename "\"FtdCanNetwork\""
+

@@ -1,0 +1,12 @@
+﻿item,n,value,ci95,note
+FerreiraBER bits/error,10,3.85e+06,2.5e+05,compared with Ferreira 2004: measured 3.6e6 / theory 3.85e6
+MF_BER_classic4 transfer loss rate,30,5.820%,0.091%,classic 4 frames (600 bit exposed)
+MF_BER_fd1 transfer loss rate,30,2.840%,0.059%,CAN FD single frame (287 bit exposed)
+B0_Single_Fail,1,uniq=1600 lost=400 dup=0,-,"1s channel loss, single channel"
+B1_Parallel_Fail,1,uniq=2000 lost=0 dup=1600,-,"1s channel loss, naive parallel"
+FTD_Fail,1,uniq=2000 lost=0 dup=0,-,"1s channel loss, FTD-DroneCAN"
+S_IMD_B0,1,uniq=2000 lost=0 dup=20,-,"last-bit IMD, standard CAN"
+S_IMD_FTDdedup,1,uniq=2000 lost=0 dup=0,-,"last-bit IMD, reception-time dedup"
+S_IMD_W180,1,uniq=2000 lost=0 dup=0,-,"last-bit IMD, analytic window 180us"
+S_IMO_B0,1,uniq=1980 lost=20 dup=0,-,"last-bit IMO, single channel (missed receiver)"
+S_IMO_FTD,1,uniq=2000 lost=0 dup=0,-,"last-bit IMO, FTD-DroneCAN"

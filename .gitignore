@@ -1,0 +1,27 @@
+# OMNeT++ build output
+out/
+*.o
+*.exe
+*.dll
+*.so
+CanFrame_m.cc.bak
+
+# Simulation vector output -- the campaign produces ~11 GB of these.
+# Only the scalar output (.sca) is tracked; vectors are regenerable.
+*.vec
+*.vci
+
+# UPPAAL scratch
+*.xml.bak
+*~
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini

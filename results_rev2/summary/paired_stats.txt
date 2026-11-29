@@ -1,0 +1,55 @@
+== Paired comparison: failures per minute (FTD-DroneCAN vs B2'' and others; nodl = no transmit deadline, D4 = deadline 4p)
+P1 nodl FTD vs B2''                             50.73 vs    54.13  diff    -3.40 (-4.29, -2.51)  better/tie/worse 29/1/0  t=-7.9
+P1 nodl FTD vs B2'                              50.73 vs    62.60  diff   -11.87 (-14.19, -9.55)  better/tie/worse 30/0/0  t=-10.5
+P1 D4 FTD vs B2''                               48.40 vs    51.83  diff    -3.43 (-4.29, -2.57)  better/tie/worse 29/1/0  t=-8.2
+P1 D4 FTD vs B2'                                48.40 vs    60.40  diff   -12.00 (-14.24, -9.76)  better/tie/worse 30/0/0  t=-11.0
+P1 D4 B2'' vs B2'                               51.83 vs    60.40  diff    -8.57 (-10.72, -6.41)  better/tie/worse 29/1/0  t=-8.1
+P1 D4 FTD_F vs FTD                              48.40 vs    48.40  diff    +0.00 (+0.00, +0.00)  better/tie/worse 0/30/0  t=0.0
+P1 D4 FTD lost vs B2'' lost                      1.73 vs     7.63  diff    -5.90 (-7.46, -4.34)  better/tie/worse 30/0/0  t=-7.7
+P1 D4 FTD dMiss vs B2'' dMiss                   46.67 vs    44.20  diff    +2.47 (+1.35, +3.58)  better/tie/worse 2/9/19  t=4.5
+P2 nodl FTD vs B2''                            150.83 vs   335.37  diff  -184.53 (-202.46, -166.60)  better/tie/worse 30/0/0  t=-21.0
+P2 nodl FTD vs B2'                             150.83 vs   327.77  diff  -176.93 (-193.13, -160.74)  better/tie/worse 30/0/0  t=-22.3
+P2 D4 FTD vs B2''                               97.77 vs   111.40  diff   -13.63 (-14.87, -12.40)  better/tie/worse 30/0/0  t=-22.6
+P2 D4 FTD vs B2'                                97.77 vs   120.67  diff   -22.90 (-27.64, -18.16)  better/tie/worse 30/0/0  t=-9.9
+P2 D4 B2'' vs B2'                              111.40 vs   120.67  diff    -9.27 (-13.87, -4.66)  better/tie/worse 28/1/1  t=-4.1
+P2 D4 FTD_F vs FTD                              97.77 vs    97.77  diff    +0.00 (+0.00, +0.00)  better/tie/worse 0/30/0  t=0.0
+P2 D4 FTD lost vs B2'' lost                     16.17 vs    29.80  diff   -13.63 (-15.03, -12.24)  better/tie/worse 30/0/0  t=-20.0
+P2 D4 FTD dMiss vs B2'' dMiss                   81.60 vs    81.60  diff    +0.00 (-0.80, +0.80)  better/tie/worse 12/6/12  t=0.0
+P3 nodl FTD vs B2''                            143.33 vs   272.17  diff  -128.83 (-147.29, -110.38)  better/tie/worse 30/0/0  t=-14.3
+P3 nodl FTD vs B2'                             143.33 vs   267.67  diff  -124.33 (-142.43, -106.24)  better/tie/worse 30/0/0  t=-14.0
+P3 D4 FTD vs B2''                               93.40 vs   102.53  diff    -9.13 (-10.09, -8.18)  better/tie/worse 30/0/0  t=-19.6
+P3 D4 FTD vs B2'                                93.40 vs   109.33  diff   -15.93 (-19.53, -12.34)  better/tie/worse 30/0/0  t=-9.1
+P3 D4 B2'' vs B2'                              102.53 vs   109.33  diff    -6.80 (-9.82, -3.78)  better/tie/worse 25/5/0  t=-4.6
+P3 D4 FTD_F vs FTD                              93.40 vs    93.40  diff    +0.00 (+0.00, +0.00)  better/tie/worse 0/30/0  t=0.0
+P3 D4 FTD lost vs B2'' lost                     15.17 vs    25.20  diff   -10.03 (-11.07, -9.00)  better/tie/worse 30/0/0  t=-19.8
+P3 D4 FTD dMiss vs B2'' dMiss                   78.23 vs    77.33  diff    +0.90 (+0.50, +1.30)  better/tie/worse 1/11/18  t=4.6
+grid 1e-1 10ms nodl FTD vs B2''                  1.47 vs     2.07  diff    -0.60 (-0.85, -0.35)  better/tie/worse 15/15/0  t=-4.9
+grid 1e-1 10ms D4 FTD vs B2''                    1.40 vs     1.40  diff    +0.00 (+0.00, +0.00)  better/tie/worse 0/30/0  t=0.0
+grid 1e-1 50ms nodl FTD vs B2''                 54.97 vs   110.37  diff   -55.40 (-59.48, -51.32)  better/tie/worse 30/0/0  t=-27.7
+grid 1e-1 50ms D4 FTD vs B2''                   48.07 vs    49.23  diff    -1.17 (-2.19, -0.14)  better/tie/worse 6/24/0  t=-2.3
+grid 1e-1 200ms nodl FTD vs B2''               805.17 vs  1159.77  diff  -354.60 (-367.02, -342.18)  better/tie/worse 30/0/0  t=-58.4
+grid 1e-1 200ms D4 FTD vs B2''                 715.20 vs   737.17  diff   -21.97 (-26.85, -17.08)  better/tie/worse 29/1/0  t=-9.2
+grid 1e-2 10ms nodl FTD vs B2''                  0.00 vs     0.00  diff    +0.00 (+0.00, +0.00)  better/tie/worse 0/30/0  t=0.0
+grid 1e-2 10ms D4 FTD vs B2''                    0.00 vs     0.00  diff    +0.00 (+0.00, +0.00)  better/tie/worse 0/30/0  t=0.0
+grid 1e-2 50ms nodl FTD vs B2''                  0.17 vs     0.17  diff    +0.00 (+0.00, +0.00)  better/tie/worse 0/30/0  t=0.0
+grid 1e-2 50ms D4 FTD vs B2''                    0.17 vs     0.17  diff    +0.00 (+0.00, +0.00)  better/tie/worse 0/30/0  t=0.0
+grid 1e-2 200ms nodl FTD vs B2''                 1.57 vs     1.73  diff    -0.17 (-0.34, +0.01)  better/tie/worse 4/26/0  t=-2.0
+grid 1e-2 200ms D4 FTD vs B2''                   1.57 vs     1.73  diff    -0.17 (-0.34, +0.01)  better/tie/worse 4/26/0  t=-2.0
+ablation FTD vs B2''                             0.17 vs     0.17  diff    +0.00 (+0.00, +0.00)  better/tie/worse 0/30/0  t=0.0
+
+== Transfers never delivered, per flow (sent on that CAN ID minus unique deliveries)
+FullB_GE_FTD vs R2_Full_sF1  lost FTD 1.20 B2'' 6.20  | by canId (B2''-FTD): 2:+4.57, 4:+0.43
+D4_Full_tid  vs D4_Full_sF1  lost FTD 1.73 B2'' 7.63  | by canId (B2''-FTD): 2:+5.47, 4:+0.43
+D4_P2_tid    vs D4_P2_sF1    lost FTD 16.17 B2'' 29.80  | by canId (B2''-FTD): 0:+4.07, 2:+6.10, 4:+1.43, 5:+1.70, 10:+0.33
+D4_P3_tid    vs D4_P3_sF1    lost FTD 15.17 B2'' 25.20  | by canId (B2''-FTD): 0:+0.33, 2:+7.67, 4:+2.00, 10:+0.03
+P2_GE_FTD    vs R2_P2_sF1    lost FTD 0.53 B2'' 27.27  | by canId (B2''-FTD): 0:+4.20, 2:+10.57, 4:+4.23, 5:+7.30, 10:+0.43
+
+== Profile P2 without transmit deadline: mechanism
+P2_GE_FTD      dMiss 150.3  dup 5311.6  ooo 3330.0  supFalse(sum) 17  F02(can2) dMiss 34.5  chanAborted 0.0
+R2_P2_sF1      dMiss 308.1  dup 482.4  ooo 499.3  supFalse(sum) 0  F02(can2) dMiss 187.2  chanAborted 28.4
+R2_P2_tidFwd   dMiss 194.8  dup 361.1  ooo 390.3  supFalse(sum) 7110  F02(can2) dMiss 78.9  chanAborted 0.0
+
+== False suppression with the transmit deadline: FTD-DroneCAN and variants H, F (total)
+runs 1170  suppressedFalse total 0
+P1 nodl B2'' chanTransferAborted/min 12.3
+P1 nodl FTD  chanTransferAborted/min 0.0

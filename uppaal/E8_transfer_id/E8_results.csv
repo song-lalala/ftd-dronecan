@@ -1,0 +1,12 @@
+﻿model,query,expect,verdict,wall_s,budget_s,states,cpu_ms,res_kib,virt_kib,timeout,opts
+MB_tid_env,P1_Validity,holds,satisfied,1456.1,10800,27718819,1423781,18074136,36465860,,
+MB_tid_env,P2_Agreement,holds,satisfied,1566.5,10800,27718819,1528109,18074036,36465880,,
+MB_tid_env,P3_AtMostOnce,holds,satisfied,1540.7,10800,27718819,1475797,18074052,36465924,,
+MB_tid_env,P4_NoFalseSuppress,holds,satisfied,1685.0,10800,27718819,1594078,18080324,36479496,,
+MC_time_open,W1_FalseSupReach,counterexample reached,satisfied,92.8,1800,659396,91656,1209248,2467664,,-t1
+MC_time_open,P1_Validity,counterexample,NOT satisfied,203.2,1800,981055,199485,2542588,5158384,,-t1
+ME_tid_wrap,P4_NoFalseSuppress,holds,satisfied,19579.5,28800,168202355,8959094,80601056,198234424,,
+ME_tid_wrap,P3_AtMostOnce,holds,satisfied,20179.2,28800,168202355,9297078,81711452,197178392,,
+ME_tid_wrap,P1_Validity,holds,satisfied,18879.8,28800,168202355,8206250,82969476,198664644,,
+MD_tid_open,P4_NoFalseSuppress,holds,,18330.3,28800,,,,,,-o1 -S3
+MD_tid_open,P1_Validity,holds,,18393.2,28800,,,,,,-o1 -S3

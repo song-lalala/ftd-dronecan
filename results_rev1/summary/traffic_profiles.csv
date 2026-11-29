@@ -1,0 +1,10 @@
+﻿profile,config,label,n_seeds,dMiss,loss,appFail,appFail_mean,gain_vs_single,busA_util,busB_util
+P1 frozen 13 flows @1Mb/s (31.1%),FullB_GE_B0_nodedup,single channel (no dedup),30,656.67 ± 52.33,1.83 ± 2.69,658.50 ± 51.66,658.5,1.0,0.3112,0.0
+P1 frozen 13 flows @1Mb/s (31.1%),FullB_GE_FTD_time,FTD-CAN (time only),30,92.60 ± 11.28,57.77 ± 4.18,150.37 ± 14.29,150.367,4.4,0.3112,0.2408
+P1 frozen 13 flows @1Mb/s (31.1%),FullB_GE_FTD,FTD-DroneCAN (+TID),30,49.53 ± 9.89,1.20 ± 1.82,50.73 ± 9.82,50.733,13.0,0.3112,0.2408
+P2 hexa 14 flows @1Mb/s (55.4%),P2_GE_B0,single channel (no dedup),30,1817.30 ± 116.29,0.53 ± 0.90,1817.83 ± 116.22,1817.833,1.0,0.5544,0.0
+P2 hexa 14 flows @1Mb/s (55.4%),P2_GE_FTD_time,FTD-CAN (time only),30,273.83 ± 24.23,214.70 ± 11.57,488.53 ± 35.03,488.533,3.7,0.5544,0.4408
+P2 hexa 14 flows @1Mb/s (55.4%),P2_GE_FTD,FTD-DroneCAN (+TID),30,150.30 ± 22.69,0.53 ± 0.90,150.83 ± 22.76,150.833,12.1,0.5544,0.4408
+P3 frozen 13 flows @500kb/s (62.2%),P3_GE_B0,single channel (no dedup),30,1476.87 ± 103.38,1.33 ± 2.02,1478.20 ± 103.12,1478.2,1.0,0.6224,0.0
+P3 frozen 13 flows @500kb/s (62.2%),P3_GE_FTD_time,FTD-CAN (time only),30,349.53 ± 27.45,330.03 ± 16.87,679.57 ± 42.95,679.567,2.2,0.6224,0.4816
+P3 frozen 13 flows @500kb/s (62.2%),P3_GE_FTD,FTD-DroneCAN (+TID),30,142.27 ± 19.82,1.07 ± 1.84,143.33 ± 19.87,143.333,10.3,0.6224,0.4816
